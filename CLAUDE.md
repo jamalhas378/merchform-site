@@ -55,6 +55,12 @@ taught us (print files, finishes, placement, product photos). No
 mass-produced articles: one useful page beats ten thin ones, and Google
 demotes the thin ones.
 
+## The blog workflow
+
+`BLOG-SYSTEM.md`: weekly topics as an issue, Hassan picks, one branch
+and pull request per article with a preview, Hassan reviews and merges.
+**Claude never merges to `main`**; merging publishes.
+
 ## Rules
 
 - The app's brand rules apply: Ember (`--ember`) is a fill, never text,
