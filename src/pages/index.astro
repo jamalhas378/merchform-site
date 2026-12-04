@@ -1,39 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MerchForm: 3D Merch Mockups for iPhone</title>
-  <link rel="canonical" href="https://merchform.app/">
-  <meta name="description" content="Put your artwork on a 3D tee, hoodie or cap. Try real finishes like embroidery and puff, then export 4K product photos, 300 dpi print files and vertical videos. No photoshoot.">
-  <meta name="theme-color" content="#F5F1EA">
-  <meta property="og:title" content="MerchForm: 3D Merch Mockups for iPhone">
-  <meta property="og:description" content="Your design on a real 3D garment. Product photos, print files and videos, straight from your phone.">
-  <meta property="og:image" content="https://merchform.app/assets/hoodie-back.jpg">
-  <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <script>document.documentElement.classList.add('js')</script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">MerchForm</a>
-      <nav>
-        <span class="nav-links">
-          <a href="#design">Design</a>
-          <a href="#finishes">Finishes</a>
-          <a href="#exports">Exports</a>
-          <a href="/support">Support</a>
-        </span>
-        <a class="btn btn-ink btn-small" href="https://apps.apple.com/us/app/merchform-3d-apparel-mockup/id6827104519">Get the app</a>
-      </nav>
-    </div>
-  </header>
+---
+import Base from '../layouts/Base.astro';
+import { appStoreURL, TERMS_URL } from '../site';
 
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'MerchForm',
+  operatingSystem: 'iOS 17.0 or later',
+  applicationCategory: 'DesignApplication',
+  description: 'Put your artwork on a 3D tee, hoodie or cap, try finishes like embroidery and puff, and export product photos, print files and videos.',
+  url: 'https://merchform.app/',
+  image: 'https://merchform.app/icon-512.png',
+  downloadUrl: 'https://apps.apple.com/app/id6827104519',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+<Base title="MerchForm: 3D Merch Mockups for iPhone" description="Put your artwork on a 3D tee, hoodie or cap. Try real finishes like embroidery and puff, then export 4K product photos, 300 dpi print files and vertical videos. No photoshoot." path="/" jsonld={jsonld}>
   <main>
     <!-- ============ Hero ============ -->
     <section class="hero">
@@ -43,13 +25,13 @@
           <h1>Your merch, <em>real</em> before it&rsquo;s made.</h1>
           <p class="lede">Put your artwork on a 3D tee, hoodie or cap. Spin it, try embroidery or puff, then export product photos, print-ready files and videos. No photoshoot, no laptop.</p>
           <div class="hero-actions">
-            <a class="btn btn-ember" href="https://apps.apple.com/us/app/merchform-3d-apparel-mockup/id6827104519">
+            <a class="btn btn-ember" href={appStoreURL()}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
               Download on the App Store
             </a>
             <a class="btn btn-ghost" href="#exports">See what it makes</a>
           </div>
-          <p class="small hero-note">Free to download and design. iPhone, iOS 17 or later.</p>
+          <p class="small hero-note">Free to download. Try it on your own design first. iPhone, iOS 17 or later.</p>
           <div class="pills">
             <span class="pill">6 garments</span>
             <span class="pill">8 finishes</span>
@@ -230,7 +212,7 @@
             <h2>No account. <em>No cloud.</em></h2>
             <p class="lede">Every design saves as you go and stays on your phone. Open the app and start; there&rsquo;s nothing to sign up for.</p>
             <ul class="ticks">
-              <li><span><b>Free to design</b> on the Oversized Tee with your own art, every colour, Print and Puff.</span></li>
+              <li><span><b>Try it before you pay</b>: put your own design on a garment and see it in 3D first.</span></li>
               <li><span><b>Pro unlocks the rest</b>: every garment, font, finish, backdrop and library piece, and all exports.</span></li>
               <li><span><b>Pay weekly, yearly or once</b>, with Restore and Manage Subscription always one tap away.</span></li>
             </ul>
@@ -245,8 +227,8 @@
         <div class="closing-copy">
           <span class="eyebrow">MerchForm</span>
           <h2>Make it look <em>sold out</em> before you print one.</h2>
-          <p class="lede">Free on the App Store, for iPhone.</p>
-          <a class="btn btn-ember" href="https://apps.apple.com/us/app/merchform-3d-apparel-mockup/id6827104519">
+          <p class="lede">Free to download on the App Store, for iPhone.</p>
+          <a class="btn btn-ember" href={appStoreURL()}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
             Download on the App Store
           </a>
@@ -258,29 +240,4 @@
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <a class="brand" href="/">MerchForm</a>
-      <nav>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
-        <a href="/support">Support</a>
-      </nav>
-      <span>&copy; 2026 MerchForm</span>
-    </div>
-  </footer>
-
-  <script>
-    // Fade sections in as they arrive. Without this script everything is simply visible.
-    (function () {
-      var items = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      items.forEach(function (el) { io.observe(el); });
-    })();
-  </script>
-</body>
-</html>
+</Base>

@@ -1,0 +1,93 @@
+---
+// Every page's head, header and footer. A page passes its own title,
+// description and path; everything else (share previews, icons, the App
+// Store banner on iPhone) follows from them.
+import { SITE, APP_ID, appStoreURL, TERMS_URL } from '../site';
+import { posts } from '../posts';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;            // '/', '/privacy', '/blog/some-post'
+  image?: string;          // share image, a path under public/
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonld?: object;
+}
+const { title, description, path, image = '/assets/hoodie-back.jpg', type = 'website', noindex = false, jsonld } = Astro.props;
+const url = SITE + (path === '/' ? '/' : path);
+const imageURL = image.startsWith('http') ? image : SITE + image;
+// The Blog link appears once there is something to read.
+const hasBlog = (await posts()).length > 0;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={url}>
+  {noindex && <meta name="robots" content="noindex">}
+  <meta name="theme-color" content="#F5F1EA">
+  <meta name="apple-itunes-app" content={`app-id=${APP_ID}`}>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="MerchForm">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={imageURL}>
+  <meta property="og:type" content={type}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  <script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/icon-96.png" width="32" height="32" alt="">MerchForm</a>
+      <nav>
+        <span class="nav-links">
+          {hasBlog && <a href="/blog">Blog</a>}
+          <a href="/support">Support</a>
+        </span>
+        <a class="btn btn-ink btn-small" href={appStoreURL('site-header')}>Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="/">MerchForm</a>
+      <nav>
+        {hasBlog && <a href="/blog">Blog</a>}
+        <a href="/privacy">Privacy Policy</a>
+        <a href={TERMS_URL}>Terms of Use</a>
+        <a href="/support">Support</a>
+      </nav>
+      <span>&copy; 2026 MerchForm</span>
+    </div>
+  </footer>
+
+  <script is:inline>
+    // Fade sections in as they arrive. Without this script everything is simply visible.
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

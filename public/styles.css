@@ -280,3 +280,26 @@ section { scroll-margin-top: 80px; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Header icon, blog ---------- */
+.site-header .brand { display: inline-flex; align-items: center; gap: 10px; }
+.site-header .brand img { width: 32px; height: 32px; border-radius: 8px; }
+.nav-links { display: none; gap: 24px; }
+@media (min-width: 420px) { .nav-links { display: flex; } }
+.post-list { list-style: none; padding: 0; margin: 36px 0 0; }
+.post-list li { border-top: 1px solid var(--stone); }
+.post-list a { display: grid; gap: 4px; padding: 20px 0; text-decoration: none; }
+.post-title { font: 400 30px/1.1 var(--serif); letter-spacing: -.01em; }
+.post-desc { color: var(--ink-2); }
+.article h2 { font-size: 34px; }
+.article img.article-image { border-radius: var(--radius); margin: 28px 0 8px; }
+.article p, .article ul, .article ol { margin-top: 14px; }
+.get-app {
+  display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: center;
+  margin-top: 56px; padding: 22px; border-radius: var(--radius); background: var(--bone);
+  border: 1px solid var(--sand);
+}
+.get-app img { border-radius: 13px; }
+.get-app .btn { grid-column: 1 / -1; justify-self: start; }
+.get-app-title { font-weight: 700; margin-bottom: 4px; }
+@media (min-width: 640px) { .get-app { grid-template-columns: 56px 1fr auto; } .get-app .btn { grid-column: auto; } }

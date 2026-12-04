@@ -1,35 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support: MerchForm</title>
-  <link rel="canonical" href="https://merchform.app/support">
-  <meta name="description" content="Get help with MerchForm.">
-  <meta name="color-scheme" content="light">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <meta name="theme-color" content="#F5F1EA">
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">MerchForm</a>
-      <nav>
-        <span class="nav-links">
-          <a href="/#design">Design</a>
-          <a href="/#finishes">Finishes</a>
-          <a href="/#exports">Exports</a>
-          <a href="/support">Support</a>
-        </span>
-        <a class="btn btn-ink btn-small" href="https://apps.apple.com/us/app/merchform-3d-apparel-mockup/id6827104519">Get the app</a>
-      </nav>
-    </div>
-  </header>
-
+---
+import Base from '../layouts/Base.astro';
+import { appStoreURL, TERMS_URL } from '../site';
+---
+<Base title="Support: MerchForm" description="Get help with MerchForm." path="/support">
   <main class="wrap doc">
     <span class="eyebrow">Help</span>
     <h1>Support</h1>
@@ -51,8 +24,8 @@
         <p>Subscriptions are managed by Apple. In the app, go to Settings &gt; Manage Subscription, or on your iPhone open Settings, tap your name, then Subscriptions. Lifetime is a one-time purchase and never renews.</p>
       </details>
       <details>
-        <summary>What can I do for free?</summary>
-        <p>The whole app works without paying: the Oversized Tee, every fabric and artwork colour, your own photos, text and part of the art library. Pro unlocks every garment, font, finish, backdrop and library piece, and all exports.</p>
+        <summary>Can I try it before paying?</summary>
+        <p>Yes. The app is free to download, and you can put your own design on a garment and see it in 3D before choosing a plan. Pro unlocks every garment, font, finish, backdrop and library piece, and all exports.</p>
       </details>
       <details>
         <summary>What is the print file?</summary>
@@ -68,17 +41,4 @@
       </details>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <a class="brand" href="/">MerchForm</a>
-      <nav>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
-        <a href="/support">Support</a>
-      </nav>
-      <span>&copy; 2026 MerchForm</span>
-    </div>
-  </footer>
-</body>
-</html>
+</Base>

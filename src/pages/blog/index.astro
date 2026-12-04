@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../posts';
+
+const list = await posts();
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Blog: MerchForm" description="Guides for small clothing brands and print-on-demand sellers: print files, finishes, placement and product photos." path="/blog" noindex={list.length === 0}>
+  <main class="wrap doc">
+    <span class="eyebrow">Blog</span>
+    <h1>Notes for merch makers</h1>
+    <p class="lede">Practical guides on print files, finishes, placement and product photos.</p>
+    {list.length === 0
+      ? <p style="margin-top:32px">The first articles are on their way.</p>
+      : <ul class="post-list">
+          {list.map((p) => (
+            <li>
+              <a href={`/blog/${p.id}`}>
+                <span class="post-title">{p.data.title}{p.data.draft && ' (draft)'}</span>
+                <span class="small">{fmt(p.data.date)}</span>
+                <span class="post-desc">{p.data.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>}
+  </main>
+</Base>

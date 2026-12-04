@@ -1,0 +1,14 @@
+---
+// The box at the end of every article. One Ember fill per screen, here.
+import { appStoreURL } from '../site';
+interface Props { campaign?: string }
+const { campaign = 'blog' } = Astro.props;
+---
+<aside class="get-app">
+  <img src="/assets/icon-96.png" width="56" height="56" alt="">
+  <div>
+    <p class="get-app-title">See your design on a real garment.</p>
+    <p class="small">MerchForm puts your artwork on a 3D tee, hoodie or cap, with embroidery, puff and more, and exports product photos, print files and videos.</p>
+  </div>
+  <a class="btn btn-ember btn-small" href={appStoreURL(campaign)}>Get MerchForm</a>
+</aside>
