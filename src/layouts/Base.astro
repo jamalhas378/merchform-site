@@ -69,7 +69,10 @@ const hasBlog = (await posts()).length > 0;
     <div class="wrap">
       <a class="brand" href="/">MerchForm</a>
       <nav>
+        <a href="/t-shirt-mockup">T-shirt mockups</a>
+        <a href="/hoodie-mockup">Hoodie mockups</a>
         {hasBlog && <a href="/blog">Blog</a>}
+        <a href="/about">About</a>
         <a href="/privacy">Privacy Policy</a>
         <a href={TERMS_URL}>Terms of Use</a>
         <a href="/support">Support</a>

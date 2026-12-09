@@ -1,0 +1,106 @@
+---
+// A page for people searching "hoodie mockup" / "3d hoodie mockup".
+// Every number here comes from the app (Garment.swift, the exporter):
+// change it there first, then here.
+import Base from '../layouts/Base.astro';
+import GetTheApp from '../components/GetTheApp.astro';
+import { appStoreURL } from '../site';
+
+const faq = [
+  ['Is MerchForm free?', 'It is free to download, and you can put your own design on a garment and see it in 3D before you pay. Exporting images, videos and print files needs Pro, weekly, yearly or a one-time purchase.'],
+  ['Can the hood or the pocket be a different colour?', 'Yes. The body, sleeves, hood and pocket each take their own colour. The pocket matches the body until you change it.'],
+  ['What happens to a front print where the pocket is?', 'It carries on across the pocket, the way a print applied to the finished front does. Give the pocket its own colour and the print still runs over it.'],
+  ['Can I print on the hood?', 'No. The hood takes a colour, and the printable sides are the front, the back and both sleeves.'],
+  ['Does it work on Android, iPad or a computer?', 'No. MerchForm is for iPhone, running iOS 17 or later.'],
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base title="3D Hoodie Mockup App for iPhone: MerchForm" description="Put your design on a 3D hoodie, colour the hood and pocket, try embroidery or puff, and export 4K mockups, print files and spin videos. On iPhone." path="/hoodie-mockup" image="/assets/hoodie-back.jpg" jsonld={jsonld}>
+  <main class="wrap">
+    <section class="lp-hero">
+      <div>
+        <span class="eyebrow">Hoodie mockups</span>
+        <h1>See the hoodie <em>before</em> you order it.</h1>
+        <p class="lede">Put your design on a 3D hoodie. Colour the body, hood and pocket, try embroidery on the chest and a big print on the back, then export product photos, print files and a video. All on your iPhone.</p>
+        <a class="btn btn-ember" href={appStoreURL('hoodie-page')}>Download on the App Store</a>
+        <p class="small" style="margin-top:14px">Free to download. Try it on your own design first.</p>
+      </div>
+      <div class="lp-hero-media">
+        <img src="/assets/hoodie-back.jpg" width="800" height="1000" alt="A forest green hoodie with an embroidered koi on the back">
+      </div>
+    </section>
+
+    <div class="lp-body">
+      <h2>A hoodie that behaves like one</h2>
+      <p>Hoodies are where a flat template falls short. The pocket, the hood and the heavy fabric are what make one look like a hoodie, and a flat picture loses all of them. MerchForm's hoodie is a 3D garment: it has its drape, a kangaroo pocket with a raised seam that catches the light, and a lined hood.</p>
+      <p>Your front print runs across the pocket the way it would on a finished garment, so a large chest graphic looks right instead of stopping at the pocket's edge.</p>
+    </div>
+
+    <div class="shots">
+      <figure><img src="/assets/hoodie-back.jpg" width="800" height="1000" loading="lazy" alt="Green hoodie, embroidered koi on the back"><figcaption>Hoodie, back, embroidery</figcaption></figure>
+      <figure><img src="/assets/hoodie-three.jpg" width="800" height="1000" loading="lazy" alt="Green hoodie at three quarters"><figcaption>Hoodie, three quarters</figcaption></figure>
+      <figure><img src="/assets/crew-panel-front.jpg" width="800" height="1000" loading="lazy" alt="Maroon crewneck with a gold puff print sun"><figcaption>Crewneck, puff print</figcaption></figure>
+    </div>
+
+    <div class="lp-body">
+      <h2>Every part, its own colour</h2>
+      <p>Pick from ten fabric shades, from Heather Grey and Sand to Forest, Maroon and Black, or match your blank with the eyedropper. Then colour each part on its own:</p>
+      <ul>
+        <li><b>Body</b>, front and back.</li>
+        <li><b>Sleeves</b>, for a two-tone hoodie.</li>
+        <li><b>Hood</b>, lining included.</li>
+        <li><b>Pocket</b>, which follows the body until you give it its own colour.</li>
+      </ul>
+
+      <h2>Finishes that suit a hoodie</h2>
+      <p>Heavier garments are where special finishes are most common, so see them before you pay for a sample.</p>
+      <ul>
+        <li><b>Embroidery</b>: stitched thread with real texture, for a chest logo or a full back piece.</li>
+        <li><b>Puff</b>: raised ink you can see from the side.</li>
+        <li><b>Chenille</b>: fuzzy yarn, like a varsity patch.</li>
+        <li><b>Distressed</b>: worn, cracked ink for a vintage look.</li>
+      </ul>
+      <p>Print, Foil, Glitter and Emboss are there too. When a side uses a finish that a printer makes by a different method, like embroidery or puff, the app tells you which sides need a shop that does it, and the print file stays clean flat artwork for them to work from.</p>
+
+      <h2>How to make a hoodie mockup</h2>
+      <ol class="steps">
+        <li><span><b>Choose the Hoodie</b> and colour its parts.</span></li>
+        <li><span><b>Add your artwork</b> from Photos, the art library or as text. Front, back and each sleeve hold their own designs.</span></li>
+        <li><span><b>Place it</b> with your fingers on the garment. A live readout shows the size in inches.</span></li>
+        <li><span><b>Pick a finish</b> for each layer.</span></li>
+        <li><span><b>Export</b> photos, a listing kit, a video or the print files.</span></li>
+      </ol>
+
+      <h2>Print sizes</h2>
+      <table class="spec">
+        <tr><th>Side</th><th>Print area</th><th>At 300 dpi</th></tr>
+        <tr><td>Front</td><td>12 &times; 16 in</td><td>3600 &times; 4800 px</td></tr>
+        <tr><td>Back</td><td>12 &times; 16 in</td><td>3600 &times; 4800 px</td></tr>
+        <tr><td>Each sleeve</td><td>4 &times; 4 in</td><td>1200 &times; 1200 px</td></tr>
+      </table>
+      <p style="margin-top:16px">The print area is the reference for the inch readout, not a limit. Artwork can go anywhere on the panel.</p>
+
+      <h2>No hood? Try the Crewneck</h2>
+      <p>The Crewneck is the plain sweatshirt, with one front and one back panel, so a wide print runs side to side without a seam. It has the same print areas, colours and finishes.</p>
+
+      <h2>Questions</h2>
+      <div class="faq">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+
+      <h2>Also in MerchForm</h2>
+      <div class="related">
+        <a href="/t-shirt-mockup">T-shirt mockups</a>
+        <a href="/#exports">Every export</a>
+        <a href="/support">Help and support</a>
+      </div>
+
+      <GetTheApp campaign="hoodie-page" />
+    </div>
+  </main>
+</Base>

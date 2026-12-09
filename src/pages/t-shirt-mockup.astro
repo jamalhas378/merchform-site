@@ -1,0 +1,105 @@
+---
+// A page for people searching "t-shirt mockup" / "3d t-shirt mockup".
+// Every number here comes from the app (Garment.swift, the exporter):
+// change it there first, then here.
+import Base from '../layouts/Base.astro';
+import GetTheApp from '../components/GetTheApp.astro';
+import { appStoreURL } from '../site';
+
+const faq = [
+  ['Is MerchForm free?', 'It is free to download, and you can put your own design on a tee and see it in 3D before you pay. Exporting images, videos and print files needs Pro, weekly, yearly or a one-time purchase.'],
+  ['Can I use my own design?', 'Yes. Choose any image from your Photos: a logo, a drawing, a photo. A PNG with a transparent background sits on the shirt cleanly; a JPG brings its background with it.'],
+  ['I do not have a design yet. Can I still make a mockup?', 'Yes. The app comes with 89 pieces of artwork, from tattoo flash to Japanese lettering, and you can set your own text in eight fonts. Every library piece can be recoloured.'],
+  ['Can I print from what I export?', 'The print file is a transparent PNG at 300 dpi, at the real printed size, one for each printed side. It is the kind of file DTG printers and print-on-demand stores ask for.'],
+  ['Does it work on Android, iPad or a computer?', 'No. MerchForm is for iPhone, running iOS 17 or later.'],
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base title="3D T-Shirt Mockup App for iPhone: MerchForm" description="Put your design on a 3D t-shirt, spin it, try puff or embroidery, and export 4K mockups, a 300 dpi print file and a spin video. On iPhone." path="/t-shirt-mockup" image="/assets/tee-designer-r1-three.jpg" jsonld={jsonld}>
+  <main class="wrap">
+    <section class="lp-hero">
+      <div>
+        <span class="eyebrow">T-shirt mockups</span>
+        <h1>A t-shirt mockup you can <em>spin.</em></h1>
+        <p class="lede">Put your design on a 3D tee, front, back and sleeves. Turn it, change the colour, try puff or embroidery, then export product photos, a print-ready file and a video. All on your iPhone.</p>
+        <a class="btn btn-ember" href={appStoreURL('tshirt-page')}>Download on the App Store</a>
+        <p class="small" style="margin-top:14px">Free to download. Try it on your own design first.</p>
+      </div>
+      <div class="lp-hero-media">
+        <img src="/assets/tee-designer-r1-three.jpg" width="800" height="1000" alt="A black oversized tee with a tiger print, seen at three quarters">
+      </div>
+    </section>
+
+    <div class="lp-body">
+      <h2>Not a flat template</h2>
+      <p>A flat mockup template shows one shirt from one angle, and the design never quite follows the fabric. In MerchForm the tee is a 3D garment with real drape and a woven texture. Your artwork sits in the cloth, and you can look at it from any side: the front, the back print, a sleeve logo, a close-up of the chest.</p>
+      <p>Because it is 3D, one design gives you every shot a product listing needs, and a video of the shirt turning, without redoing anything.</p>
+    </div>
+
+    <div class="shots">
+      <figure><img src="/assets/tee-designer-r1-front.jpg" width="800" height="1000" loading="lazy" alt="Black oversized tee, front, tiger print"><figcaption>Oversized Tee, front</figcaption></figure>
+      <figure><img src="/assets/tee-designer-r1-back.jpg" width="800" height="1000" loading="lazy" alt="Black oversized tee, back, Stay Humble lettering"><figcaption>Oversized Tee, back</figcaption></figure>
+      <figure><img src="/assets/tee-classic-front.jpg" width="800" height="1000" loading="lazy" alt="Sand henley tee with a distressed moth print"><figcaption>Henley Tee, distressed print</figcaption></figure>
+      <figure><img src="/assets/longsleeve-front.jpg" width="800" height="1000" loading="lazy" alt="White long sleeve tee with a red rose"><figcaption>Long Sleeve Tee</figcaption></figure>
+      <figure><img src="/assets/finish-puff.jpg" width="640" height="640" loading="lazy" alt="Close-up of a puff print"><figcaption>Puff, close up</figcaption></figure>
+      <figure><img src="/assets/finish-embroidery.jpg" width="640" height="640" loading="lazy" alt="Close-up of an embroidered design"><figcaption>Embroidery, close up</figcaption></figure>
+    </div>
+
+    <div class="lp-body">
+      <h2>Three tees</h2>
+      <h3>Oversized Tee</h3>
+      <p>The boxy, dropped-shoulder fit most streetwear brands sell. It is the default for a new design.</p>
+      <h3>Henley Tee</h3>
+      <p>A fitted tee with a buttoned placket at the neck.</p>
+      <h3>Long Sleeve Tee</h3>
+      <p>Full-length sleeves, so a sleeve print can run down the arm.</p>
+      <p>Every tee comes in ten fabric shades, from White and Bone to Forest, Navy and Black, or any colour you pick. The body and sleeves can be different colours.</p>
+
+      <h2>How to make a t-shirt mockup</h2>
+      <ol class="steps">
+        <li><span><b>Pick a tee and a colour.</b> Choose the fit, then the fabric shade, or match your blank with the eyedropper.</span></li>
+        <li><span><b>Add your artwork.</b> From your Photos, from the built-in art library, or as text. Each side of the shirt holds its own designs, up to six layers.</span></li>
+        <li><span><b>Place it.</b> Drag, pinch and twist on the shirt itself. It snaps to centre, and a live readout shows the print size in inches.</span></li>
+        <li><span><b>Choose a finish.</b> Print, Distressed, Puff, Embroidery, Chenille, Foil, Glitter or Emboss, shown on the fabric with real texture and shine.</span></li>
+        <li><span><b>Export.</b> A 4K image, a set of listing photos, a vertical video, or the print file for your printer.</span></li>
+      </ol>
+
+      <h2>Print sizes</h2>
+      <p>These are the print areas the inch readout measures against. 12 &times; 16 in is a common full-front size for DTG printing.</p>
+      <table class="spec">
+        <tr><th>Side</th><th>Print area</th><th>At 300 dpi</th></tr>
+        <tr><td>Front</td><td>12 &times; 16 in</td><td>3600 &times; 4800 px</td></tr>
+        <tr><td>Back</td><td>12 &times; 16 in</td><td>3600 &times; 4800 px</td></tr>
+        <tr><td>Each sleeve</td><td>4 &times; 4 in</td><td>1200 &times; 1200 px</td></tr>
+      </table>
+      <p style="margin-top:16px">The print area is a guide, not a fence. You can place artwork anywhere on the panel: a small logo over the heart, a print near the hem, a mark at the back of the neck.</p>
+
+      <h2>What you can export</h2>
+      <ul>
+        <li><b>4K product photos</b>, 4096 &times; 4096, with the backdrop or on a transparent background.</li>
+        <li><b>A listing kit</b>: front, back, three quarters, a close-up, a grid of colourways, a 4:5 post and a 9:16 story, in one tap.</li>
+        <li><b>Vertical videos</b> at 1080 &times; 1920 for TikTok, Reels and Shorts: a spin, a reveal, the colourways, or a flip from front to back.</li>
+        <li><b>A print file</b> for every printed side: a transparent 300 dpi PNG at the real size, with a short spec of where it sits.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <div class="faq">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+
+      <h2>Also in MerchForm</h2>
+      <div class="related">
+        <a href="/hoodie-mockup">Hoodie mockups</a>
+        <a href="/#finishes">All eight finishes</a>
+        <a href="/support">Help and support</a>
+      </div>
+
+      <GetTheApp campaign="tshirt-page" />
+    </div>
+  </main>
+</Base>
