@@ -103,3 +103,12 @@ exporter: change a fact there first, then here. A new garment page
 (crewneck, cap) follows the same shape and joins the footer and
 `sitemap.xml.ts`. `/about` has no person's name yet; add one if Hassan
 wants it, since a named maker helps an About page.
+
+## Caching
+
+Cloudflare lets browsers keep files in `public/` for four hours; pages
+themselves revalidate on every visit. So `Base.astro` links the
+stylesheet as `/styles.css?v=<hash of its contents>`: a style change
+gets a new address and loads at once. Without it, returning visitors got
+new pages with old styles for hours. An image replaced under the same
+name has the same problem: give a changed image a new filename.
