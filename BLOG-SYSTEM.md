@@ -20,13 +20,15 @@ to change what a task does). Times are Pakistan time (UTC+5).
 
 | Task | When | Follows | Produces |
 |---|---|---|---|
-| Sunday planner | Sundays 8:00 | `automation/sunday-planner.md` | one issue, `Week of <date>`: about 10 scored topics, drafted community replies, this week's link item |
+| Sunday planner | Sundays 8:00 | `automation/sunday-planner.md` | a plan page at `plans.merchform.pages.dev/plan/<date>` (scored topics, community replies, this week's link item) and a short issue, `Week of <date>`, linking it |
 | Daily writer | every day 6:00 | `automation/daily-writer.md` | one article as a pull request with a preview, or revisions Hassan asked for, or nothing |
 | Monthly review | 1st of the month, 9:00 | `automation/monthly-review.md` | one issue, `Review: <month>`: what worked, what to fix, Search Console retry |
 
 **Hassan's week** is about an hour on Sunday and a few minutes a day:
 
-- **Sunday, ~60 min,** from the week's issue: tick and order topics;
+- **Sunday, ~60 min,** from the week's plan page: tick topics in the
+  order to write them and press Send picks (it copies `write T1, T3...`
+  to paste on the issue);
   post the drafted replies from his own accounts; submit the week's
   directory listing or journalist answer; anything flagged for a session
   with Claude on his Mac (new screenshots, the next tool).

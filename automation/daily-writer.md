@@ -10,7 +10,11 @@ pull request Hassan can merge from his phone.
   Revise those first, on their own branches, and reply on the PR with
   what changed.
 - The current `weekly-plan` issue: ticked topics, order, and comments.
-  `use T4` means write T4 today. `find more` means research 3 more
+  The detail for each topic is in `plans/<date>.json` on the `plans`
+  branch (`git show origin/plans:plans/<date>.json`).
+  A comment `write T2, T1, T5` (sent from the plan page) sets the
+  picks and their order, replacing earlier picks; ticks in the issue
+  also count, after any `write` list. `use T4` means write T4 today. `find more` means research 3 more
   topics as the planner would, add them to the issue, and write the
   best ticked one if any. `skip today` means stop after revisions.
 - If three or more article PRs are open and unmerged, write nothing
@@ -18,9 +22,9 @@ pull request Hassan can merge from his phone.
 
 ## 2. Choose today's topic
 
-The first ticked topic not already written (no `blog/<slug>` branch,
+The first picked topic (the latest `write` list, then ticks) not already written (no `blog/<slug>` branch,
 no live article). Nothing ticked: comment on the issue that the day is
-skipped and why, and stop. Never write an unticked topic.
+skipped and why, and stop. Never write a topic Hassan didn't pick.
 
 ## 3. Write it
 
