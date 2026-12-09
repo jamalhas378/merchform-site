@@ -76,6 +76,12 @@ the above.
   useful; update older articles to link new ones in the same PR.
 - **Plain, friendly English.** Short sentences, real examples, no
   filler intro, no em dashes, no "in today's fast-paced world".
+- **No counts that change as the app grows.** An article is a dated
+  snapshot nobody rewrites, so it says "the art library", "every
+  garment", "on iPhone", never "89 pieces" or "six garments". Garment
+  facts that don't change with the catalogue (a hoodie's 12 x 16 in
+  front print area, 300 dpi) are fine. Pages pull counts from `FACTS`
+  in `src/site.ts`; articles don't quote them at all.
 - 1,000-2,000 words when the topic needs it; shorter when it doesn't.
 - Title under 60 characters, description under 155, slug short and
   permanent.

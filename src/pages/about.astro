@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, SUPPORT_EMAIL, appStoreURL } from '../site';
+import { SITE, SUPPORT_EMAIL, appStoreURL, FACTS, GARMENTS, count, list } from '../site';
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -16,11 +16,11 @@ const jsonld = {
   },
 };
 ---
-<Base title="About MerchForm" description="Why MerchForm exists, who it is for, and how it is made: 3D merch mockups for small brands and print-on-demand sellers, on iPhone." path="/about" jsonld={jsonld}>
+<Base title="About MerchForm" description={`Why MerchForm exists, who it is for, and how it is made: 3D merch mockups for small brands and print-on-demand sellers, on ${FACTS.platform}.`} path="/about" jsonld={jsonld}>
   <main class="wrap doc">
     <span class="eyebrow">About</span>
     <h1>About MerchForm</h1>
-    <p class="lede">MerchForm is an iPhone app that puts your artwork on a 3D garment and turns it into everything you need to sell it: product photos, print files and videos.</p>
+    <p class="lede">MerchForm is an {FACTS.platform} app that puts your artwork on a 3D garment and turns it into everything you need to sell it: product photos, print files and videos.</p>
 
     <h2>Who it is for</h2>
     <p>Small streetwear brands, print-on-demand sellers and anyone starting a clothing line. People who need good product images and social content for every new design, and can't book a photoshoot for each one.</p>
@@ -38,8 +38,8 @@ const jsonld = {
     </ul>
 
     <h2>What it makes</h2>
-    <p>Six garments: an oversized tee, a henley, a long sleeve tee, a hoodie, a crewneck and a baseball cap. Eight finishes, from print and puff to embroidery and foil. See them on the <a href="/t-shirt-mockup">t-shirt mockup</a> and <a href="/hoodie-mockup">hoodie mockup</a> pages, or on the <a href="/">home page</a>.</p>
-    <p>MerchForm launched on the App Store in November 2026, for iPhone with iOS 17 or later.</p>
+    <p>{count(FACTS.garments, true)} garments: {list(GARMENTS.map((g) => g.short))}. {count(FACTS.finishes, true)} finishes, from print and puff to embroidery and foil. See them on the <a href="/t-shirt-mockup">t-shirt mockup</a> and <a href="/hoodie-mockup">hoodie mockup</a> pages, or on the <a href="/">home page</a>.</p>
+    <p>MerchForm launched on the App Store in November 2026. It runs on {FACTS.platform}, {FACTS.requirement}.</p>
 
     <h2>Get in touch</h2>
     <p>Questions, bugs or ideas for what to build next: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. More help is on the <a href="/support">support page</a>.</p>

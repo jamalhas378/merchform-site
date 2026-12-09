@@ -4,14 +4,14 @@
 // change it there first, then here.
 import Base from '../layouts/Base.astro';
 import GetTheApp from '../components/GetTheApp.astro';
-import { appStoreURL } from '../site';
+import { appStoreURL, FACTS, count } from '../site';
 
 const faq = [
   ['Is MerchForm free?', 'It is free to download, and you can put your own design on a tee and see it in 3D before you pay. Exporting images, videos and print files needs Pro, weekly, yearly or a one-time purchase.'],
   ['Can I use my own design?', 'Yes. Choose any image from your Photos: a logo, a drawing, a photo. A PNG with a transparent background sits on the shirt cleanly; a JPG brings its background with it.'],
-  ['I do not have a design yet. Can I still make a mockup?', 'Yes. The app comes with 89 pieces of artwork, from tattoo flash to Japanese lettering, and you can set your own text in eight fonts. Every library piece can be recoloured.'],
+  ['I do not have a design yet. Can I still make a mockup?', `Yes. The app comes with ${FACTS.artworks} pieces of artwork, from tattoo flash to Japanese lettering, and you can set your own text in ${count(FACTS.fonts)} fonts. Every library piece can be recoloured.`],
   ['Can I print from what I export?', 'The print file is a transparent PNG at 300 dpi, at the real printed size, one for each printed side. It is the kind of file DTG printers and print-on-demand stores ask for.'],
-  ['Does it work on Android, iPad or a computer?', 'No. MerchForm is for iPhone, running iOS 17 or later.'],
+  ['Does it work on Android, iPad or a computer?', `No. MerchForm is for ${FACTS.platform}, running ${FACTS.requirement}.`],
 ];
 
 const jsonld = {
@@ -20,13 +20,13 @@ const jsonld = {
   mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 ---
-<Base title="3D T-Shirt Mockup App for iPhone: MerchForm" description="Put your design on a 3D t-shirt, spin it, try puff or embroidery, and export 4K mockups, a 300 dpi print file and a spin video. On iPhone." path="/t-shirt-mockup" image="/assets/tee-designer-r1-three.jpg" jsonld={jsonld}>
+<Base title={`3D T-Shirt Mockup App for ${FACTS.platform}: MerchForm`} description="Put your design on a 3D t-shirt, spin it, try puff or embroidery, and export 4K mockups, a 300 dpi print file and a spin video. On iPhone." path="/t-shirt-mockup" image="/assets/tee-designer-r1-three.jpg" jsonld={jsonld}>
   <main class="wrap">
     <section class="lp-hero">
       <div>
         <span class="eyebrow">T-shirt mockups</span>
         <h1>A t-shirt mockup you can <em>spin.</em></h1>
-        <p class="lede">Put your design on a 3D tee, front, back and sleeves. Turn it, change the colour, try puff or embroidery, then export product photos, a print-ready file and a video. All on your iPhone.</p>
+        <p class="lede">Put your design on a 3D tee, front, back and sleeves. Turn it, change the colour, try puff or embroidery, then export product photos, a print-ready file and a video. All on your {FACTS.platform}.</p>
         <a class="btn btn-ember" href={appStoreURL('tshirt-page')}>Download on the App Store</a>
         <p class="small" style="margin-top:14px">Free to download. Try it on your own design first.</p>
       </div>
@@ -51,19 +51,19 @@ const jsonld = {
     </div>
 
     <div class="lp-body">
-      <h2>Three tees</h2>
+      <h2>The tees</h2>
       <h3>Oversized Tee</h3>
       <p>The boxy, dropped-shoulder fit most streetwear brands sell. It is the default for a new design.</p>
       <h3>Henley Tee</h3>
       <p>A fitted tee with a buttoned placket at the neck.</p>
       <h3>Long Sleeve Tee</h3>
       <p>Full-length sleeves, so a sleeve print can run down the arm.</p>
-      <p>Every tee comes in ten fabric shades, from White and Bone to Forest, Navy and Black, or any colour you pick. The body and sleeves can be different colours.</p>
+      <p>Every tee comes in {count(FACTS.fabricShades)} fabric shades, from White and Bone to Forest, Navy and Black, or any colour you pick. The body and sleeves can be different colours.</p>
 
       <h2>How to make a t-shirt mockup</h2>
       <ol class="steps">
         <li><span><b>Pick a tee and a colour.</b> Choose the fit, then the fabric shade, or match your blank with the eyedropper.</span></li>
-        <li><span><b>Add your artwork.</b> From your Photos, from the built-in art library, or as text. Each side of the shirt holds its own designs, up to six layers.</span></li>
+        <li><span><b>Add your artwork.</b> From your Photos, from the built-in art library, or as text. Each side of the shirt holds its own designs, up to {count(FACTS.layersPerSide)} layers.</span></li>
         <li><span><b>Place it.</b> Drag, pinch and twist on the shirt itself. It snaps to centre, and a live readout shows the print size in inches.</span></li>
         <li><span><b>Choose a finish.</b> Print, Distressed, Puff, Embroidery, Chenille, Foil, Glitter or Emboss, shown on the fabric with real texture and shine.</span></li>
         <li><span><b>Export.</b> A 4K image, a set of listing photos, a vertical video, or the print file for your printer.</span></li>
@@ -95,7 +95,7 @@ const jsonld = {
       <h2>Also in MerchForm</h2>
       <div class="related">
         <a href="/hoodie-mockup">Hoodie mockups</a>
-        <a href="/#finishes">All eight finishes</a>
+        <a href="/#finishes">All {count(FACTS.finishes)} finishes</a>
         <a href="/support">Help and support</a>
       </div>
 

@@ -72,6 +72,18 @@ and pull request per article with a preview, Hassan reviews and merges.
 - If the app starts collecting anything new, update `privacy` in the same
   change.
 
+## Facts that change
+
+Counts and platform (garments, finishes, artwork, fonts, fabric shades,
+layers, listing-kit shots, "iPhone", "iOS 17 or later") live in
+`FACTS`, `GARMENTS` and `FINISHES` in `src/site.ts`, each with its
+source in the app repo beside it. Pages read them (`count()` writes
+"six", `list()` writes "a, b and c"); never type one into a page. When
+the app adds a garment or a batch of artwork, change that file and
+nothing else. Blog articles don't quote counts at all (BLOG-SYSTEM.md).
+The finish grid and garment rail on the home page are still hand-written,
+since each tile needs its own image.
+
 ## Product pages
 
 `/t-shirt-mockup` and `/hoodie-mockup` each answer one search ("3d
