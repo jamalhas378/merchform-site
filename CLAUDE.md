@@ -112,3 +112,14 @@ stylesheet as `/styles.css?v=<hash of its contents>`: a style change
 gets a new address and loads at once. Without it, returning visitors got
 new pages with old styles for hours. An image replaced under the same
 name has the same problem: give a changed image a new filename.
+
+## Campaigns
+
+Every App Store button calls `appStoreURL('<placement>')` (`site.ts`),
+which carries the provider token and a `ct` naming the button. A visit
+that arrives with `?ct=<word>` (a link from TikTok, YouTube…) overrides
+that: a script in `Base.astro` keeps the word in sessionStorage for the
+tab and writes it onto every App Store link, so the install is credited
+to the platform, not the website. Pages with `?ct=` still declare the
+clean URL as canonical. Link conventions: `Distribution/CLAUDE.md` in
+the app repo, "Measuring it".
