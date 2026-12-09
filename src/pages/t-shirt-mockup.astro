@@ -1,9 +1,11 @@
 ---
 // A page for people searching "t-shirt mockup" / "3d t-shirt mockup".
-// Every number here comes from the app (Garment.swift, the exporter):
-// change it there first, then here.
+// Built from the home page's pieces so it reads as part of the same site.
+// Counts come from FACTS in site.ts; print sizes from PrintSizes.
 import Base from '../layouts/Base.astro';
-import GetTheApp from '../components/GetTheApp.astro';
+import PrintSizes from '../components/PrintSizes.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Closing from '../components/Closing.astro';
 import { appStoreURL, FACTS, count } from '../site';
 
 const faq = [
@@ -12,7 +14,7 @@ const faq = [
   ['I do not have a design yet. Can I still make a mockup?', `Yes. The app comes with ${FACTS.artworks} pieces of artwork, from tattoo flash to Japanese lettering, and you can set your own text in ${count(FACTS.fonts)} fonts. Every library piece can be recoloured.`],
   ['Can I print from what I export?', 'The print file is a transparent PNG at 300 dpi, at the real printed size, one for each printed side. It is the kind of file DTG printers and print-on-demand stores ask for.'],
   ['Does it work on Android, iPad or a computer?', `No. MerchForm is for ${FACTS.platform}, running ${FACTS.requirement}.`],
-];
+] as const;
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -21,85 +23,152 @@ const jsonld = {
 };
 ---
 <Base title={`3D T-Shirt Mockup App for ${FACTS.platform}: MerchForm`} description="Put your design on a 3D t-shirt, spin it, try puff or embroidery, and export 4K mockups, a 300 dpi print file and a spin video. On iPhone." path="/t-shirt-mockup" image="/assets/tee-designer-r1-three.jpg" jsonld={jsonld}>
-  <main class="wrap">
-    <section class="lp-hero">
-      <div>
-        <span class="eyebrow">T-shirt mockups</span>
-        <h1>A t-shirt mockup you can <em>spin.</em></h1>
-        <p class="lede">Put your design on a 3D tee, front, back and sleeves. Turn it, change the colour, try puff or embroidery, then export product photos, a print-ready file and a video. All on your {FACTS.platform}.</p>
-        <a class="btn btn-ember" href={appStoreURL('tshirt-page')}>Download on the App Store</a>
-        <p class="small" style="margin-top:14px">Free to download. Try it on your own design first.</p>
-      </div>
-      <div class="lp-hero-media">
-        <img src="/assets/tee-designer-r1-three.jpg" width="800" height="1000" alt="A black oversized tee with a tiger print, seen at three quarters">
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">T-shirt mockups</span>
+          <h1>A t-shirt mockup you can <em>spin.</em></h1>
+          <p class="lede">Put your design on a 3D tee, front, back and sleeves. Turn it, change the colour, try puff or embroidery, then export product photos, a print-ready file and a video.</p>
+          <div class="hero-actions">
+            <a class="btn btn-ember" href={appStoreURL('tshirt-page')}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+              Download on the App Store
+            </a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+          <p class="small hero-note">Free to download. Try it on your own design first. {FACTS.platform}, {FACTS.requirement}.</p>
+        </div>
+        <div class="hero-visual reveal">
+          <figure class="float float-a" style="margin:0">
+            <img src="/assets/tee-designer-r1-front.jpg" width="800" height="1000" alt="Black oversized tee with a tiger print on the front">
+            <span class="tag">Front</span>
+          </figure>
+          <div class="phone">
+            <img src="/assets/device-sides.png" width="640" height="1333" alt="The MerchForm editor showing Stay Humble lettering on the back of a black tee">
+          </div>
+          <figure class="float float-b" style="margin:0">
+            <video src="/assets/spin.mp4" poster="/assets/tee-designer-r1-front.jpg" autoplay muted loop playsinline aria-label="A black tee spinning to show its front and back prints"></video>
+            <span class="tag">Spin video</span>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <div class="lp-body">
-      <h2>Not a flat template</h2>
-      <p>A flat mockup template shows one shirt from one angle, and the design never quite follows the fabric. In MerchForm the tee is a 3D garment with real drape and a woven texture. Your artwork sits in the cloth, and you can look at it from any side: the front, the back print, a sleeve logo, a close-up of the chest.</p>
-      <p>Because it is 3D, one design gives you every shot a product listing needs, and a video of the shirt turning, without redoing anything.</p>
-    </div>
-
-    <div class="shots">
-      <figure><img src="/assets/tee-designer-r1-front.jpg" width="800" height="1000" loading="lazy" alt="Black oversized tee, front, tiger print"><figcaption>Oversized Tee, front</figcaption></figure>
-      <figure><img src="/assets/tee-designer-r1-back.jpg" width="800" height="1000" loading="lazy" alt="Black oversized tee, back, Stay Humble lettering"><figcaption>Oversized Tee, back</figcaption></figure>
-      <figure><img src="/assets/tee-classic-front.jpg" width="800" height="1000" loading="lazy" alt="Sand henley tee with a distressed moth print"><figcaption>Henley Tee, distressed print</figcaption></figure>
-      <figure><img src="/assets/longsleeve-front.jpg" width="800" height="1000" loading="lazy" alt="White long sleeve tee with a red rose"><figcaption>Long Sleeve Tee</figcaption></figure>
-      <figure><img src="/assets/finish-puff.jpg" width="640" height="640" loading="lazy" alt="Close-up of a puff print"><figcaption>Puff, close up</figcaption></figure>
-      <figure><img src="/assets/finish-embroidery.jpg" width="640" height="640" loading="lazy" alt="Close-up of an embroidered design"><figcaption>Embroidery, close up</figcaption></figure>
-    </div>
-
-    <div class="lp-body">
-      <h2>The tees</h2>
-      <h3>Oversized Tee</h3>
-      <p>The boxy, dropped-shoulder fit most streetwear brands sell. It is the default for a new design.</p>
-      <h3>Henley Tee</h3>
-      <p>A fitted tee with a buttoned placket at the neck.</p>
-      <h3>Long Sleeve Tee</h3>
-      <p>Full-length sleeves, so a sleeve print can run down the arm.</p>
-      <p>Every tee comes in {count(FACTS.fabricShades)} fabric shades, from White and Bone to Forest, Navy and Black, or any colour you pick. The body and sleeves can be different colours.</p>
-
-      <h2>How to make a t-shirt mockup</h2>
-      <ol class="steps">
-        <li><span><b>Pick a tee and a colour.</b> Choose the fit, then the fabric shade, or match your blank with the eyedropper.</span></li>
-        <li><span><b>Add your artwork.</b> From your Photos, from the built-in art library, or as text. Each side of the shirt holds its own designs, up to {count(FACTS.layersPerSide)} layers.</span></li>
-        <li><span><b>Place it.</b> Drag, pinch and twist on the shirt itself. It snaps to centre, and a live readout shows the print size in inches.</span></li>
-        <li><span><b>Choose a finish.</b> Print, Distressed, Puff, Embroidery, Chenille, Foil, Glitter or Emboss, shown on the fabric with real texture and shine.</span></li>
-        <li><span><b>Export.</b> A 4K image, a set of listing photos, a vertical video, or the print file for your printer.</span></li>
-      </ol>
-
-      <h2>Print sizes</h2>
-      <p>These are the print areas the inch readout measures against. 12 &times; 16 in is a common full-front size for DTG printing.</p>
-      <table class="spec">
-        <tr><th>Side</th><th>Print area</th><th>At 300 dpi</th></tr>
-        <tr><td>Front</td><td>12 &times; 16 in</td><td>3600 &times; 4800 px</td></tr>
-        <tr><td>Back</td><td>12 &times; 16 in</td><td>3600 &times; 4800 px</td></tr>
-        <tr><td>Each sleeve</td><td>4 &times; 4 in</td><td>1200 &times; 1200 px</td></tr>
-      </table>
-      <p style="margin-top:16px">The print area is a guide, not a fence. You can place artwork anywhere on the panel: a small logo over the heart, a print near the hem, a mark at the back of the neck.</p>
-
-      <h2>What you can export</h2>
-      <ul>
-        <li><b>4K product photos</b>, 4096 &times; 4096, with the backdrop or on a transparent background.</li>
-        <li><b>A listing kit</b>: front, back, three quarters, a close-up, a grid of colourways, a 4:5 post and a 9:16 story, in one tap.</li>
-        <li><b>Vertical videos</b> at 1080 &times; 1920 for TikTok, Reels and Shorts: a spin, a reveal, the colourways, or a flip from front to back.</li>
-        <li><b>A print file</b> for every printed side: a transparent 300 dpi PNG at the real size, with a short spec of where it sits.</li>
-      </ul>
-
-      <h2>Questions</h2>
-      <div class="faq">
-        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <!-- The tees -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">The tees</span>
+          <h2>Three fits. <em>Every side</em> printable.</h2>
+          <p class="lede">A real 3D garment with drape and woven texture, not a flat template. Front, back and both sleeves each hold their own design.</p>
+        </div>
+        <div class="rail four reveal">
+          <figure class="card"><img src="/assets/tee-designer-r1-three.jpg" width="800" height="1000" loading="lazy" alt="Black oversized tee with a tiger print, at three quarters"><figcaption><b>Oversized Tee</b><span>Boxy fit</span></figcaption></figure>
+          <figure class="card"><img src="/assets/tee-designer-r1-back.jpg" width="800" height="1000" loading="lazy" alt="The back of the black tee with Stay Humble lettering"><figcaption><b>Oversized Tee</b><span>Back</span></figcaption></figure>
+          <figure class="card"><img src="/assets/tee-classic-front.jpg" width="800" height="1000" loading="lazy" alt="Sand henley tee with a distressed moth print"><figcaption><b>Henley Tee</b><span>Fitted</span></figcaption></figure>
+          <figure class="card"><img src="/assets/longsleeve-front.jpg" width="800" height="1000" loading="lazy" alt="White long sleeve tee with a red rose"><figcaption><b>Long Sleeve Tee</b><span>Full sleeves</span></figcaption></figure>
+        </div>
       </div>
+    </section>
 
-      <h2>Also in MerchForm</h2>
-      <div class="related">
-        <a href="/hoodie-mockup">Hoodie mockups</a>
-        <a href="/#finishes">All {count(FACTS.finishes)} finishes</a>
-        <a href="/support">Help and support</a>
+    <!-- How it works -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>A mockup in <em>three steps.</em></h2>
+        </div>
+        <div class="steps-row reveal">
+          <div class="step">
+            <div class="phone"><img src="/assets/device-garments.png" width="640" height="1333" loading="lazy" alt="Choosing a garment in MerchForm"></div>
+            <span class="step-num">1</span>
+            <h3>Pick a tee</h3>
+            <p>Choose the fit, then a fabric shade, or match your blank with the eyedropper.</p>
+          </div>
+          <div class="step">
+            <div class="phone"><img src="/assets/device-text.png" width="640" height="1333" loading="lazy" alt="Adding Golden Hour lettering to a white tee"></div>
+            <span class="step-num">2</span>
+            <h3>Add your design</h3>
+            <p>From your Photos, the built-in art library or as text. Drag, pinch and twist it into place.</p>
+          </div>
+          <div class="step">
+            <div class="phone"><img src="/assets/device-export.png" width="640" height="1333" loading="lazy" alt="The export sheet: 4K image, social video, listing kit and print file"></div>
+            <span class="step-num">3</span>
+            <h3>Export</h3>
+            <p>A 4K image, a set of listing photos, a vertical video or the print file for your printer.</p>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <GetTheApp campaign="tshirt-page" />
-    </div>
+    <!-- Placement and colour -->
+    <section>
+      <div class="wrap">
+        <div class="feature">
+          <div class="feature-media reveal">
+            <div class="phone"><img src="/assets/device-flat.png" width="640" height="1333" loading="lazy" alt="The flat 2D view of a tee front with a tiger print"></div>
+          </div>
+          <div class="reveal">
+            <span class="eyebrow">Placement</span>
+            <h2>Exactly where <em>it prints.</em></h2>
+            <p class="lede">What you see on the shirt is where the print goes, at its real size.</p>
+            <ul class="ticks">
+              <li><span><b>Snaps to centre</b>, so a chest print sits straight.</span></li>
+              <li><span><b>Live size in inches</b> while you drag and pinch.</span></li>
+              <li><span><b>A flat 2D view</b> for precise work on one side.</span></li>
+              <li><span><b>Up to {count(FACTS.layersPerSide)} layers per side</b>: a chest logo and a pocket mark on one front.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feature flip">
+          <div class="feature-media reveal">
+            <div class="phone"><img src="/assets/device-twotone.png" width="640" height="1333" loading="lazy" alt="A rose on a white long sleeve tee, with its outline and fill colours"></div>
+          </div>
+          <div class="reveal">
+            <span class="eyebrow">Colour</span>
+            <h2>The shirt <em>and</em> the art.</h2>
+            <p class="lede">Match your blanks and your brand without leaving the app.</p>
+            <ul class="ticks">
+              <li><span><b>{count(FACTS.fabricShades, true)} fabric shades</b> blanks really come in, or any colour.</span></li>
+              <li><span><b>Body and sleeves</b> can be different colours.</span></li>
+              <li><span><b>Recolour the artwork</b>, outline and fill.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finishes -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Finishes</span>
+          <h2>Not just <em>print.</em></h2>
+          <p class="lede">{count(FACTS.finishes, true)} finishes rendered on the fabric. See puff or embroidery on your design before you order a sample.</p>
+        </div>
+        <div class="finish-grid reveal">
+          <figure class="finish"><img src="/assets/finish-print.jpg" width="640" height="640" loading="lazy" alt="Print finish"><figcaption><b>Print</b><span>Flat ink, the standard print</span></figcaption></figure>
+          <figure class="finish"><img src="/assets/finish-puff.jpg" width="640" height="640" loading="lazy" alt="Puff finish"><figcaption><b>Puff</b><span>Raised ink you can feel</span></figcaption></figure>
+          <figure class="finish"><img src="/assets/finish-embroidery.jpg" width="640" height="640" loading="lazy" alt="Embroidery finish"><figcaption><b>Embroidery</b><span>Stitched in thread</span></figcaption></figure>
+          <figure class="finish"><img src="/assets/finish-distressed.jpg" width="640" height="640" loading="lazy" alt="Distressed finish"><figcaption><b>Distressed</b><span>Worn ink for a vintage look</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <PrintSizes />
+
+    <FaqSection faq={faq} links={[
+      { href: '/hoodie-mockup', label: 'Hoodie mockups' },
+      { href: '/#exports', label: 'Every export' },
+      { href: '/support', label: 'Help and support' },
+    ]} />
+
+    <Closing campaign="tshirt-page" images={[
+      { src: '/assets/tee-designer-r1-back.jpg', alt: 'Black tee, Stay Humble on the back' },
+      { src: '/assets/longsleeve-front.jpg', alt: 'White long sleeve tee with a red rose' },
+    ]}>Your tee, <em>ready to sell.</em></Closing>
   </main>
 </Base>

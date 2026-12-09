@@ -88,6 +88,16 @@ since each tile needs its own image.
 
 `/t-shirt-mockup` and `/hoodie-mockup` each answer one search ("3d
 t-shirt mockup", "hoodie mockup"), the same words as the App Store
+title. They are built only from the home page's pieces (hero with a
+phone and two floating cards, the garment rail, feature rows, the
+closing band) plus `PrintSizes`, `FaqSection` and `Closing` in
+`src/components/`, so they share its rhythm: centred section heads, the
+same image sizes, two Embers (hero button, closing button). A first
+version with a free-form layout and a 3-across photo grid read as
+unfinished; don't go back to that. Phone screenshots (`device-*.png`)
+are the App Store shots in `Releasing/SS/engine/framed`, resized to
+640 x 1333; garment shots are rendered with the app's engine
+(`AssetReview/render_site.swift`).
 title. Their sizes and features come from the app's `Garment.swift` and
 exporter: change a fact there first, then here. A new garment page
 (crewneck, cap) follows the same shape and joins the footer and
