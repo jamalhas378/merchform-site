@@ -4,6 +4,14 @@
 // Store banner on iPhone) follows from them.
 import { SITE, APP_ID, appStoreURL, TERMS_URL } from '../site';
 import { posts } from '../posts';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// The stylesheet's address carries a hash of its contents. Cloudflare lets
+// browsers keep /styles.css for four hours, so after a change a returning
+// visitor got the new pages with the old styles (phones drawn full width).
+// A new hash is a new address, fetched at once; an unchanged one stays cached.
+const cssVersion = createHash('md5').update(readFileSync('public/styles.css')).digest('hex').slice(0, 10);
 
 interface Props {
   title: string;
@@ -45,7 +53,7 @@ const hasBlog = (await posts()).length > 0;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href={`/styles.css?v=${cssVersion}`}>
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
