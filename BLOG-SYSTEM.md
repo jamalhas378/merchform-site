@@ -34,7 +34,9 @@ photos without a photoshoot, launching and pricing merch.
 6. **Monthly check.** For each article live 4+ weeks: impressions,
    clicks, position from Search Console. Propose improving, merging or
    retiring the ones that get nothing, as an issue. Change nothing
-   without approval.
+   without approval. While Search Console is not connected (setup step
+   3), use Bing's numbers instead and say so in the issue, and remind
+   Hassan to try adding the service account again.
 
 Cadence: one or two articles a week at most. More is not better here.
 
@@ -125,11 +127,18 @@ Only step 1 is needed to start; autocomplete and web search need no keys.
 2. Bing Webmaster Tools (whenever there are 5 minutes): sign in, import
    merchform.app from Search Console, create an API key (Settings > API
    access), add it to the cloud environment as `BING_WEBMASTER_API_KEY`.
-3. Search Console (a few weeks in, once there is data): in Google Cloud
-   create a project, enable the Search Console API, create a service
-   account and a JSON key; in Search Console add the service account's
-   email as a user (Restricted is enough); add the JSON to the cloud
-   environment as `GSC_SERVICE_ACCOUNT_JSON`.
+3. Search Console. Done on 9 Dec 2026 except the last step: Google
+   Cloud project `merchform-seo`, Search Console API enabled, service
+   account `merchform-seo@merchform-seo.iam.gserviceaccount.com`, its
+   JSON key in the cloud environment as `GSC_SERVICE_ACCOUNT_JSON`.
+   **Not done:** adding that email in Search Console (Settings > Users
+   and permissions > Add user, Restricted). Search Console answers
+   "email not found" for every service account created since about
+   23 Apr 2026, a Google bug it has acknowledged with no fix date.
+   Decided 9 Dec: wait for the fix rather than let the service account
+   verify the domain itself (a DNS workaround that would make it a full
+   owner). Retry monthly; until it works the script reports a
+   Search Console error and the rest still runs.
 4. Schedule the Monday topic task and the monthly check.
 
 Keys go only into the cloud environment's secrets, never into the repo
