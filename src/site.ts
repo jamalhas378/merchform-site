@@ -7,7 +7,7 @@ export const APP_ID = '6827104519';
 // came from the website (Analytics > Acquisition > Campaigns). `pt` is the
 // provider token from App Store Connect's campaign link generator; until it
 // is filled in, the link still works but is not counted.
-const PROVIDER_TOKEN = '';
+const PROVIDER_TOKEN = '128233430';
 export function appStoreURL(campaign = 'site') {
   const pt = PROVIDER_TOKEN ? `&pt=${PROVIDER_TOKEN}` : '';
   return `https://apps.apple.com/app/id${APP_ID}?ct=${campaign}${pt}&mt=8`;
