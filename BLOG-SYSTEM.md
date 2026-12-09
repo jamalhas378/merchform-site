@@ -12,31 +12,96 @@ questions: print files and dpi, print sizes and placement, finishes
 (puff, embroidery, foil, distressed), DTG and screen printing, product
 photos without a photoshoot, launching and pricing merch.
 
-## The weekly cycle
+## The rhythm
 
-1. **Topics, once a week (Monday).** A scheduled task gathers data from
-   the free sources below and writes a ranked list of 5-10 topics as a
-   GitHub issue titled `Topics: week of <date>`. Each topic has: the
-   search it answers, the evidence (Search Console impressions, Bing
-   volume, autocomplete or forum questions, each linked), what MerchForm
-   can add that others can't, and the internal links it would make.
-   Nothing gets written yet.
-2. **Hassan picks** one or two by commenting on the issue, with any
-   angle or correction.
-3. **Writing.** For each pick, a branch `blog/<slug>` with one Markdown
-   file in `src/content/blog/`, and a pull request. Cloudflare builds a
-   preview at `blog-<slug>.merchform.pages.dev`; the PR description
-   links it, lists every source used, and says which claims Hassan
-   should check.
-4. **Review.** Hassan reads the preview on his phone and comments on
-   the PR. The session revises on the same branch until he approves.
-5. **Hassan merges.** Never Claude. Merging to `main` publishes it.
-6. **Monthly check.** For each article live 4+ weeks: impressions,
-   clicks, position from Search Console. Propose improving, merging or
-   retiring the ones that get nothing, as an issue. Change nothing
-   without approval.
+Three scheduled tasks in Claude Code on the web do the work, each
+following its own file in `automation/` (edit the file, not the task,
+to change what a task does). Times are Pakistan time (UTC+5).
 
-Cadence: one or two articles a week at most. More is not better here.
+| Task | When | Follows | Produces |
+|---|---|---|---|
+| Sunday planner | Sundays 8:00 | `automation/sunday-planner.md` | one issue, `Week of <date>`: about 10 scored topics, drafted community replies, this week's link item |
+| Daily writer | every day 6:00 | `automation/daily-writer.md` | one article as a pull request with a preview, or revisions Hassan asked for, or nothing |
+| Monthly review | 1st of the month, 9:00 | `automation/monthly-review.md` | one issue, `Review: <month>`: what worked, what to fix, Search Console retry |
+
+**Hassan's week** is about an hour on Sunday and a few minutes a day:
+
+- **Sunday, ~60 min,** from the week's issue: tick and order topics;
+  post the drafted replies from his own accounts; submit the week's
+  directory listing or journalist answer; anything flagged for a session
+  with Claude on his Mac (new screenshots, the next tool).
+- **Each day, 5-10 min:** read the article's preview. Merge it to
+  publish. Or comment on the PR what to change, or one of:
+  `use T4` (write topic T4 instead), `find more` (research more
+  topics), `skip today`. The next morning's run acts on it.
+
+**Claude never merges, never posts outside GitHub, never creates
+accounts.** Merging publishes; posting in communities and directories
+is Hassan's, from his own accounts (those sites ban automated posting).
+
+### The mix
+
+The planner fills each week to this mix, so nobody decides it daily:
+
+- **Guides (4-5 a week):** a real question a seller asks, answered
+  properly ("What DPI should a print file be?", "Puff print vs
+  embroidery"). These build rankings and trust. MerchForm appears only
+  where it truly helps.
+- **Product posts (1-2 a week):** a task done in MerchForm ("How to make
+  a hoodie mockup on iPhone"), real steps, real screenshots.
+- **Comparisons (at most 1 a week, only once 10 articles are live):**
+  "Best 3D mockup apps for iPhone", "MerchForm vs Placeit". Every claim
+  about another product comes from that product's own page, linked, and
+  says where it is better. No invented ratings or reviews.
+- **Tools (about one a month, built with Hassan, not by a task):** a
+  free page that does a job, like the print size and DPI calculator.
+  Tools earn links that articles don't. The planner suggests the next
+  one when it sees a question asked again and again.
+
+### Choosing a topic
+
+Every topic in the issue is scored on three things, and must pass the
+first two:
+
+1. **Demand.** It appears in autocomplete, has Bing impressions, or real
+   people ask it on Reddit or forums (linked). Nobody searches it, no
+   article.
+2. **Can we win it.** Search it and read the top 10. Hard: the results
+   are Canva, Placeit, Printful, Freepik, Adobe and the like, with good
+   pages. An opening: Reddit or Quora threads, thin or old pages,
+   off-topic pages, or nobody answering the exact question. List what
+   ranks and give a verdict: easy, possible, hard. Long-tail first; a
+   hard keyword only if it matches the brand exactly, at most one a week.
+3. **Brand fit.** High: MerchForm solves it. Medium: our audience cares
+   (starting a brand, print on demand). Low: skip unless it is easy.
+
+No topic may overlap a live article or an open PR; one search, one page.
+
+### The quality gate
+
+The writer checks every article against this before opening a PR; if
+it can't pass, it says why on the issue and skips the day.
+
+1. The answer is in the first two or three sentences. No warm-up.
+2. Something only we can say: real print sizes, real export facts, real
+   screenshots, what we tested. Not a rewrite of what already ranks.
+3. Every outside claim has a source, linked in the article or the PR.
+4. As long as the answer needs. No padding.
+5. Links to two or three related pages, and at least one existing page
+   links back (edited in the same PR).
+6. Would a seller bookmark it? If not, it isn't ready.
+7. The writing rules below.
+
+At most one article a day, never a quota: a day with no good topic is
+skipped. Three unmerged article PRs open means no new article until
+Hassan catches up; that day only revisions.
+
+### Links (backlinks)
+
+`marketing/links.md` is the tracker: every directory, community thread,
+journalist answer and partner, with its status, so nothing is done
+twice. The planner drafts; Hassan posts. Never buy links or swap them
+in bulk.
 
 ## Free data sources, all automatable
 
@@ -66,7 +131,7 @@ person clicking through a website.
 ads removed). Each opens with a note that this file and `CLAUDE.md` win
 where they disagree. Which one when:
 
-- **Monday topics:** `content-strategy` and `keyword-clustering` turn the
+- **Sunday topics:** `content-strategy` and `keyword-clustering` turn the
   research report into ranked topics, one cluster per article, none
   overlapping an existing page.
 - **Writing a pick:** `content-brief` first (in the PR description), then
@@ -86,14 +151,17 @@ where they disagree. Which one when:
   (from the app repo's garment data), real export dimensions (4096 px
   stills, 300 dpi print files), how each finish is actually made. The
   app repo (`jamalhas378/merchform-ios-app`, private) and its
-  `CLAUDE.md` have the facts; quote them, never guess.
+  `CLAUDE.md` have the facts; quote them, never guess. Without the app
+  repo, the facts on this site are the source: `FACTS` in `src/site.ts`,
+  `src/components/PrintSizes.astro`, `/llms.txt`, the product pages.
 - **Every factual claim about the outside world has a source** linked
   in the PR (printer specs, file requirements, costs). If no source,
   leave it out.
 - **Images:** real ones only. The app's render tools need a Mac
   (SceneKit), so a cloud session can't make them; it lists the images
   an article needs in the PR, and Hassan or a session on his Mac adds
-  them. No stock photos, no generated garments pretending to be renders.
+  them. Existing images in `public/assets/` (garment renders, finish
+  close-ups, `device-*.png` app screenshots) may be reused. No stock photos, no generated garments pretending to be renders.
 - **Mention MerchForm only where it truly helps** the reader; the "Get
   MerchForm" box at the end is already on every article. Never a
   feature the app doesn't have (no all-over/sublimation printing, no
@@ -125,12 +193,20 @@ Only step 1 is needed to start; autocomplete and web search need no keys.
 2. Bing Webmaster Tools (whenever there are 5 minutes): sign in, import
    merchform.app from Search Console, create an API key (Settings > API
    access), add it to the cloud environment as `BING_WEBMASTER_API_KEY`.
-3. Search Console (a few weeks in, once there is data): in Google Cloud
-   create a project, enable the Search Console API, create a service
-   account and a JSON key; in Search Console add the service account's
-   email as a user (Restricted is enough); add the JSON to the cloud
-   environment as `GSC_SERVICE_ACCOUNT_JSON`.
-4. Schedule the Monday topic task and the monthly check.
+3. Search Console. Done on 9 Dec 2026 except the last step: Google
+   Cloud project `merchform-seo`, Search Console API enabled, service
+   account `merchform-seo@merchform-seo.iam.gserviceaccount.com`, its
+   JSON key in the cloud environment as `GSC_SERVICE_ACCOUNT_JSON`.
+   **Not done:** adding that email in Search Console (Settings > Users
+   and permissions > Add user, Restricted). Search Console answers
+   "email not found" for every service account created since about
+   23 Apr 2026, a Google bug it has acknowledged with no fix date.
+   Decided 9 Dec: wait for the fix rather than let the service account
+   verify the domain itself (a DNS workaround that would make it a full
+   owner). Retry monthly; until it works the script reports a
+   Search Console error and the rest still runs.
+4. The three scheduled tasks (above), created 10 Dec 2026 on Opus 5.5
+   with the `merchform-site` repository and environment.
 
 Keys go only into the cloud environment's secrets, never into the repo
 or a chat.
