@@ -1,0 +1,262 @@
+---
+// The weekly plan as a page Hassan can skim, built from plans/<week>.json.
+// Plan files live only on the `plans` branch, never on main, so this route
+// builds nothing on the live site; on the `plans` branch Cloudflare's
+// preview serves it at plans.merchform.pages.dev/plan/<week>. noindex
+// and robots.txt keep it out of search either way.
+// The JSON shape is documented in automation/plan-format.md.
+
+interface Link { label: string; url?: string }
+interface Topic {
+  id: string; type: 'guide' | 'product' | 'comparison'; title: string;
+  keyword: string; why: string;
+  demand: 'high' | 'medium' | 'low'; demandEvidence: Link[];
+  competition: 'easy' | 'possible' | 'hard'; ranking: Link[];
+  fit: 'high' | 'medium' | 'low';
+  angle: string; links?: string[]; images?: string; note?: string; reserve?: boolean;
+}
+interface Plan {
+  week: string; weekLabel: string; issue: number; generated: string;
+  summary: string; facts: { label: string; value: string }[];
+  pick: { id: string; why: string };
+  topics: Topic[]; dropped?: Link[];
+  community: { summary: string; items: { url: string; why: string; reply: string }[] };
+  linkItem?: { name: string; note?: string; fields: { label: string; value: string; copy?: boolean }[] };
+  mac?: string[]; seeds?: string[]; tool?: string;
+}
+
+export async function getStaticPaths() {
+  const files = import.meta.glob<Plan>('../../../plans/*.json', { eager: true, import: 'default' });
+  return Object.values(files).map((plan) => ({ params: { week: plan.week }, props: { plan } }));
+}
+
+const { plan } = Astro.props as { plan: Plan };
+const lvl = { high: 3, medium: 2, low: 1, easy: 3, possible: 2, hard: 1 } as const;
+const score = (t: Topic) => lvl[t.demand] + lvl[t.competition] + lvl[t.fit];
+const typeName = { guide: 'Guide', product: 'Product', comparison: 'Comparison' };
+const compName = { easy: 'Easy', possible: 'Possible', hard: 'Hard' };
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const tone = (v: string) => (v === 'high' || v === 'easy' ? 'good' : v === 'medium' || v === 'possible' ? 'mid' : 'low');
+const issueURL = `https://github.com/jamalhas378/merchform-site/issues/${plan.issue}`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{plan.weekLabel} · MerchForm blog plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wool: #F5F1EA; --bone: #FBF8F3; --sand: #E8E1D5; --stone: #CFC6B8;
+      --ink: #12100E; --ink-2: #4A453E; --muted: #6B655C; --ember: #FF5A1F;
+      --good: #2F7D52; --good-bg: #E3F0E7; --mid: #9A6A0B; --mid-bg: #F6EBCF;
+      --low: #A8432C; --low-bg: #F6E0D8;
+      --guide: #E6E9F4; --product: #F1E5F0; --comparison: #E4EEF0;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--wool); color: var(--ink); font: 16px/1.5 var(--sans); padding-bottom: 96px; }
+    a { color: var(--ink); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 40px 0 8px; }
+    .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    h1 { font: 400 52px/1.05 var(--serif); margin: 6px 0 12px; }
+    h2 { font: 400 32px/1.1 var(--serif); margin: 44px 0 6px; }
+    .lede { color: var(--ink-2); max-width: 720px; margin: 0; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 22px 0 0; }
+    .fact { background: var(--bone); border: 1px solid var(--sand); border-radius: 16px; padding: 12px 14px; }
+    .fact b { display: block; font-size: 20px; }
+    .fact span { font-size: 13px; color: var(--muted); }
+    .pick { margin-top: 18px; background: var(--ink); color: var(--wool); border-radius: 20px; padding: 18px 20px; display: flex; gap: 16px; align-items: center; }
+    .pick .id { background: var(--ember); color: var(--ink); font-weight: 700; border-radius: 12px; padding: 8px 12px; font-size: 18px; }
+    .pick p { margin: 0; }
+    .pick small { color: var(--stone); }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 6px 0 14px; }
+    .topics { display: grid; gap: 10px; }
+    details.topic { background: var(--bone); border: 1px solid var(--sand); border-radius: 18px; }
+    details.topic[open] { box-shadow: 0 14px 40px -18px rgba(18,16,14,.3); }
+    details.topic.reserve { opacity: .72; }
+    summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    .tick { width: 26px; height: 26px; accent-color: var(--ink); cursor: pointer; }
+    .t-head { min-width: 0; }
+    .t-id { font-weight: 700; color: var(--muted); margin-right: 6px; }
+    .t-title { font-weight: 700; font-size: 17px; }
+    .t-why { color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+    .chip.type-guide { background: var(--guide); } .chip.type-product { background: var(--product); } .chip.type-comparison { background: var(--comparison); }
+    .chip.good { background: var(--good-bg); color: var(--good); }
+    .chip.mid { background: var(--mid-bg); color: var(--mid); }
+    .chip.low { background: var(--low-bg); color: var(--low); }
+    .chip.plain { background: var(--sand); color: var(--ink-2); }
+    .score { text-align: right; }
+    .score b { font-size: 22px; }
+    .score span { color: var(--muted); font-size: 13px; }
+    .bar { width: 84px; height: 6px; background: var(--sand); border-radius: 6px; margin-top: 4px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--ink); border-radius: 6px; }
+    .body { padding: 0 16px 16px 62px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; font-size: 14.5px; }
+    .body h4 { margin: 8px 0 4px; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+    .body ul { margin: 0; padding-left: 18px; }
+    .body p { margin: 0; }
+    .body .wide { grid-column: 1 / -1; }
+    .note { background: var(--mid-bg); border-radius: 12px; padding: 8px 12px; }
+    .card { background: var(--bone); border: 1px solid var(--sand); border-radius: 18px; padding: 16px 18px; margin-top: 12px; }
+    .field { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; padding: 10px 0; border-top: 1px solid var(--sand); align-items: start; font-size: 14.5px; }
+    .field:first-of-type { border-top: 0; }
+    .field .k { color: var(--muted); font-weight: 700; font-size: 13px; }
+    .copy { border: 1px solid var(--stone); background: var(--wool); border-radius: 10px; padding: 4px 10px; font: 700 12.5px var(--sans); cursor: pointer; }
+    .bar-fixed { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(251,248,243,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--sand); }
+    .bar-fixed .wrap { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
+    #picked { font-weight: 700; }
+    #picked span { color: var(--muted); font-weight: 500; }
+    .go { background: var(--ember); color: var(--ink); border: 0; border-radius: 14px; padding: 12px 18px; font: 700 15px var(--sans); cursor: pointer; white-space: nowrap; }
+    .go:disabled { background: var(--sand); color: var(--muted); cursor: default; }
+    @media (max-width: 720px) {
+      h1 { font-size: 40px; }
+      summary { grid-template-columns: 30px 1fr; }
+      .score { grid-column: 2; text-align: left; display: flex; gap: 8px; align-items: center; }
+      .bar { margin: 0; }
+      .body { grid-template-columns: 1fr; padding-left: 16px; }
+      .field { grid-template-columns: 1fr auto; }
+      .field .k { grid-column: 1 / -1; }
+      .pick { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">MerchForm blog · weekly plan</div>
+      <h1>{plan.weekLabel}</h1>
+      <p class="lede">{plan.summary}</p>
+      <div class="facts">
+        {plan.facts.map((f) => <div class="fact"><b>{f.value}</b><span>{f.label}</span></div>)}
+      </div>
+      <div class="pick">
+        <div class="id">{plan.pick.id}</div>
+        <p><small>Today's pick</small><br><b>{plan.topics.find((t) => t.id === plan.pick.id)?.title}</b><br>{plan.pick.why}</p>
+      </div>
+    </header>
+
+    <h2>Topics</h2>
+    <p class="lede">Tick the ones to write, in the order you want them. Tap a topic for the research behind it.</p>
+    <div class="legend">
+      <span><b>Demand</b>: do people search it</span>
+      <span><b>Competition</b>: how hard to rank</span>
+      <span><b>Fit</b>: how well MerchForm answers it</span>
+      <span><b>Score</b>: all three, out of 9</span>
+    </div>
+    <div class="topics">
+      {plan.topics.map((t) => (
+        <details class={`topic${t.reserve ? ' reserve' : ''}`}>
+          <summary>
+            <input class="tick" type="checkbox" data-id={t.id} aria-label={`Write ${t.id}`} onclick="event.stopPropagation()">
+            <div class="t-head">
+              <div><span class="t-id">{t.id}</span><span class="t-title">{t.title}</span></div>
+              <div class="t-why">{t.why}</div>
+              <div class="chips">
+                <span class={`chip type-${t.type}`}>{typeName[t.type]}</span>
+                <span class={`chip ${tone(t.demand)}`}>Demand: {cap(t.demand)}</span>
+                <span class={`chip ${tone(t.competition)}`}>Competition: {compName[t.competition]}</span>
+                <span class={`chip ${tone(t.fit)}`}>Fit: {cap(t.fit)}</span>
+                {t.images && <span class="chip plain">Needs images</span>}
+                {t.reserve && <span class="chip plain">Reserve</span>}
+              </div>
+            </div>
+            <div class="score"><b>{score(t)}</b><span>/9</span><div class="bar"><i style={`width:${(score(t) / 9) * 100}%`}></i></div></div>
+          </summary>
+          <div class="body">
+            <div><h4>Search</h4><p>{t.keyword}</p></div>
+            <div><h4>What only we can add</h4><p>{t.angle}</p></div>
+            <div><h4>Why there's demand</h4><ul>{t.demandEvidence.map((e) => <li>{e.url ? <a href={e.url} target="_blank" rel="noopener">{e.label}</a> : e.label}</li>)}</ul></div>
+            <div><h4>What ranks now</h4><ul>{t.ranking.map((e) => <li>{e.url ? <a href={e.url} target="_blank" rel="noopener">{e.label}</a> : e.label}</li>)}</ul></div>
+            {t.links && <div><h4>Links to and from</h4><p>{t.links.join(' · ')}</p></div>}
+            {t.images && <div><h4>Images</h4><p>{t.images}</p></div>}
+            {t.note && <div class="wide note">{t.note}</div>}
+          </div>
+        </details>
+      ))}
+    </div>
+    {plan.dropped && plan.dropped.length > 0 && (
+      <p class="lede" style="margin-top:12px;font-size:14px">Left out: {plan.dropped.map((d) => d.label).join('; ')}.</p>
+    )}
+
+    {plan.linkItem && (
+      <>
+        <h2>This week's link: {plan.linkItem.name}</h2>
+        {plan.linkItem.note && <p class="lede">{plan.linkItem.note}</p>}
+        <div class="card">
+          {plan.linkItem.fields.map((f) => (
+            <div class="field">
+              <div class="k">{f.label}</div>
+              <div class="v">{f.value}</div>
+              {f.copy ? <button class="copy" data-copy={f.value}>Copy</button> : <span></span>}
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+
+    <h2>Community replies</h2>
+    <p class="lede">{plan.community.summary}</p>
+    {plan.community.items.map((c) => (
+      <div class="card">
+        <p><a href={c.url} target="_blank" rel="noopener">{c.url}</a></p>
+        <p class="lede" style="margin:6px 0">{c.why}</p>
+        <div class="field"><div class="k">Reply</div><div class="v">{c.reply}</div><button class="copy" data-copy={c.reply}>Copy</button></div>
+      </div>
+    ))}
+
+    {(plan.mac?.length || plan.tool || plan.seeds?.length) && (
+      <>
+        <h2>For a session with Claude</h2>
+        <div class="card">
+          {plan.mac?.map((m) => <div class="field"><div class="k">Mac render</div><div class="v">{m}</div><span></span></div>)}
+          {plan.tool && <div class="field"><div class="k">Next tool</div><div class="v">{plan.tool}</div><span></span></div>}
+          {plan.seeds?.length && <div class="field"><div class="k">Seeds to track</div><div class="v">{plan.seeds.join(', ')}</div><span></span></div>}
+        </div>
+      </>
+    )}
+    <p class="lede" style="margin:28px 0 0;font-size:13px">Generated {plan.generated}. The record is <a href={issueURL}>issue #{plan.issue}</a>.</p>
+  </div>
+
+  <div class="bar-fixed">
+    <div class="wrap">
+      <div id="picked">Nothing picked yet</div>
+      <button class="go" id="go" disabled>Send picks</button>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ issueURL }}>
+    const order = [];
+    const picked = document.getElementById('picked');
+    const go = document.getElementById('go');
+    const show = () => {
+      if (!order.length) { picked.innerHTML = 'Nothing picked yet'; go.disabled = true; return; }
+      picked.innerHTML = 'Write: ' + order.join(' → ');
+      go.disabled = false;
+    };
+    document.querySelectorAll('.tick').forEach((box) => box.addEventListener('change', () => {
+      const id = box.dataset.id; const i = order.indexOf(id);
+      if (box.checked && i < 0) order.push(id); if (!box.checked && i >= 0) order.splice(i, 1);
+      show();
+    }));
+    go.addEventListener('click', async () => {
+      const text = 'write ' + order.join(', ');
+      try { await navigator.clipboard.writeText(text); } catch (e) {}
+      go.textContent = 'Copied: paste it as a comment';
+      window.open(issueURL + '#new_comment_field', '_blank');
+    });
+    document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Select it'; }
+    }));
+  </script>
+</body>
+</html>

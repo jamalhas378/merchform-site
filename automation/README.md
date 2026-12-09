@@ -11,6 +11,9 @@ explains the system; these files are the steps.
 | `daily-writer.md` | Daily writer | every day 6:00 |
 | `monthly-review.md` | Monthly review | 1st of the month, 9:00 |
 
+`plan-format.md`: the weekly plan page (`plans` branch, previewed at
+`plans.merchform.pages.dev/plan/<date>`) and its JSON.
+
 Every task: read `CLAUDE.md` and `BLOG-SYSTEM.md` first. Never merge,
 never push to `main`, never close an issue Hassan opened, never post
 anywhere but this repository's issues and pull requests. If something

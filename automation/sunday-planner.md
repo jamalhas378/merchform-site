@@ -43,34 +43,31 @@ needs to submit it (listing text, category, short and long description,
 which screenshots from `public/assets/`). If the list is done, suggest
 new candidates instead.
 
-## 6. Post the issue
+## 6. Publish the plan page
 
-`gh issue create --label weekly-plan --title "Week of <Monday date>"`.
-Body, in this order:
+Write the whole plan as `plans/<Monday date>.json` on the `plans`
+branch, exactly as `automation/plan-format.md` says, and check that
+`npm run build` builds `/plan/<date>`. This page is what Hassan reads;
+make it skimmable: one-sentence `why`, honest levels, short labels.
+
+## 7. Post the issue
+
+The issue is the short record; the page is where the detail lives.
+`gh issue create --label weekly-plan --title "Week of <Monday date>"`,
+body:
 
 ```
-## Topics (tick the ones to write; order = writing order)
-- [ ] **T1 · Guide · <working title>**
-  Search: "<keyword>" · Demand: <evidence, linked> · Ranking now: <top
-  results, one line each> · Verdict: easy|possible|hard · Fit: high|medium
-  · What only we can add: <one line> · Links to/from: <our pages>
-...
+**Read the plan:** https://plans.merchform.pages.dev/plan/<date>
 
-## Today's pick
-T? — why.
+Today's pick: T? <title>
 
-## Community replies (post from your account)
-1. <thread link> — <why> 
-   > drafted reply
+- [ ] T1 · <title> · <Type> · score <n>/9
+- [ ] T2 ...
 
-## Link item
-<the prepared submission>
-
-## Next tool idea (only if one stands out)
-
-## Reply here
-Tick topics, reorder by editing, or comment. The daily writer reads
-this issue every morning: `use T4`, `find more`, `skip today`.
+Pick on the page (Send picks copies `write T1, T3, ...`; paste it here
+as a comment) or tick above. Other commands: `use T4`, `find more`,
+`skip today`.
 ```
 
-Plain English, no em dashes. Then stop: the planner writes no articles.
+Then stop: the planner writes no articles. If the page could not be
+published, put the full plan in the issue instead and say why.
