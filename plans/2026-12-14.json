@@ -1,0 +1,238 @@
+{
+  "week": "2026-12-14",
+  "weekLabel": "Week of 14 December",
+  "issue": 9,
+  "generated": "9 Dec 2026, by the Sunday planner (first run)",
+  "summary": "The first plan. Nothing is live yet, so this week is all guides and product posts: no comparisons until 10 articles are live. Every topic below was searched and its top results read.",
+  "facts": [
+    { "label": "topics researched", "value": "10" },
+    { "label": "articles live", "value": "0" },
+    { "label": "Bing, biggest topic (90 days)", "value": "837" },
+    { "label": "Search Console", "value": "Waiting on Google" }
+  ],
+  "pick": { "id": "T1", "why": "It replaces the sample draft, the later guides link to it, and it needs no new images." },
+  "topics": [
+    {
+      "id": "T1", "type": "guide", "title": "What DPI should a print file be?",
+      "keyword": "print file dpi · dpi for print quality · dtg printing file requirements",
+      "why": "Every printer gives a different number and nobody puts them side by side.",
+      "demand": "medium",
+      "demandEvidence": [
+        { "label": "Google autocomplete: \"print file dpi\", \"dtg print file\"" },
+        { "label": "Adobe forum: someone asking exactly this, told 72 dpi is fine (it isn't)", "url": "https://community.adobe.com/t5/photoshop/dpi-for-printing-t-shirts-question/m-p/9072951" }
+      ],
+      "competition": "possible",
+      "ranking": [
+        { "label": "Printful design guide (150 to 300 dpi)", "url": "https://www.printful.com/printful-design-guide" },
+        { "label": "Custom Ink resolution guide (300 ideal, 200 minimum)", "url": "https://www.customink.com/blog/image-resolution-guide/" },
+        { "label": "Apliiq help article", "url": "https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-digital-print" },
+        { "label": "Adobe forum thread and Printful help centre" }
+      ],
+      "fit": "high",
+      "angle": "What 300 dpi means in pixels for real print areas (12 x 16 in front = 3600 x 4800 px; 4 x 4 in sleeve = 1200 x 1200 px), how to check a file before upload, and a table of what three named printers ask for.",
+      "links": ["/t-shirt-mockup", "/hoodie-mockup", "/support"],
+      "note": "Replaces the sample draft at the same address, /blog/print-file-dpi."
+    },
+    {
+      "id": "T2", "type": "guide", "title": "Puff print vs embroidery: which to choose",
+      "keyword": "puff print vs embroidery · puff print and embroidery",
+      "why": "The top results mix up puff print with puff embroidery. Nobody answers the real question.",
+      "demand": "medium",
+      "demandEvidence": [
+        { "label": "Google autocomplete: \"puff print vs embroidery\", \"puff print with embroidery\"" },
+        { "label": "Adobe forum: a new brand choosing between raised finishes", "url": "https://community.adobe.com/t5/photoshop-ecosystem-discussions/please-help-how-to-create-3d-puff-foam-print-effect-for-hoodie-mockup/m-p/12643623" }
+      ],
+      "competition": "easy",
+      "ranking": [
+        { "label": "Printful glossary: 3D puff embroidery (a different thing)", "url": "https://www.printful.com/glossary/3d-puff-embroidery" },
+        { "label": "Printful: embroidered vs printed (general)", "url": "https://www.printful.com/blog/embroidered-vs-printed" },
+        { "label": "Coastal Reign: flat vs puff embroidery (different question)", "url": "https://coastalreign.com/blog/learn/flat-embroidery-vs-puff-embroidery" },
+        { "label": "Small vendor pages" }
+      ],
+      "fit": "high",
+      "angle": "Both finishes side by side on the same garment from our renders, what artwork suits each (bold shapes vs fine detail), a decision table, and the puff print vs puff embroidery mix-up cleared up.",
+      "links": ["/hoodie-mockup", "/t-shirt-mockup", "T5 later"]
+    },
+    {
+      "id": "T3", "type": "product", "title": "How to mock up a puff print hoodie on iPhone",
+      "keyword": "puff print mockup · 3d puff print mockup",
+      "why": "People print a sample batch just to see puff. Nothing online shows it without one.",
+      "demand": "medium",
+      "demandEvidence": [
+        { "label": "Google autocomplete: \"puff print mockup free\"" },
+        { "label": "Adobe forum: asks exactly this, says most people print a batch and photograph it", "url": "https://community.adobe.com/t5/photoshop-ecosystem-discussions/please-help-how-to-create-3d-puff-foam-print-effect-for-hoodie-mockup/m-p/12643623" }
+      ],
+      "competition": "easy",
+      "ranking": [
+        { "label": "Generic hoodie mockup guides: Morphic", "url": "https://morphic.com/resources/how-to/create-a-hoodie-mockup" },
+        { "label": "Tuts+ black hoodie mockup in Photoshop", "url": "https://design.tutsplus.com/tutorials/how-to-make-a-black-hoodie-mockup-in-photoshop--cms-107020" },
+        { "label": "One paid puff jacket PSD on Creative Market", "url": "https://creativemarket.com/MoccaMockups/585918-Puff-Jacket-Mock-up" },
+        { "label": "Canva, Artboard Studio" }
+      ],
+      "fit": "high",
+      "angle": "Real steps in the app: place the art, pick the Puff finish, export stills and a spin video. Plus which artwork puffs well.",
+      "links": ["/hoodie-mockup", "T2"],
+      "images": "A puff print hoodie render, front and three quarter, from a Mac session."
+    },
+    {
+      "id": "T4", "type": "guide", "title": "How big should a hoodie print be?",
+      "keyword": "hoodie print size · hoodie mockup size · hoodie template size",
+      "why": "The facts are scattered across five pages; nobody gives one clear answer.",
+      "demand": "high",
+      "demandEvidence": [
+        { "label": "Google autocomplete for all three searches" },
+        { "label": "Bing: 540 impressions in 90 days on the \"hoodie mockup\" family" }
+      ],
+      "competition": "possible",
+      "ranking": [
+        { "label": "Printful hoodie placement guide", "url": "https://printful.com/blog/hoodie-logo-placement-guide" },
+        { "label": "Sticker Mule hoodie FAQ (13 x 9.5 to 15 x 11 in)", "url": "https://www.stickermule.com/support/faq/hoodies" },
+        { "label": "Rush Order Tees (the pocket limits height to about 10 in)", "url": "https://www.rushordertees.com/blog/how-to-choose-best-custom-hoodie" },
+        { "label": "Recraft" }
+      ],
+      "fit": "high",
+      "angle": "Our 12 x 16 in front and back and 4 x 4 in sleeves, what the pocket and drawstrings do to the usable front, left chest vs full front, pixels at 300 dpi.",
+      "links": ["/hoodie-mockup", "T1"]
+    },
+    {
+      "id": "T5", "type": "guide", "title": "What is puff print? (and can you wash it)",
+      "keyword": "what is puff print · can you wash puff print",
+      "why": "A long list of care questions that today's pages answer thinly.",
+      "demand": "medium",
+      "demandEvidence": [
+        { "label": "Google autocomplete: a long \"can you wash / dry / iron puff print\" family" },
+        { "label": "Bing: 138 impressions in 90 days for \"puff print\"" }
+      ],
+      "competition": "possible",
+      "ranking": [
+        { "label": "Printify knowledge hub", "url": "https://printify.com/knowledge-hub/what-is-puff-print/" },
+        { "label": "Realthread", "url": "https://realthread.com/puff-print" },
+        { "label": "Qikink glossary", "url": "https://qikink.com/glossary/puff-print/" },
+        { "label": "Ricoma and small print shops, mostly selling the service" }
+      ],
+      "fit": "high",
+      "angle": "Our close-up render, what artwork survives puff (thin lines and small text fill in), care answers with sources.",
+      "links": ["T2", "T3", "/t-shirt-mockup"]
+    },
+    {
+      "id": "T6", "type": "guide", "title": "How to get a distressed print look",
+      "keyword": "distressed print effect · how to distress print on t shirt",
+      "why": "Today's pages cover either editing the artwork or printing it differently, never both.",
+      "demand": "medium",
+      "demandEvidence": [ { "label": "Google autocomplete for all three phrasings" } ],
+      "competition": "possible",
+      "ranking": [
+        { "label": "Rush Order Tees", "url": "https://www.rushordertees.com/blog/custom-distressed-t-shirt-designs-effects/" },
+        { "label": "Printful: vintage t-shirts", "url": "https://www.printful.com/blog/how-to-make-vintage-t-shirts" },
+        { "label": "Tuts+ Photoshop tutorial", "url": "https://design.tutsplus.com/tutorials/how-to-make-a-distressed-t-shirt-design-in-photoshop--cms-36083" },
+        { "label": "Screenprinting Magazine" }
+      ],
+      "fit": "high",
+      "angle": "The artwork route and the printing route in one place, our Distressed finish render, and what to tell the printer.",
+      "links": ["T1", "T5", "/t-shirt-mockup"],
+      "images": "Better with a distressed print on a dark tee beside the existing close-up."
+    },
+    {
+      "id": "T7", "type": "product", "title": "How to make a front and back t-shirt mockup",
+      "keyword": "t shirt mockup front and back",
+      "why": "One of the strongest autocomplete families, and every result is a pile of PSD templates.",
+      "demand": "high",
+      "demandEvidence": [ { "label": "Google autocomplete: \"front and back\" with free, psd, black, white" } ],
+      "competition": "possible",
+      "ranking": [
+        { "label": "Adobe Express guide", "url": "https://www.adobe.com/uk/express/learn/blog/t-shirt-mockup" },
+        { "label": "Pacdora generator", "url": "https://pacdora.com/tools/front-and-back-t-shirt-mockup" },
+        { "label": "Mockey", "url": "https://mockey.ai/mockups/front-and-back-t-shirt-mockup" },
+        { "label": "Adobe Stock, Speckyboy" }
+      ],
+      "fit": "high",
+      "angle": "One garment with front and back printed separately, exported as a pair and as a flip video, with real screenshots.",
+      "links": ["/t-shirt-mockup"],
+      "note": "Check /t-shirt-mockup doesn't already answer this; if it does, link to it instead of writing."
+    },
+    {
+      "id": "T8", "type": "guide", "title": "What size should a t-shirt design be?",
+      "keyword": "t shirt design size · t shirt mockup size",
+      "why": "Big demand, but many good printer pages already rank.",
+      "demand": "high",
+      "demandEvidence": [ { "label": "Google autocomplete; most printers write this page" } ],
+      "competition": "hard",
+      "ranking": [
+        { "label": "Vistaprint", "url": "https://www.vistaprint.com/hub/t-shirt-design-sizes" },
+        { "label": "Bonfire", "url": "https://www.bonfire.com/blog/t-shirt-design-size/" },
+        { "label": "Printify", "url": "https://printify.com/blog/t-shirt-design-size/" },
+        { "label": "Printful, Fourthwall, ooShirts" }
+      ],
+      "fit": "high",
+      "angle": "Real print areas and pixel sizes, and mockups of the same art at 8, 10 and 12 in wide.",
+      "links": ["T1", "T4", "/t-shirt-mockup"],
+      "reserve": true,
+      "note": "Reserve: write it after T1 and T4 have been live a week."
+    },
+    {
+      "id": "T9", "type": "guide", "title": "Embroidery vs screen printing: cost and when each wins",
+      "keyword": "embroidery vs screen printing",
+      "why": "Strong, well-kept pages rank, and we add little beyond renders.",
+      "demand": "medium",
+      "demandEvidence": [ { "label": "Google autocomplete, including \"what is cheaper\"" } ],
+      "competition": "hard",
+      "ranking": [
+        { "label": "Custom Ink", "url": "https://www.customink.com/help_center/embroidery-vs-screen-printing" },
+        { "label": "Printful", "url": "https://www.printful.com/blog/embroidery-vs-screen-printing" },
+        { "label": "Printify", "url": "https://printify.com/blog/embroidery-vs-screen-printing/" },
+        { "label": "Rush Order Tees, Alsco, Quality Logo Products" }
+      ],
+      "fit": "medium",
+      "angle": "Little beyond our renders.",
+      "reserve": true,
+      "note": "Reserve: only if a week comes up short."
+    },
+    {
+      "id": "T10", "type": "guide", "title": "How to start a clothing brand with no money",
+      "keyword": "how to start a clothing brand with no money",
+      "why": "The biggest demand we saw, against big established pages.",
+      "demand": "high",
+      "demandEvidence": [
+        { "label": "A long Google autocomplete family" },
+        { "label": "Bing: 837 impressions in 90 days for the head term" }
+      ],
+      "competition": "hard",
+      "ranking": [ { "label": "Shopify, Printful and Oberlo-style guides, plus YouTube" } ],
+      "fit": "medium",
+      "angle": "Testing designs with mockups before ordering stock, and print on demand as a start with no inventory.",
+      "reserve": true,
+      "note": "Leave unticked until a few articles are live."
+    }
+  ],
+  "dropped": [
+    { "label": "\"print on demand product photos\": no autocomplete, 0 on Bing" },
+    { "label": "\"clothing brand on a budget\": people mean cheap clothes, not starting a brand" }
+  ],
+  "community": {
+    "summary": "None this week. No articles are live yet, and the cloud can't read Reddit (it refuses the requests). Once T1 or T2 is live, the planner will give you ready searches and drafted answers instead.",
+    "items": []
+  },
+  "linkItem": {
+    "name": "AlternativeTo",
+    "note": "Drafted from our own pages; the cloud couldn't open alternativeto.net to check the form. Submit at alternativeto.net with these, then tell Claude it's done.",
+    "fields": [
+      { "label": "Name", "value": "MerchForm", "copy": true },
+      { "label": "Website", "value": "https://merchform.app", "copy": true },
+      { "label": "Platform", "value": "iPhone (iOS 17 or later)" },
+      { "label": "Pricing", "value": "Freemium: free to download and try your own design in 3D, then Pro (weekly, yearly or one-time)." },
+      { "label": "Category", "value": "Photos & Graphics (or Design)" },
+      { "label": "Tags", "value": "mockup, t-shirt mockup, 3D, print on demand, apparel, clothing design", "copy": true },
+      { "label": "Alternative to", "value": "Placeit, Smartmockups, Mockup Generator by Printful" },
+      { "label": "Short description", "value": "3D clothing mockups on iPhone: put your design on a tee, hoodie or cap and export 4K photos, print files and spin videos.", "copy": true },
+      { "label": "Long description", "value": "MerchForm puts your artwork on a 3D garment on your iPhone and exports what you need to sell it. Place your design on the front, back or sleeves and see its real print size in inches. Try finishes such as puff, embroidery, distressed or foil, rendered on the fabric, and colour the body, sleeves, hood and pocket separately. Export 4096 x 4096 product photos (with a backdrop or transparent), a listing kit, 9:16 spin and reveal videos, and a transparent 300 dpi PNG print file for every printed side. No account and no cloud: designs stay on the phone. Made for small streetwear brands, print on demand sellers and people starting a clothing line.", "copy": true },
+      { "label": "Screenshots", "value": "device-editor.png, device-finish.png, device-garments.png, device-export.png (in public/assets), plus hoodie-three.jpg as a feature image." },
+      { "label": "Icon", "value": "Use the App Store icon; the site's icon-96.png is too small." }
+    ]
+  },
+  "mac": [
+    "T3: a puff print hoodie render, front and three quarter.",
+    "T6: a distressed print on a dark tee."
+  ],
+  "seeds": ["puff print mockup", "hoodie print size", "t shirt design size", "puff print vs embroidery"],
+  "tool": "The print size and DPI calculator: T1, T4 and T8 all answer pieces of \"how many pixels does my design need at this size\". Build it after T1 is live, and T1 links to it."
+}
