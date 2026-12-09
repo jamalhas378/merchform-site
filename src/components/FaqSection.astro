@@ -1,0 +1,18 @@
+---
+interface Props { faq: readonly (readonly [string, string])[]; links: { href: string; label: string }[] }
+const { faq, links } = Astro.props;
+---
+<section class="section">
+  <div class="wrap faq-wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to <em>know.</em></h2>
+    </div>
+    <div class="faq reveal">
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+    <div class="related">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+  </div>
+</section>

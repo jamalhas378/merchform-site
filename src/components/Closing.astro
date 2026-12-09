@@ -1,0 +1,23 @@
+---
+// The sand band that ends a product page, as on the home page. Its button
+// is the page's second and last Ember.
+import { appStoreURL, FACTS } from '../site';
+interface Props { campaign: string; images: { src: string; alt: string }[] }
+const { campaign, images } = Astro.props;
+---
+<section class="wrap">
+  <div class="closing reveal">
+    <div class="closing-copy">
+      <span class="eyebrow">MerchForm</span>
+      <h2><slot /></h2>
+      <p class="lede">Free to download on the App Store, for {FACTS.platform}. Try it on your own design first.</p>
+      <a class="btn btn-ember" href={appStoreURL(campaign)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+    <div class="closing-media">
+      {images.map((i) => <img src={i.src} width="800" height="1000" loading="lazy" alt={i.alt}>)}
+    </div>
+  </div>
+</section>

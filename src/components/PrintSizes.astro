@@ -1,0 +1,23 @@
+---
+// The print-area table for a top: front, back and sleeves. Sizes come from
+// the app's Garment.swift; every top shares them today.
+interface Props { note?: string }
+const { note = 'The print area is the reference for the inch readout, not a limit: artwork can go anywhere on the panel.' } = Astro.props;
+const rows = [['Front', 12, 16], ['Back', 12, 16], ['Each sleeve', 4, 4]] as const;
+---
+<section class="section">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Print sizes</span>
+      <h2>Real sizes, <em>in inches.</em></h2>
+      <p class="lede">The app shows your print's size as you place it, and the print file comes out at that size, at 300 dpi.</p>
+    </div>
+    <div class="spec-card reveal">
+      <table class="spec">
+        <tr><th>Side</th><th>Print area</th><th>At 300 dpi</th></tr>
+        {rows.map(([side, w, h]) => <tr><td>{side}</td><td>{w} &times; {h} in</td><td>{w * 300} &times; {h * 300} px</td></tr>)}
+      </table>
+      <p class="small">{note}</p>
+    </div>
+  </div>
+</section>
