@@ -23,6 +23,8 @@ npm run build    # what Cloudflare runs; output in dist/
   `privacy`, `support`, `404`, the blog, and
   `sitemap.xml.ts`, which lists every page and published article.
 - `public/` — `styles.css`, images in `assets/`, icons, `robots.txt`.
+- `automation/` — what the scheduled blog tasks do, step by step;
+  `marketing/links.md` — the backlink tracker.
 - `src/pages/llms.txt.ts` — `/llms.txt`, a plain description of the app
   for AI assistants, built from `FACTS` and listing every article.
 - `scripts/keyword-research.mjs` (`npm run research`) — free keyword
@@ -63,8 +65,9 @@ demotes the thin ones.
 
 ## The blog workflow
 
-`BLOG-SYSTEM.md`: weekly topics as an issue, Hassan picks, one branch
-and pull request per article with a preview, Hassan reviews and merges.
+`BLOG-SYSTEM.md`: a Sunday issue of scored topics, Hassan ticks them,
+a daily task writes one as a pull request with a preview, Hassan reviews
+and merges. The steps each task follows are in `automation/`.
 **Claude never merges to `main`**; merging publishes.
 
 ## Rules
@@ -102,8 +105,7 @@ version with a free-form layout and a 3-across photo grid read as
 unfinished; don't go back to that. Phone screenshots (`device-*.png`)
 are the App Store shots in `Releasing/SS/engine/framed`, resized to
 640 x 1333; garment shots are rendered with the app's engine
-(`AssetReview/render_site.swift`).
-title. Their sizes and features come from the app's `Garment.swift` and
+(`AssetReview/render_site.swift`). Their sizes and features come from the app's `Garment.swift` and
 exporter: change a fact there first, then here. A new garment page
 (crewneck, cap) follows the same shape and joins the footer and
 `sitemap.xml.ts`. `/about` has no person's name yet; add one if Hassan
