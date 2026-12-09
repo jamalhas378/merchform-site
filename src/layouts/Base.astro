@@ -90,6 +90,29 @@ const hasBlog = (await posts()).length > 0;
   </footer>
 
   <script is:inline>
+    // Campaign passthrough. A link from TikTok, YouTube etc. to
+    // merchform.app/?ct=tiktok keeps "tiktok" for this visit (this tab,
+    // every page) and puts it on every App Store button, so App Store
+    // Connect credits the download to TikTok, not to the website button.
+    // Nothing leaves the browser: the word lives in sessionStorage only.
+    (function () {
+      var KEY = 'mf-ct', ok = /^[a-z0-9][a-z0-9_-]{0,39}$/;
+      var ct = null;
+      try {
+        var p = new URLSearchParams(location.search).get('ct');
+        p = p && p.toLowerCase();
+        if (p && ok.test(p)) sessionStorage.setItem(KEY, p);
+        ct = sessionStorage.getItem(KEY);
+      } catch (e) { return; }
+      if (!ct || !ok.test(ct)) return;
+      document.querySelectorAll('a[href^="https://apps.apple.com/app/"]').forEach(function (a) {
+        var u = new URL(a.href);
+        u.searchParams.set('ct', ct);
+        a.href = u.toString();
+      });
+    })();
+  </script>
+  <script is:inline>
     // Fade sections in as they arrive. Without this script everything is simply visible.
     (function () {
       var items = document.querySelectorAll('.reveal');
