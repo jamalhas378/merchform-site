@@ -19,7 +19,8 @@ npm run build    # what Cloudflare runs; output in dist/
 - `src/site.ts` — the App Store link (`appStoreURL(campaign)`), Terms,
   support address. Fill `PROVIDER_TOKEN` from App Store Connect's campaign
   link generator so downloads from the site are counted per `ct`.
-- `src/pages/` — `index`, `privacy`, `support`, `404`, the blog, and
+- `src/pages/` — `index`, `t-shirt-mockup`, `hoodie-mockup`, `about`,
+  `privacy`, `support`, `404`, the blog, and
   `sitemap.xml.ts`, which lists every page and published article.
 - `public/` — `styles.css`, images in `assets/`, icons, `robots.txt`.
 
@@ -70,3 +71,25 @@ and pull request per article with a preview, Hassan reviews and merges.
   own design, never free to use.
 - If the app starts collecting anything new, update `privacy` in the same
   change.
+
+## Facts that change
+
+Counts and platform (garments, finishes, artwork, fonts, fabric shades,
+layers, listing-kit shots, "iPhone", "iOS 17 or later") live in
+`FACTS`, `GARMENTS` and `FINISHES` in `src/site.ts`, each with its
+source in the app repo beside it. Pages read them (`count()` writes
+"six", `list()` writes "a, b and c"); never type one into a page. When
+the app adds a garment or a batch of artwork, change that file and
+nothing else. Blog articles don't quote counts at all (BLOG-SYSTEM.md).
+The finish grid and garment rail on the home page are still hand-written,
+since each tile needs its own image.
+
+## Product pages
+
+`/t-shirt-mockup` and `/hoodie-mockup` each answer one search ("3d
+t-shirt mockup", "hoodie mockup"), the same words as the App Store
+title. Their sizes and features come from the app's `Garment.swift` and
+exporter: change a fact there first, then here. A new garment page
+(crewneck, cap) follows the same shape and joins the footer and
+`sitemap.xml.ts`. `/about` has no person's name yet; add one if Hassan
+wants it, since a named maker helps an About page.

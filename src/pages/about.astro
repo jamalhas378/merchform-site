@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, SUPPORT_EMAIL, appStoreURL, FACTS, GARMENTS, count, list } from '../site';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: `${SITE}/about`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'MerchForm',
+    url: SITE,
+    logo: `${SITE}/icon-512.png`,
+    email: SUPPORT_EMAIL,
+    sameAs: [appStoreURL('about-jsonld').split('?')[0]],
+  },
+};
+---
+<Base title="About MerchForm" description={`Why MerchForm exists, who it is for, and how it is made: 3D merch mockups for small brands and print-on-demand sellers, on ${FACTS.platform}.`} path="/about" jsonld={jsonld}>
+  <main class="wrap doc">
+    <span class="eyebrow">About</span>
+    <h1>About MerchForm</h1>
+    <p class="lede">MerchForm is an {FACTS.platform} app that puts your artwork on a 3D garment and turns it into everything you need to sell it: product photos, print files and videos.</p>
+
+    <h2>Who it is for</h2>
+    <p>Small streetwear brands, print-on-demand sellers and anyone starting a clothing line. People who need good product images and social content for every new design, and can't book a photoshoot for each one.</p>
+
+    <h2>Why we made it</h2>
+    <p>Showing a design before it exists usually means a flat template on a computer, or a mockup app where the artwork won't go where you put it. We wanted the opposite: a garment you can turn in your hand, a print that lands exactly where your finger leaves it, and a readout that tells you its real size in inches.</p>
+    <p>Then we made the outputs count. The same design gives you a 4K product photo, a 300 dpi print file at its real size for your printer, and a vertical video for TikTok or Reels.</p>
+
+    <h2>How we work</h2>
+    <ul>
+      <li><b>Precise before anything else.</b> Placement, sizes and print files are worked out exactly, not approximated.</li>
+      <li><b>No account.</b> Open the app and start. Your designs stay on your phone; there is no cloud and nothing to sign up for.</li>
+      <li><b>Honest pricing.</b> Try the app on your own design before you pay, then choose weekly, yearly or a one-time purchase. Restore and Manage Subscription are always in Settings.</li>
+      <li><b>A person answers.</b> Write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and a real person replies.</li>
+    </ul>
+
+    <h2>What it makes</h2>
+    <p>{count(FACTS.garments, true)} garments: {list(GARMENTS.map((g) => g.short))}. {count(FACTS.finishes, true)} finishes, from print and puff to embroidery and foil. See them on the <a href="/t-shirt-mockup">t-shirt mockup</a> and <a href="/hoodie-mockup">hoodie mockup</a> pages, or on the <a href="/">home page</a>.</p>
+    <p>MerchForm launched on the App Store in November 2026. It runs on {FACTS.platform}, {FACTS.requirement}.</p>
+
+    <h2>Get in touch</h2>
+    <p>Questions, bugs or ideas for what to build next: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. More help is on the <a href="/support">support page</a>.</p>
+  </main>
+</Base>

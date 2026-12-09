@@ -5,7 +5,7 @@ import { SITE } from '../site';
 // blog index joins once it has an article.
 export async function GET() {
   const list = await posts();
-  const urls = ['/', '/privacy', '/support'];
+  const urls = ['/', '/t-shirt-mockup', '/hoodie-mockup', '/about', '/privacy', '/support'];
   if (list.length) urls.push('/blog', ...list.map((p) => `/blog/${p.id}`));
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

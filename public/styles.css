@@ -303,3 +303,36 @@ section { scroll-margin-top: 80px; }
 .get-app .btn { grid-column: 1 / -1; justify-self: start; }
 .get-app-title { font-weight: 700; margin-bottom: 4px; }
 @media (min-width: 640px) { .get-app { grid-template-columns: 56px 1fr auto; } .get-app .btn { grid-column: auto; } }
+
+/* ---------- Product pages (/t-shirt-mockup, /hoodie-mockup) and About ---------- */
+.lp-hero { display: grid; gap: 36px; align-items: center; padding: 40px 0 0; }
+.lp-hero h1 { font-size: clamp(44px, 7.5vw, 84px); margin: 14px 0 18px; }
+.lp-hero .lede { margin-bottom: 26px; }
+.lp-hero-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.lp-body { max-width: 760px; }
+.lp-body h2 { font-size: clamp(32px, 5vw, 44px); margin: 72px 0 14px; line-height: 1.05; }
+.lp-body p, .lp-body li { color: var(--ink-2); font-size: 17px; line-height: 1.6; }
+.lp-body p + p { margin-top: 14px; }
+.lp-body h3 { margin-top: 22px; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 56px; }
+.shots figure { margin: 0; border-radius: 18px; overflow: hidden; background: var(--bone); border: 1px solid var(--sand); }
+.shots img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.shots figcaption { padding: 10px 14px 12px; font-size: 13.5px; color: var(--muted); }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 20px 0 0; display: grid; gap: 18px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+.steps li::before {
+  content: counter(step); font: 400 26px/40px var(--serif); text-align: center;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--sand); color: var(--ink);
+}
+.steps b { color: var(--ink); }
+.spec { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 16px; }
+.spec th, .spec td { text-align: left; padding: 12px 10px 12px 0; border-bottom: 1px solid var(--stone); vertical-align: top; }
+.spec th { font-weight: 700; color: var(--ink); }
+.spec td { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.related { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.related a { text-decoration: none; padding: 10px 16px; border: 1px solid var(--stone); border-radius: 999px; font-weight: 500; }
+.related a:hover { border-color: var(--ink); }
+.text-links { margin-top: 22px; font-size: 15px; }
+.text-links a { text-underline-offset: 3px; margin-right: 18px; }
+@media (min-width: 640px) { .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .lp-hero { grid-template-columns: 1.15fr .85fr; gap: 64px; padding-top: 64px; } }
