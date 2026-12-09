@@ -9,11 +9,11 @@ import Closing from '../components/Closing.astro';
 import { appStoreURL, FACTS, count } from '../site';
 
 const faq = [
-  ['Is MerchForm free?', 'It is free to download, and you can put your own design on a tee and see it in 3D before you pay. Exporting images, videos and print files needs Pro, weekly, yearly or a one-time purchase.'],
+  ['Is MerchForm free?', 'It is free to download, and while you set it up you put your own design on a tee and see it in 3D, with every garment, colour and finish to try, before you pay. After that MerchForm needs Pro: weekly, yearly or a one-time purchase.'],
   ['Can I use my own design?', 'Yes. Choose any image from your Photos: a logo, a drawing, a photo. A PNG with a transparent background sits on the shirt cleanly; a JPG brings its background with it.'],
   ['I do not have a design yet. Can I still make a mockup?', `Yes. The app comes with ${FACTS.artworks} pieces of artwork, from tattoo flash to Japanese lettering, and you can set your own text in ${count(FACTS.fonts)} fonts. Every library piece can be recoloured.`],
   ['Can I print from what I export?', 'The print file is a transparent PNG at 300 dpi, at the real printed size, one for each printed side. It is the kind of file DTG printers and print-on-demand stores ask for.'],
-  ['Does it work on Android, iPad or a computer?', `No. MerchForm is for ${FACTS.platform}, running ${FACTS.requirement}.`],
+  ['Does it work on Android or a computer?', `No. MerchForm is made for ${FACTS.platform}, running ${FACTS.requirement}.`],
 ] as const;
 
 const jsonld = {

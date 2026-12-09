@@ -40,19 +40,45 @@ Cadence: one or two articles a week at most. More is not better here.
 
 ## Free data sources, all automatable
 
-No paid tools. These need no clicking by Hassan once set up:
+Everything is free. No paid SEO tools: exact Google search volume is
+paid everywhere (Semrush, Ahrefs, OpenSEO all buy it), so we rank topics
+with the free signals below and let Search Console say what works.
 
-| Source | What it gives | Access |
-|---|---|---|
-| Google Search Console API | the real searches the site appears for, impressions, clicks, position; the best topic source once there is traffic | a Google Cloud service account added as a user in Search Console; its JSON key as a secret |
-| Bing Webmaster Tools API | keyword search volume estimates (Bing's, but proportional enough to rank topics) | free account, import the site from Search Console in one click, API key from Settings |
-| Google autocomplete | what people actually type after a phrase ("puff print vs", "dtg print file") | public suggest endpoint, no key |
-| Reddit and forums | real questions in sellers' own words (r/streetwear, r/printondemand, r/screenprinting, r/smallbusiness) | public search, no key |
-| Web search | what already ranks, and what it leaves out | built in |
+`node scripts/keyword-research.mjs` (seeds in `scripts/keyword-seeds.txt`)
+pulls the automatable ones in one go and prints a Markdown report; a
+source without its key is skipped and named in the report's notes.
+
+| Source | What it gives | Access | In the script |
+|---|---|---|---|
+| Google autocomplete | what people actually type after a phrase ("puff print vs", "hoodie mockup for") | none | yes |
+| Bing Webmaster Tools | search volume (Bing's audience: compare topics, never quote as Google's) and related keywords | free account, API key | yes, with `BING_WEBMASTER_API_KEY`; untested until the key exists |
+| Google Search Console | the real searches the site shows for, impressions, clicks, position; the best signal once there is traffic | service account, read-only | yes, with `GSC_SERVICE_ACCOUNT_JSON` (and `GSC_SITE` if the property is not `sc-domain:merchform.app`); untested until the key exists |
+| Reddit and forums | real questions in sellers' own words (r/printondemand, r/streetwear, r/screenprinting, r/smallbusiness) | Claude's web search, `site:reddit.com "<seed>"`: Reddit refuses anonymous API calls | no |
+| Google Trends | whether a topic is growing or seasonal | trends.google.com through web search when a topic's timing matters; there is no stable free API | no |
+| Web search | what already ranks, and what it leaves out | built in | no |
 
 Google Keyword Planner and AnswerThePublic are left out: both need a
-person clicking through a website, and their free data adds little to
-the above.
+person clicking through a website.
+
+## Skills in this repo
+
+`.claude/skills/` holds SEO method, adapted from SearchFit SEO (MIT; its
+ads removed). Each opens with a note that this file and `CLAUDE.md` win
+where they disagree. Which one when:
+
+- **Monday topics:** `content-strategy` and `keyword-clustering` turn the
+  research report into ranked topics, one cluster per article, none
+  overlapping an existing page.
+- **Writing a pick:** `content-brief` first (in the PR description), then
+  the article; `on-page-seo` checks title, description, headings and
+  alt text; `internal-linking` adds links to and from existing pages;
+  `schema-markup` only if the article needs more than the Article schema
+  the layout already adds (a HowTo, an FAQ).
+- **AEO and GEO:** `ai-visibility`. In practice: answer the question in
+  the first two sentences under each heading, plain facts an assistant
+  can quote, a short FAQ of real questions, comparison tables where they
+  help. `/llms.txt` describes the app for AI crawlers and lists every
+  article on its own.
 
 ## Writing rules
 
@@ -89,18 +115,22 @@ the above.
 
 ## Setup Hassan does once
 
-1. Bing Webmaster Tools: sign in, import merchform.app from Search
-   Console, create an API key (Settings > API access).
-2. Google Cloud: create a project, enable the Search Console API,
-   create a service account and a JSON key; in Search Console, add the
-   service account's email as a user (Restricted is enough).
-3. Claude Code on the web: connect the GitHub repo
+Only step 1 is needed to start; autocomplete and web search need no keys.
+
+1. Claude Code on the web: connect the GitHub repo
    `jamalhas378/merchform-site`, and give the environment read access
-   to `jamalhas378/merchform-ios-app` for the app's facts; in its cloud environment add the two
-   secrets (`GSC_SERVICE_ACCOUNT_JSON`, `BING_WEBMASTER_API_KEY`) and
-   allow network access to googleapis.com, bing.com,
-   suggestqueries.google.com and reddit.com.
+   to `jamalhas378/merchform-ios-app` for the app's facts. Allow network
+   access to suggestqueries.google.com (and, once their keys exist,
+   ssl.bing.com, oauth2.googleapis.com and www.googleapis.com).
+2. Bing Webmaster Tools (whenever there are 5 minutes): sign in, import
+   merchform.app from Search Console, create an API key (Settings > API
+   access), add it to the cloud environment as `BING_WEBMASTER_API_KEY`.
+3. Search Console (a few weeks in, once there is data): in Google Cloud
+   create a project, enable the Search Console API, create a service
+   account and a JSON key; in Search Console add the service account's
+   email as a user (Restricted is enough); add the JSON to the cloud
+   environment as `GSC_SERVICE_ACCOUNT_JSON`.
 4. Schedule the Monday topic task and the monthly check.
 
-Search Console needs a few weeks of data before it is useful; until
-then the topic list leans on Bing, autocomplete and forums.
+Keys go only into the cloud environment's secrets, never into the repo
+or a chat.

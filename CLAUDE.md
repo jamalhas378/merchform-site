@@ -23,6 +23,11 @@ npm run build    # what Cloudflare runs; output in dist/
   `privacy`, `support`, `404`, the blog, and
   `sitemap.xml.ts`, which lists every page and published article.
 - `public/` — `styles.css`, images in `assets/`, icons, `robots.txt`.
+- `src/pages/llms.txt.ts` — `/llms.txt`, a plain description of the app
+  for AI assistants, built from `FACTS` and listing every article.
+- `scripts/keyword-research.mjs` (`npm run research`) — free keyword
+  data for the blog; `.claude/skills/` — the SEO method. Both are
+  described in `BLOG-SYSTEM.md`.
 
 Pages build as `privacy.html` etc. (`build.format: 'file'`), so `/privacy`
 and `/support` answer without a redirect. The 1.0 app links there; never
