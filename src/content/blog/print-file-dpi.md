@@ -16,24 +16,23 @@ DPI (dots per inch, or PPI, pixels per inch, for a digital file) is how many pix
 
 So the same file can be 300 dpi or 75 dpi depending on how big you print it. An image 3000 pixels wide is:
 
-| Printed width | DPI you get | How it prints |
+| Printed width | DPI | How it prints |
 |---|---|---|
-| 4 in (a sleeve or chest logo) | 750 | Sharp, more than enough |
+| 4 in | 750 | Sharp: a sleeve or chest logo |
 | 10 in | 300 | Sharp |
-| 12 in (a full front) | 250 | Fine for most printers |
+| 12 in | 250 | Fine for most printers: a full front |
 | 15 in | 200 | The lowest most printers accept |
 
 This is also why the "dpi" number saved inside an image file is misleading. Changing it from 72 to 300 in Photoshop or Preview, without adding pixels, changes nothing about how the print looks. The printer only cares about the pixel count and the print size.
 
 ## How many pixels you need for real print areas
 
-These are the print areas MerchForm uses for every top in the app, worked out at 300 and 150 dpi:
+These are the print areas MerchForm uses for every top in the app. The front and back are the same size:
 
-| Print area | Size | At 300 dpi | At 150 dpi |
-|---|---|---|---|
-| Front | 12 x 16 in | 3600 x 4800 px | 1800 x 2400 px |
-| Back | 12 x 16 in | 3600 x 4800 px | 1800 x 2400 px |
-| Each sleeve | 4 x 4 in | 1200 x 1200 px | 600 x 600 px |
+| Pixels needed | Front or back<br>12 × 16 in | Sleeve<br>4 × 4 in |
+|---|---|---|
+| At 300 dpi | 3600 × 4800 | 1200 × 1200 |
+| At 150 dpi | 1800 × 2400 | 600 × 600 |
 
 Your design doesn't have to fill the whole area. If your logo will print 8 inches wide, it needs 2400 pixels across at 300 dpi, whatever the print area is.
 
@@ -92,17 +91,22 @@ The hardest part is knowing what size your design will be on the shirt before yo
 
 ## Quick answers
 
-**What DPI should a t-shirt print file be?**
+### What DPI should a t-shirt print file be?
+
 300 dpi at the size it will print. Many printers accept 150 dpi, but 300 passes everywhere.
 
-**How many pixels is 300 dpi for a 12 x 16 inch print?**
+### How many pixels is 300 dpi for a 12 x 16 inch print?
+
 3600 x 4800 pixels.
 
-**Is 72 dpi good enough for printing?**
+### Is 72 dpi good enough for printing?
+
 No. A screen-sized image printed on a shirt comes out blurry.
 
-**Does changing the DPI setting in Photoshop make a file sharper?**
+### Does changing the DPI setting in Photoshop make a file sharper?
+
 No. Only adding real detail does: a bigger original export, or vector art exported at full size.
 
-**Should a print file be PNG or JPG?**
+### Should a print file be PNG or JPG?
+
 PNG with a transparent background, unless your design is a full rectangle with its own background.
