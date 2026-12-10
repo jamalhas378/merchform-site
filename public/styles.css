@@ -352,3 +352,13 @@ section { scroll-margin-top: 80px; }
 .text-links { margin-top: 22px; font-size: 15px; }
 .text-links a { text-underline-offset: 3px; margin-right: 18px; }
 @media (min-width: 1100px) { .rail.four .card { grid-column: auto; } }
+/* Article tables and FAQ: left-aligned, one rule per row, numbers on one
+   line; only the last column (the words) wraps. */
+.article table { width: 100%; border-collapse: collapse; margin: 22px 0 8px; font-size: 16px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.article th, .article td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--sand); white-space: nowrap; }
+.article th:last-child, .article td:last-child { white-space: normal; padding-right: 0; }
+.article th { font-weight: 700; color: var(--ink); border-bottom-color: var(--stone); }
+.article td { color: var(--ink-2); }
+.article h3 { font: 700 19px/1.35 var(--sans); color: var(--ink); margin: 28px 0 0; }
+.article h3 + p { margin-top: 6px; }
+@media (max-width: 480px) { .article table { font-size: 15px; } .article th, .article td { padding-right: 10px; } }
