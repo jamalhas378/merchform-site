@@ -85,6 +85,8 @@ DPI is the part people ask about, but a file can be sharp and still print wrong:
 - **Cropped to the artwork.** Trim empty space around the design so the printer places what you meant to place.
 - **The real size.** Make the file at the size it should print, so nobody has to guess and scale it.
 
+The same clean file works whether the design is printed flat, in puff or embroidered. If you are still choosing a finish, [puff print vs embroidery](/blog/puff-print-vs-embroidery) compares the two.
+
 ## Getting the size right before you print
 
 The hardest part is knowing what size your design will be on the shirt before you have a shirt. In [MerchForm](/t-shirt-mockup), the app shows your print's size in inches as you place it on a 3D tee or [hoodie](/hoodie-mockup), and exports a transparent 300 dpi PNG of each printed side at exactly that size. It can't add detail your artwork doesn't have, so the pixel check above still applies to the image you start with. More on the print file is on the [support page](/support).
