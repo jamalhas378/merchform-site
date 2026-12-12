@@ -15,11 +15,11 @@ That matters because puff is hard to picture. A flat mockup shows a flat print, 
 Puff print is ink with an additive that swells when the print is cured, leaving a soft, raised layer ([Printify](https://printify.com/knowledge-hub/what-is-puff-print/)). In a render it reads as a smooth, matte surface with shading around the edges where the ink rose. Here is the same print on the same hoodie, flat and then puff:
 
 <div class="pair">
-  <figure><img src="/assets/blog/flat-hoodie-close.jpg" width="900" height="900" loading="lazy" alt="Close-up of a cream flame design as a flat print on a green hoodie"><figcaption>Flat print: the edge sits level with the fabric</figcaption></figure>
-  <figure><img src="/assets/blog/puff-hoodie-close.jpg" width="900" height="900" loading="lazy" alt="The same flame design in puff print, with shaded, raised edges"><figcaption>Puff: shading shows the raised edge</figcaption></figure>
+  <figure><img src="/assets/blog/flat-hoodie-angle.jpg" width="900" height="900" loading="lazy" alt="Cream flames as a flat print on a green hoodie, seen at a low angle: the edges are level with the fabric"><figcaption>Flat print: the edge sits level with the fabric</figcaption></figure>
+  <figure><img src="/assets/blog/puff-hoodie-angle.jpg" width="900" height="900" loading="lazy" alt="The same flames in puff print under the same side light: one edge is bright and the other dark, so the print looks raised"><figcaption>Puff: one edge catches the light, the other falls dark</figcaption></figure>
 </div>
 
-From across the room the two look alike, so judge puff close up: pinch to zoom in, or turn the hoodie so the edges catch the light.
+The raised edge shows best at a low angle with light from the side, which is how we lit both renders here. The light in the app is softer, so turn the hoodie and zoom in close to see it.
 
 ## Step by step in MerchForm
 
