@@ -83,7 +83,7 @@ Things that trip up a first embroidery order:
 
 ## Seeing it before you order a sample
 
-The cheapest way to choose is to see your own design both ways at the size it will be. In MerchForm you can switch a print between Puff and Embroidery on a 3D [tee](/t-shirt-mockup) or [hoodie](/hoodie-mockup) and turn it around, and the app tells you when a side needs a shop that does puff or embroidery. The print file stays clean artwork either way, which is what the printer or embroiderer starts from. If you are preparing that file, [what DPI a print file should be](/blog/print-file-dpi) covers the sizes.
+The cheapest way to choose is to see your own design both ways at the size it will be. In MerchForm you can switch a print between Puff and Embroidery on a 3D [tee](/t-shirt-mockup) or [hoodie](/hoodie-mockup) and turn it around, and the app tells you when a side needs a shop that does puff or embroidery. The print file stays clean artwork either way, which is what the printer or embroiderer starts from. [How to mock up a puff print hoodie](/blog/puff-print-mockup) walks through it step by step. If you are preparing that file, [what DPI a print file should be](/blog/print-file-dpi) covers the sizes.
 
 ## Quick answers
 
