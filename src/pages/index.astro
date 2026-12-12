@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { appStoreURL, TERMS_URL, FACTS, count } from '../site';
+import { appStoreURL, TERMS_URL, FACTS, VIDEO_STYLES, count } from '../site';
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -178,7 +178,7 @@ const jsonld = {
               <span class="k">Social video</span>
               <p class="display">Vertical, ready to post.</p>
               <p>9:16 at 1080 &times; 1920, made for Reels, TikTok and Shorts.</p>
-              <div class="chips"><span>Spin</span><span>Reveal</span><span>Colourways</span><span>Flip</span></div>
+              <div class="chips">{VIDEO_STYLES.map((s) => <span>{s}</span>)}</div>
             </div>
           </div>
           <div class="export-card">
