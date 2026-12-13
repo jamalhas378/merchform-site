@@ -48,7 +48,7 @@ Open **Finish**, select the layer, and tap **Puff**. The print rises on the fabr
 
 ### 5. Turn it around and check the pocket
 
-Rotate the hoodie and look at the front from an angle. On a pullover hoodie, the front print runs across the kangaroo pocket, and the app shows it that way. ScreenPrinting.com advises leaving 2 inches above and below a front print, to keep it off the pocket and collar seams, and warns that pockets are not always sewn on evenly ([ScreenPrinting.com](https://screenprinting.com/blogs/news/4-hoodie-print-placements-to-make-your-designs-stand-out)). If the seam cuts through an important part of your design, move it up or put it on the back.
+Rotate the hoodie and look at the front from an angle. On a pullover hoodie, the front print runs across the kangaroo pocket, and the app shows it that way. ScreenPrinting.com advises leaving 2 inches above and below a front print, to keep it off the pocket and collar seams, and warns that pockets are not always sewn on evenly ([ScreenPrinting.com](https://screenprinting.com/blogs/news/4-hoodie-print-placements-to-make-your-designs-stand-out)). If the seam cuts through an important part of your design, move it up or put it on the back. [How big a hoodie print should be](/blog/hoodie-print-size) has the sizes that fit above the pocket.
 
 <div class="pair">
   <figure><img src="/assets/blog/puff-above-pocket.jpg" width="900" height="900" loading="lazy" alt="Puff print on a hoodie front, placed clear above the kangaroo pocket"><figcaption>Clear of the pocket</figcaption></figure>
