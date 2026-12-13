@@ -35,6 +35,9 @@ export const GARMENTS = [
 // PrintFinish, in the Finish panel's order.
 export const FINISHES = ['Print', 'Distressed', 'Puff', 'Embroidery', 'Chenille', 'Foil', 'Glitter', 'Emboss'];
 
+// VideoStyle.swift, the social video styles, in the export sheet's order.
+export const VIDEO_STYLES = ['Spin', 'Close-up', 'Showcase', 'Flip'];
+
 export const FACTS = {
   garments: GARMENTS.length,
   finishes: FINISHES.length,

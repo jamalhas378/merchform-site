@@ -84,7 +84,7 @@ and merges. The steps each task follows are in `automation/`.
 
 Counts and platform (garments, finishes, artwork, fonts, fabric shades,
 layers, listing-kit shots, "iPhone", "iOS 17 or later") live in
-`FACTS`, `GARMENTS` and `FINISHES` in `src/site.ts`, each with its
+`FACTS`, `GARMENTS`, `FINISHES` and `VIDEO_STYLES` in `src/site.ts`, each with its
 source in the app repo beside it. Pages read them (`count()` writes
 "six", `list()` writes "a, b and c"); never type one into a page. When
 the app adds a garment or a batch of artwork, change that file and
