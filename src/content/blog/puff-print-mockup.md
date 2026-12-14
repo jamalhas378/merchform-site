@@ -73,7 +73,7 @@ The print file is flat artwork. Puff is a printing method, so it is not "in" the
 - Ask for their puff minimums before you finalise the artwork. Numbers vary a lot between shops (see below).
 - Send the mockup too, so they can see the look you expect.
 
-The mockup is a render, not a photo of a finished garment. Use it to choose the design and the colours, then order one sample before a batch.
+The mockup is a render, not a photo of a finished garment. Use it to choose the design and the colours, then order one sample before a batch. Wash that sample a few times before you sell: [how to wash puff print](/blog/what-is-puff-print) covers what to look for.
 
 ## Which artwork puffs well
 
