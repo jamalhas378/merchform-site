@@ -60,10 +60,10 @@ If a puff print fails, the care is not always to blame. Printify's troubleshooti
 
 | What you see | Likely cause |
 |---|---|
-| Deep cracks straight off the press | Too much heat while curing: the puff expanded before the ink set |
-| Clean at first, flakes after washing | Under-cured: the ink never got hot enough to bond |
-| Fracture lines across the design | Pressed again after curing, which crushed it |
-| Cracks along thin lines | Artwork too fine for puff to hold |
+| Deep cracks on a new print | Too much heat while curing: the puff expanded before the ink set |
+| Flakes after washing | Under-cured: clean at first, but the ink never got hot enough to bond |
+| Lines across the design | Pressed again after curing, which crushed it |
+| Cracks on thin lines | Artwork too fine for puff to hold |
 
 A print that slowly goes flat over several washes is usually the dryer or the iron, as above.
 
@@ -84,10 +84,11 @@ This is also why the artwork matters before the sample. You can see how your des
 Customers wash clothes the way they always do unless you tell them otherwise. Put this on the product page, the packing slip or a small card in the bag:
 
 > **Caring for your puff print**
-> Wash inside out, cold, on a gentle cycle.
-> Mild detergent. No bleach, no fabric softener.
-> Air dry flat, or tumble dry on low.
-> Don't iron the print. Iron inside out on low if you need to.
+>
+> - Wash inside out, cold, on a gentle cycle.
+> - Mild detergent. No bleach, no fabric softener.
+> - Air dry flat, or tumble dry on low.
+> - Don't iron the print. Iron inside out on low if you need to.
 
 If your print is puff vinyl rather than ink, add "Wait 24 hours before the first wash" and "Never iron". If your printer gives its own care instructions, use theirs: they know their ink.
 
