@@ -105,4 +105,4 @@ Large, bold shapes and thick lettering. Thin lines, small gaps and small text fi
 
 ### How do you wash puff print?
 
-Inside out, in cold water, and dry on low heat or air dry. Don't iron directly on the print.
+Inside out, in cold water, and dry on low heat or air dry. Don't iron directly on the print. [What is puff print, and can you wash it?](/blog/what-is-puff-print) has the full care routine and a care card to copy.
