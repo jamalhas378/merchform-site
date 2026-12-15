@@ -85,7 +85,7 @@ DPI is the part people ask about, but a file can be sharp and still print wrong:
 - **Cropped to the artwork.** Trim empty space around the design so the printer places what you meant to place.
 - **The real size.** Make the file at the size it should print, so nobody has to guess and scale it.
 
-The same clean file works whether the design is printed flat, in puff or embroidered. If you are still choosing a finish, [puff print vs embroidery](/blog/puff-print-vs-embroidery) compares the two.
+A worn, vintage look goes into this same file, as fully transparent specks and cracks: [how to get a distressed print look](/blog/distressed-print) shows how. The same clean file works whether the design is printed flat, in puff or embroidered. If you are still choosing a finish, [puff print vs embroidery](/blog/puff-print-vs-embroidery) compares the two.
 
 ## Getting the size right before you print
 
