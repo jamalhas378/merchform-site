@@ -19,13 +19,10 @@ These are renders from MerchForm, not photos of printed shirts, but they show wh
 
 ## The two routes at a glance
 
-| | Distress the artwork | Print it vintage |
-|---|---|---|
-| What changes | Your file: holes and cracks where there is no ink | The ink and how it is printed |
-| Who does it | You, before you upload | Your screen printer |
-| Works with print-on-demand | Yes | No: DTG prints your file as it is |
-| Works with screen printing | Yes | Yes |
-| What it gives | The worn, broken-up look | A soft, faded feel and colour |
+| Route | What it means |
+|---|---|
+| Distress the artwork | You put holes and cracks in your file. Works with print-on-demand and screen printing. Gives the worn, broken-up look. |
+| Print it vintage | Your screen printer changes the ink. Screen printing only: DTG prints your file as it is. Gives a soft, faded feel and colour. |
 
 ## Route 1: distress the artwork
 
@@ -75,13 +72,13 @@ Then ask for a sample, and look at it from arm's length, not just up close. Dist
 
 ## Mistakes that ruin a distressed print
 
-| What goes wrong | Why | The fix |
-|---|---|---|
-| Fine details and text break up | The texture is too heavy for detailed art ([Screen Printing Magazine](https://screenprintingmag.com/4-reasons-distressed-designs-go-wrong/)) | Mask the texture off text and small parts |
-| White speckles on a dark shirt | Semi-transparent texture over a DTG underbase ([Printful](https://www.printful.com/transparency-in-dtg-files)) | Make every pixel fully opaque or fully transparent |
-| Specks vanish or fill in | They are smaller than the screen or printer can hold ([Screen Printing Magazine](https://screenprintingmag.com/4-reasons-distressed-designs-go-wrong/)) | Check at 100% at print size; ask the printer for their smallest detail |
-| Every design in the shop has the same wear | The same texture, same position, on every file | Rotate, scale or swap the texture per design |
-| A customer thinks it's a misprint | Nothing told them the wear was intended | Say "distressed print" in the product title or description |
+| Problem | Cause and fix |
+|---|---|
+| Text breaks up | The texture is too heavy for detailed art ([Screen Printing Magazine](https://screenprintingmag.com/4-reasons-distressed-designs-go-wrong/)). Mask the texture off text and small parts. |
+| White specks | Semi-transparent texture over a DTG underbase ([Printful](https://www.printful.com/transparency-in-dtg-files)). Make every pixel fully opaque or fully transparent. |
+| Specks vanish | They are smaller than the screen or printer can hold ([Screen Printing Magazine](https://screenprintingmag.com/4-reasons-distressed-designs-go-wrong/)). Check at 100% at print size, and ask the printer for their smallest detail. |
+| Same wear everywhere | The same texture in the same place on every design. Rotate, scale or swap it per design. |
+| Looks like a misprint | Nothing told the customer the wear was intended. Say "distressed print" in the product title or description. |
 
 ## See it on a shirt before you print
 
