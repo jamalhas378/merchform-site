@@ -93,7 +93,7 @@ Yes, as a 3D render. It shows the raised look, the placement and the colours on 
 
 ### Can a hoodie have puff on the front and a flat print on the back?
 
-Yes. The finish is chosen per print, so the front can be Puff and the back Print. Tell the printer which side is puff.
+Yes. The finish is chosen per print, so the front can be Puff and the back Print. Tell the printer which side is puff. [How to make a front and back t-shirt mockup](/blog/front-and-back-t-shirt-mockup) shows the same idea on a tee.
 
 ### Does the print file include the puff effect?
 
