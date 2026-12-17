@@ -36,12 +36,12 @@ Foil is a film, not an ink. It doesn't soak in and it doesn't stretch, and that 
 
 | Artwork | How it does in foil |
 |---|---|
-| Bold shapes and thick lettering | Best. A big bonded area holds on and catches the light. |
-| A logo, outline or lettering used as an accent | Ideal. Most of the shirt stays soft ink or bare fabric. |
-| Thin lines and small text | Risky. Printable Press says detail under about 1/16 inch loses definition when the foil is peeled ([Printable Press](https://www.printablepress.com/foil-printing-on-t-shirts/)). |
-| Shapes very close together | Risky. The foil can bridge the gap and fill it ([Helixgram](https://www.helixgram.com/foil-printing-design-tips/)). |
-| A large solid block across the chest | Shines most, wears worst. It has to flex with every movement, so it cracks first. |
-| Photos, gradients, soft shadows | Poor. Foil is either there or not; there are no half tones. |
+| Bold shapes | Best, thick lettering included. A big bonded area holds on and catches the light. |
+| Accents | Ideal: a logo, outline or lettering in foil, with the rest of the shirt in soft ink or bare fabric. |
+| Thin lines, small text | Risky. Printable Press says detail under about 1/16 inch loses definition when the foil is peeled ([Printable Press](https://www.printablepress.com/foil-printing-on-t-shirts/)). |
+| Shapes close together | Risky. The foil can bridge the gap and fill it ([Helixgram](https://www.helixgram.com/foil-printing-design-tips/)). |
+| Big solid blocks | Shines most, wears worst. A block across the chest has to flex with every movement, so it cracks first. |
+| Photos, gradients | Poor, and so are soft shadows. Foil is either there or not; there are no half tones. |
 
 The practical rule from all of this: **foil the part of the design you want people to notice, and print the rest in ink.** A gold wordmark over an ink graphic lasts longer and often looks more expensive than a full-chest foil panel.
 
@@ -75,8 +75,8 @@ For a staple tee someone will wash every week, metallic ink is the tougher optio
 |---|---|
 | Foil | The brightest, mirror-like shine. Wears with washing. Screen printers and heat transfer shops. |
 | Metallic ink | A shimmer, not a mirror. Lasts like a normal screen print ([ScreenPrinting.com](https://www.screenprinting.com/blogs/news/should-you-print-with-metallic-ink-or-decorate-with-foil-transfers)). |
-| Foil transfers (DTF or vinyl) | Real foil on a transfer you press yourself. Foil DTF films need a cold peel ([xTool](https://support.xtool.com/article/4052)). |
-| "Faux gold" artwork | A gold-coloured graphic printed with normal ink. No shine at all, just the colour. |
+| Foil transfers | Real foil on a DTF or vinyl transfer you press yourself. Foil DTF films need a cold peel ([xTool](https://support.xtool.com/article/4052)). |
+| Faux gold | A gold-coloured graphic printed with normal ink. No shine at all, just the colour. |
 
 If you sell through print-on-demand, check what your provider actually offers before you promise foil. Printify's guide to gold foil for print-on-demand describes faux gold designs printed with standard DTG or sublimation, and keeps real hot foil for paper products ([Printify](https://printify.com/knowledge-hub/gold-foil-printing-print-on-demand/)). A printed photo of gold is not foil, and customers can tell when the shirt arrives.
 
