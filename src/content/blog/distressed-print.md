@@ -86,7 +86,7 @@ The hard part of distressing is judging how much. Too little and nobody notices;
 
 In [MerchForm](/t-shirt-mockup), Distressed is one of the finishes: the app wears the ink on a 3D tee or hoodie, like the render at the top of this page, so you can compare it with a clean print on different fabric colours in seconds. Use it to decide whether a design suits a worn look at all. The wear on the shirt itself still comes from your file or your printer, as above.
 
-If you want a raised texture rather than a worn one, that is a different finish: [what puff print is](/blog/what-is-puff-print) explains it.
+If you want a raised texture rather than a worn one, that is a different finish: [what puff print is](/blog/what-is-puff-print) explains it. For shine instead of wear, see [what foil printing is](/blog/foil-printing) and why it fades with washing.
 
 ## Quick answers
 
