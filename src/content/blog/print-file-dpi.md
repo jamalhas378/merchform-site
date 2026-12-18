@@ -34,7 +34,7 @@ These are the print areas MerchForm uses for every top in the app. The front and
 | At 300 dpi | 3600 × 4800 | 1200 × 1200 |
 | At 150 dpi | 1800 × 2400 | 600 × 600 |
 
-Your design doesn't have to fill the whole area. If your logo will print 8 inches wide, it needs 2400 pixels across at 300 dpi, whatever the print area is. On a hoodie the pocket usually limits the front anyway; [how big a hoodie print should be](/blog/hoodie-print-size) covers each placement.
+Your design doesn't have to fill the whole area. If your logo will print 8 inches wide, it needs 2400 pixels across at 300 dpi, whatever the print area is. On a hoodie the pocket usually limits the front anyway; [how big a hoodie print should be](/blog/hoodie-print-size) covers each placement, and the [print size calculator](/print-size-calculator) gives the size and pixels for any garment and shirt size.
 
 ## What printers actually ask for
 

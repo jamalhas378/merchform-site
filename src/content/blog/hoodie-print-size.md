@@ -21,7 +21,7 @@ These are the print areas MerchForm uses for the hoodie, with the sizes most des
 | Full back | 12 x 16 in | up to 12 x 16 in: 3600 x 4800 px |
 | Each sleeve | 4 x 4 in | up to 4 x 4 in: 1200 x 1200 px |
 
-The pixels are just inches times 300. [What DPI a print file should be](/blog/print-file-dpi) explains why 300, and why the dpi number saved in a file means nothing on its own.
+The pixels are just inches times 300. For other garments and sizes, the [print size calculator](/print-size-calculator) gives the size and pixels for each placement. [What DPI a print file should be](/blog/print-file-dpi) explains why 300, and why the dpi number saved in a file means nothing on its own.
 
 The print area is the most room you have, not the size you should fill. A design that fills all 12 x 16 inches of the front would run straight across the pocket, which is the first thing to think about.
 

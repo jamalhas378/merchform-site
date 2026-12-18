@@ -40,7 +40,7 @@ the question.
 
 | Tool | Status |
 |---|---|
-| Print size and DPI calculator | todo (build with Hassan) |
+| Print size calculator, /print-size-calculator | built, PR open |
 
 ## Earned mentions and links
 
