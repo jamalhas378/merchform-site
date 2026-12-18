@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
 import FaqSection from '../components/FaqSection.astro';
 import Closing from '../components/Closing.astro';
 import { SITE } from '../site';
-import { SIZES, SOURCES, GARMENTS, FITS, PLACEMENTS, placementsFor, fmtIn, cm } from '../printSizes';
+import { SIZES, SOURCES, GARMENTS, FITS, placementsFor, fmtIn } from '../printSizes';
 
 const sizeText = (w: number, h: number | null) => (h ? `${fmtIn(w)} x ${fmtIn(h)} in` : `${fmtIn(w)} in wide`);
 const pxText = (w: number, h: number | null, dpi: number) => (h ? `${Math.round(w * dpi)} x ${Math.round(h * dpi)} px` : `${Math.round(w * dpi)} px wide`);
@@ -21,7 +21,8 @@ const faq = [
   ['How big should a hoodie print be?', 'About 10 to 12 inches wide on the front, and no more than about 10 inches tall so it ends above the kangaroo pocket. The back can go up to 12 x 16 inches.'],
   ['Does the print size change with the shirt size?', 'Often it does not: many shops print one size on every shirt in an order. If yours does, size the design for the smallest shirt you sell, and make a separate file for youth sizes.'],
   ['How many pixels does a 12 x 14 inch print need?', '3600 x 4200 pixels at 300 dpi, which is what most printers ask for. 150 dpi, 1800 x 2100 pixels, is the lowest most accept.'],
-  ['Is my image uploaded when I check it?', 'No. The check runs in your browser: the image is read on your device and never sent anywhere.'],
+  ['Is my image uploaded?', 'No. Everything runs in your browser: your image is read on your device, and the print file is made there too. Nothing is sent anywhere.'],
+  ['How do I make my image 300 dpi?', 'Put it on the shirt at the size you want and press Download. The file comes out at exactly that size at 300 dpi, with 300 dpi written into the PNG. If your image has too few pixels for that size it is enlarged, which printers accept, but enlarging adds no detail, and the tool tells you how sharp it will really print.'],
   ['Are these sizes the same for DTF, DTG and screen printing?', 'Close enough to plan with: the shops quoted here publish similar sizes for all three. Your printer has the last word, so check their template for the exact blank before you order.'],
 ] as const;
 
@@ -35,7 +36,7 @@ const jsonld = [
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    description: 'Recommended print and transfer sizes for t-shirts, hoodies and sweatshirts by shirt size and placement, with the pixels needed at 300 dpi and a check of your own image.',
+    description: 'Place your design on a to-scale t-shirt, hoodie or sweatshirt, see its real print size and sharpness, and download a 300 dpi print file. Runs in the browser.',
   },
   {
     '@context': 'https://schema.org',
@@ -44,60 +45,73 @@ const jsonld = [
   },
 ];
 
-const data = { SIZES, SOURCES, GARMENTS, FITS, PLACEMENTS };
 ---
-<Base title="T-Shirt & Hoodie Print Size Calculator: Size by Shirt Size" description="Free print size calculator: the right design size for a t-shirt, hoodie or sweatshirt by shirt size and placement, in inches, cm and pixels. Check your image too." path="/print-size-calculator" image="/assets/hoodie-dragon-front.jpg" jsonld={jsonld}>
+<Base title="T-Shirt & Hoodie Print Size Calculator: Size by Shirt Size" description="Free print size calculator: put your design on a to-scale t-shirt, hoodie or sweatshirt, see its size in inches and how sharp it prints, and download a 300 dpi file." path="/print-size-calculator" image="/assets/hoodie-dragon-front.jpg" jsonld={jsonld}>
   <main>
     <section class="wrap tool-head">
       <span class="eyebrow">Free tool</span>
       <h1>Print size <em>calculator</em></h1>
-      <p class="lede">Pick the garment, who it's for and where the print goes. Get the size in inches and cm, the pixels your file needs, and a check of your own image.</p>
+      <p class="lede">Put your design on a shirt drawn to real size. Move it, resize it and see its size in inches, whether it will print sharp, and where it sits. Then download a 300 dpi print file.</p>
     </section>
 
     <section class="wrap">
-      <div class="tool" id="tool">
-        <div class="tool-controls">
-          <fieldset><legend>Garment</legend><div class="choice" data-group="g">
-            {GARMENTS.map((g, i) => <label><input type="radio" name="g" value={g.id} checked={i === 0}><span>{g.name}</span></label>)}
-          </div></fieldset>
-          <fieldset><legend>Size</legend><div class="choice" data-group="f">
-            {FITS.map((f, i) => <label><input type="radio" name="f" value={f.id} checked={i === 0}><span>{f.name}</span></label>)}
-          </div></fieldset>
-          <fieldset><legend>Placement</legend><div class="choice" data-group="p" id="placements">
-            {placementsFor('tee', 'adult').map((p, i) => <label><input type="radio" name="p" value={p.id} checked={i === 0}><span>{p.name}</span></label>)}
-          </div></fieldset>
+      <div class="pt" id="pt-tool">
+        <div class="pt-stage" id="pt-stage">
+          <svg id="pt-svg" viewBox="-17 -2 34 34" role="img" aria-label="Your design on a flat shirt, to scale">
+            <defs><clipPath id="pt-clip"><path id="pt-clip-path" /></clipPath></defs>
+            <g id="pt-behind"></g>
+            <path id="pt-body" stroke-width="0.09" stroke-linejoin="round" />
+            <g id="pt-shade"></g>
+            <g clip-path="url(#pt-clip)">
+              <g id="pt-guides"></g>
+              <image id="pt-image" preserveAspectRatio="none" />
+            </g>
+            <g id="pt-seams" pointer-events="none"></g>
+            <g id="pt-over" pointer-events="none"></g>
+            <g id="pt-ui"></g>
+          </svg>
+          <label class="btn btn-ink pt-upload">
+            <input type="file" id="pt-file" accept="image/*">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a1 1 0 0 1-1-1v-9.6l-3.3 3.3a1 1 0 1 1-1.4-1.4l5-5a1 1 0 0 1 1.4 0l5 5a1 1 0 1 1-1.4 1.4L13 10.4V20a1 1 0 0 1-1 1ZM5 4a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+            <span class="pt-upload-first">Use your design</span><span class="pt-upload-again">Change design</span>
+          </label>
+          <p class="pt-hint">Drag to move. Drag a corner or pinch to resize. Your image never leaves your device.</p>
         </div>
 
-        <div class="tool-result" aria-live="polite">
-          <span class="eyebrow" id="r-title">T-shirt, adult S to XL, full front</span>
-          <p class="tool-size" id="r-size">12 x 14 in</p>
-          <p class="tool-cm" id="r-cm">30.5 x 35.6 cm</p>
-          <table class="spec tool-spec">
-            <tr><td>Range</td><td id="r-range">10 x 12 to 13 x 15 in</td></tr>
-            <tr><td>Where</td><td id="r-from">About 3 in below the collar</td></tr>
-            <tr><td>At 300 dpi</td><td id="r-300">3600 x 4200 px</td></tr>
-            <tr><td>Lowest, 150 dpi</td><td id="r-150">1800 x 2100 px</td></tr>
-          </table>
-          <p class="small tool-note" id="r-note" hidden></p>
-          <p class="small" id="r-src">Source: <a href={SOURCES.rot.url} rel="noopener">Rush Order Tees</a></p>
+        <div class="pt-panel">
+          <div class="pt-row"><span class="pt-label">Garment</span><div class="pt-chips" id="pt-garments"></div></div>
+          <div class="pt-row"><span class="pt-label">Shirt size</span><div class="pt-chips" id="pt-sizes"></div></div>
+          <div class="pt-row pt-split">
+            <div><span class="pt-label">Side</span><div class="pt-chips" id="pt-sides"></div></div>
+            <div><span class="pt-label">Colour</span><div class="pt-swatches" id="pt-fabrics"></div></div>
+          </div>
+          <div class="pt-row"><span class="pt-label">Snap to a standard spot</span><div class="pt-chips" id="pt-spots"></div></div>
 
-          <div class="tool-check">
-            <label class="btn btn-ink btn-small tool-file">
-              <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif">
-              Check your image
-            </label>
-            <p class="small">Your image stays on your device. Nothing is uploaded.</p>
-            <div id="check" class="tool-verdict" hidden></div>
+          <div class="pt-readout" aria-live="polite">
+            <p class="pt-size" id="pt-size">10 x 10 in</p>
+            <p class="pt-cm" id="pt-cm">25.4 x 25.4 cm</p>
+            <label class="pt-slider"><span class="sr-only">Print width in inches</span><input type="range" id="pt-width" min="0.5" max="20" step="0.1" value="10"></label>
+            <p class="pt-quality" id="pt-quality"></p>
+            <table class="spec pt-spec">
+              <tr><td>Placement</td><td id="pt-where"></td></tr>
+              <tr><td>Your image</td><td id="pt-pixels"></td></tr>
+              <tr><td>Sharp up to</td><td id="pt-sharp"></td></tr>
+            </table>
+            <div class="pt-notes" id="pt-notes" hidden></div>
+            <button type="button" class="btn btn-ink pt-download" id="pt-download">Download 300 dpi print file</button>
+            <p class="small" id="pt-download-note"></p>
+            <p class="small pt-status" id="pt-status" role="status"></p>
           </div>
         </div>
       </div>
+      <p class="small pt-credit">Shirts are drawn to the flat width and length of common blanks (tee: Gildan 5000 and 5000B; hoodie: Gildan 18500; sweatshirt: Gildan 18000). Every brand fits a little differently. The sample tiger is from MerchForm's art library.</p>
     </section>
 
     <section class="section">
       <div class="wrap doc article tool-copy">
-        <h2>How the size is chosen</h2>
-        <p>Every number here is a size a print shop publishes, and each result links to its source. They are starting points that look right on most blanks, not limits: your printer's template for the exact shirt has the last word.</p>
-        <p>The pixels are the size in inches times the dpi. Most printers ask for <strong>300 dpi</strong> at the printed size and accept 150 at the least; <a href="/blog/print-file-dpi">what DPI a print file should be</a> explains why, and why the dpi number saved in a file means nothing on its own. That is also why the image check above looks at your image's pixels, not its dpi setting.</p>
+        <h2>Where the sizes come from</h2>
+        <p>The standard spots are sizes print shops publish, listed in the tables below with their sources. They are starting points that look right on most blanks, not limits: your printer's template for the exact shirt has the last word.</p>
+        <p>The pixels are the size in inches times the dpi. Most printers ask for <strong>300 dpi</strong> at the printed size and accept 150 at the least; <a href="/blog/print-file-dpi">what DPI a print file should be</a> explains why, and why the dpi number saved in a file means nothing on its own. That is why the tool reads your image's pixels, not its dpi setting.</p>
         <p>Many shops print one size on every shirt in an order, so a design sized for an XL can swamp a small. Size it for the smallest shirt you sell, and make a separate file for youth sizes. On a hoodie the kangaroo pocket is the real limit on the front: <a href="/blog/hoodie-print-size">how big a hoodie print should be</a> goes through it.</p>
 
         <h2>Every size at a glance</h2>
@@ -138,111 +152,5 @@ const data = { SIZES, SOURCES, GARMENTS, FITS, PLACEMENTS };
     ]}>See your print <em>at its real size.</em></Closing>
   </main>
 
-  <script type="application/json" id="ps-data" set:html={JSON.stringify(data)} />
-  <script is:inline>
-    (function () {
-      var D = JSON.parse(document.getElementById('ps-data').textContent);
-      var tool = document.getElementById('tool');
-      var $ = function (id) { return document.getElementById(id); };
-      var fmt = function (n) { return n % 1 === 0 ? String(n) : n.toFixed(1); };
-      var cm = function (n) { return (n * 2.54).toFixed(1).replace(/\.0$/, ''); };
-      var name = function (list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].name; return id; };
-      var picked = function (n) { var el = tool.querySelector('input[name="' + n + '"]:checked'); return el && el.value; };
-      var image = null;
-
-      function table() { return (D.SIZES[picked('g')] || {})[picked('f')] || {}; }
-
-      // The placements this garment and size have; keep the current one if it still exists.
-      function placements() {
-        var t = table(), cur = picked('p'), box = $('placements'), html = '', first = null, keep = false;
-        D.PLACEMENTS.forEach(function (p) {
-          if (!t[p.id]) return;
-          if (!first) first = p.id;
-          if (p.id === cur) keep = true;
-          html += '<label><input type="radio" name="p" value="' + p.id + '"><span>' + p.name + '</span></label>';
-        });
-        box.innerHTML = html;
-        var sel = box.querySelector('input[value="' + (keep ? cur : first) + '"]');
-        if (sel) sel.checked = true;
-      }
-
-      // Toddler sizes are only published for tees, long sleeves and sweatshirts.
-      function fits() {
-        var g = picked('g');
-        tool.querySelectorAll('input[name="f"]').forEach(function (el) {
-          var ok = !!D.SIZES[g][el.value];
-          el.disabled = !ok;
-          el.parentNode.hidden = !ok;
-        });
-        if (!D.SIZES[g][picked('f')]) tool.querySelector('input[name="f"][value="adult"]').checked = true;
-      }
-
-      function render() {
-        var s = table()[picked('p')];
-        if (!s) return;
-        var f = name(D.FITS, picked('f'));
-        $('r-title').textContent = name(D.GARMENTS, picked('g')) + ', ' + f.charAt(0).toLowerCase() + f.slice(1) + ', ' + name(D.PLACEMENTS, picked('p')).toLowerCase();
-        $('r-size').textContent = s.h ? fmt(s.w) + ' x ' + fmt(s.h) + ' in' : fmt(s.w) + ' in wide';
-        $('r-cm').textContent = s.h ? cm(s.w) + ' x ' + cm(s.h) + ' cm' : cm(s.w) + ' cm wide';
-        $('r-range').textContent = s.range || '';
-        $('r-from').textContent = s.from || 'Where it looks right on the garment';
-        var px = function (dpi) { return s.h ? Math.round(s.w * dpi) + ' x ' + Math.round(s.h * dpi) + ' px' : Math.round(s.w * dpi) + ' px wide'; };
-        $('r-300').textContent = px(300);
-        $('r-150').textContent = px(150);
-        $('r-note').hidden = !s.note;
-        $('r-note').textContent = s.note || '';
-        var src = $('r-src');
-        src.textContent = s.src.length > 1 ? 'Sources: ' : 'Source: ';
-        s.src.forEach(function (k, i) {
-          var a = document.createElement('a');
-          a.href = D.SOURCES[k].url; a.rel = 'noopener'; a.textContent = D.SOURCES[k].name;
-          src.appendChild(a);
-          if (i < s.src.length - 1) src.appendChild(document.createTextNode(', '));
-        });
-        check(s);
-      }
-
-      // How the picked image prints at this size: fitted inside the box, keeping its shape.
-      function check(s) {
-        var out = $('check');
-        if (!image) { out.hidden = true; return; }
-        var w = image.w, h = image.h;
-        var printW = s.w, printH = s.w * h / w;
-        if (s.h && printH > s.h) { printH = s.h; printW = s.h * w / h; }
-        var dpi = Math.round(w / printW);
-        var verdict = dpi >= 300 ? ['good', 'Sharp at this size.']
-          : dpi >= 200 ? ['ok', 'Fine for most printers.']
-          : dpi >= 150 ? ['ok', 'The lowest some printers accept. It may look soft.']
-          : ['bad', 'Too small for this size. It will print blurry.'];
-        out.className = 'tool-verdict ' + verdict[0];
-        out.innerHTML = '';
-        var add = function (tag, text) { var el = document.createElement(tag); el.textContent = text; out.appendChild(el); return el; };
-        add('b', verdict[1]);
-        add('p', 'Your image is ' + w + ' x ' + h + ' px. At ' + fmt(Math.round(printW * 10) / 10) + ' x ' + fmt(Math.round(printH * 10) / 10) + ' in it prints at ' + dpi + ' dpi.');
-        add('p', 'At 300 dpi it prints sharp up to ' + fmt(Math.round(w / 30) / 10) + ' x ' + fmt(Math.round(h / 30) / 10) + ' in.');
-        out.hidden = false;
-      }
-
-      $('file').addEventListener('change', function () {
-        var file = this.files && this.files[0];
-        if (!file) return;
-        var url = URL.createObjectURL(file), img = new Image();
-        img.onload = function () { image = { w: img.naturalWidth, h: img.naturalHeight }; URL.revokeObjectURL(url); render(); };
-        img.onerror = function () {
-          URL.revokeObjectURL(url); image = null;
-          var out = $('check'); out.hidden = false; out.className = 'tool-verdict bad';
-          out.textContent = 'This file could not be read. Try a PNG or JPEG.';
-        };
-        img.src = url;
-      });
-
-      tool.addEventListener('change', function (e) {
-        var n = e.target.name;
-        if (n === 'g') fits();
-        if (n === 'g' || n === 'f') placements();
-        if (n) render();
-      });
-      fits(); placements(); render();
-    })();
-  </script>
+  <script>import '../scripts/print-tool';</script>
 </Base>
