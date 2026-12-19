@@ -22,7 +22,7 @@ to change what a task does). Times are Pakistan time (UTC+5).
 |---|---|---|---|
 | Sunday planner | Sundays 8:00 | `automation/sunday-planner.md` | a plan page at `plans.merchform.pages.dev/plan/<date>` (scored topics, community replies, this week's link item) and a short issue, `Week of <date>`, linking it |
 | Daily writer | every day 6:00 | `automation/daily-writer.md` | one article as a pull request with a preview, or revisions Hassan asked for, or nothing |
-| Monthly review | 1st of the month, 9:00 | `automation/monthly-review.md` | one issue, `Review: <month>`: what worked, what to fix, Search Console retry |
+| Monthly review | 1st of the month, 9:00 | `automation/monthly-review.md` | one issue, `Review: <month>`: what worked and what to fix, from Search Console |
 | Monthly link pass | 2nd of the month, 9:00 | `automation/link-pass.md` | one pull request, `Links: <month>`, of at most 5 internal links older pages now need, or nothing |
 
 **Hassan's week** is about an hour on Sunday and a few minutes a day:
@@ -120,7 +120,7 @@ source without its key is skipped and named in the report's notes.
 |---|---|---|---|
 | Google autocomplete | what people actually type after a phrase ("puff print vs", "hoodie mockup for") | none | yes |
 | Bing Webmaster Tools | search volume (Bing's audience: compare topics, never quote as Google's) and related keywords | free account, API key | yes, with `BING_WEBMASTER_API_KEY`; untested until the key exists |
-| Google Search Console | the real searches the site shows for, impressions, clicks, position; the best signal once there is traffic | service account, read-only | yes, with `GSC_SERVICE_ACCOUNT_JSON` (and `GSC_SITE` if the property is not `sc-domain:merchform.app`); untested until the key exists |
+| Google Search Console | the real searches the site shows for, impressions, clicks, position; the best signal once there is traffic | service account, read-only | yes, with `GSC_SERVICE_ACCOUNT_JSON` (and `GSC_SITE` if the property is not `sc-domain:merchform.app`); working since 19 Dec 2026 |
 | Reddit and forums | real questions in sellers' own words (r/printondemand, r/streetwear, r/screenprinting, r/smallbusiness) | Claude's web search, `site:reddit.com "<seed>"`: Reddit refuses anonymous API calls | no |
 | Google Trends | whether a topic is growing or seasonal | trends.google.com through web search when a topic's timing matters; there is no stable free API | no |
 | Web search | what already ranks, and what it leaves out | built in | no |
@@ -200,18 +200,13 @@ Only step 1 is needed to start; autocomplete and web search need no keys.
 2. Bing Webmaster Tools (whenever there are 5 minutes): sign in, import
    merchform.app from Search Console, create an API key (Settings > API
    access), add it to the cloud environment as `BING_WEBMASTER_API_KEY`.
-3. Search Console. Done on 9 Dec 2026 except the last step: Google
-   Cloud project `merchform-seo`, Search Console API enabled, service
-   account `merchform-seo@merchform-seo.iam.gserviceaccount.com`, its
-   JSON key in the cloud environment as `GSC_SERVICE_ACCOUNT_JSON`.
-   **Not done:** adding that email in Search Console (Settings > Users
-   and permissions > Add user, Restricted). Search Console answers
-   "email not found" for every service account created since about
-   23 Apr 2026, a Google bug it has acknowledged with no fix date.
-   Decided 9 Dec: wait for the fix rather than let the service account
-   verify the domain itself (a DNS workaround that would make it a full
-   owner). Retry monthly; until it works the script reports a
-   Search Console error and the rest still runs.
+3. Search Console. Done: Google Cloud project `merchform-seo`, Search
+   Console API enabled, service account
+   `merchform-seo@merchform-seo.iam.gserviceaccount.com` added as a
+   Restricted user (19 Dec 2026, once Google's "email not found" bug
+   let it), its JSON key in the cloud environment as
+   `GSC_SERVICE_ACCOUNT_JSON`. Checked the same day from a cloud run:
+   `npm run research` returned 28 days of real queries.
 4. The scheduled tasks (above): the first three created 10 Dec 2026 on Opus 5.5
    with the `merchform-site` repository and environment.
 
