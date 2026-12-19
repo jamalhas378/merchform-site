@@ -51,7 +51,12 @@ const jsonld = [
     <section class="wrap tool-head">
       <span class="eyebrow">Free tool</span>
       <h1>Print size <em>calculator</em></h1>
-      <p class="lede">Put your design on a shirt drawn to real size. Move it, resize it and see its size in inches, whether it will print sharp, and where it sits. Then download a 300 dpi print file.</p>
+      <p class="lede">How big should your design be on a shirt, and is your file good enough to print that big? Find out here, then download the file at that size.</p>
+      <ol class="pt-steps">
+        <li><b>Pick the shirt.</b> Garment, size and a spot such as Full front or Left chest. The design is set to the size print shops use there.</li>
+        <li><b>Add your design.</b> Drag it to move it, pinch or use the slider to resize it, until it looks right. Drag the shirt itself to turn it. Your image stays on your device.</li>
+        <li><b>Read the result.</b> The size in inches and where it sits, for your printer; a green dot if your file is sharp at that size; and a 300 dpi file to download.</li>
+      </ol>
     </section>
 
     <section class="wrap">
@@ -80,6 +85,7 @@ const jsonld = [
           <div class="pt-row"><span class="pt-label">Snap to a standard spot</span><div class="pt-chips" id="pt-spots"></div></div>
 
           <div class="pt-readout" aria-live="polite">
+            <span class="pt-label">Your print size</span>
             <p class="pt-size" id="pt-size">10 x 10 in</p>
             <p class="pt-cm" id="pt-cm">25.4 x 25.4 cm</p>
             <label class="pt-slider"><span class="sr-only">Print width in inches</span><input type="range" id="pt-width" min="0.5" max="20" step="0.1" value="10"></label>

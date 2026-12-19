@@ -99,6 +99,7 @@ const state = {
   art: null as Art | null,
   u: 0.25, v: 0.6,   // design centre on the canvas (0 to 1, y down)
   w: 10,             // design width, inches
+  spot: null as PlacementId | null,   // the standard spot it was last put on
 };
 
 const garment = () => GARMENTS.find((g) => g.id === state.garment)!;
@@ -152,6 +153,7 @@ let model: { collar: Record<Side, { u: number; v: number }>; pocket?: Rect; hood
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.enablePan = false;
+controls.rotateSpeed = 0.55;
 controls.minPolarAngle = Math.PI * 0.2;
 controls.maxPolarAngle = Math.PI * 0.75;
 
@@ -309,13 +311,18 @@ function spots() {
 }
 
 function place(s: ReturnType<typeof spots>[number]) {
+  state.spot = s.id;
   const a = aspect(), k = perInch(), c = model!.collar[state.side];
   state.w = Math.min(s.w, s.h / a);
   state.u = c.u + s.xIn * k.x;
   state.v = c.v + (s.topIn + (state.w * a) / 2) * k.y;
   update();
 }
-function placeFirst() { const s = spots()[0]; if (s) place(s); else update(); }
+// Back on the spot the user picked, if this side has it, else the first one.
+function placeFirst() {
+  const list = spots(), s = list.find((x) => x.id === state.spot) ?? list[0];
+  if (s) place(s); else update();
+}
 
 function update(res = 2048) {
   compose(res);
@@ -380,6 +387,7 @@ function paintSpots() {
       return b;
     }));
   }
+  box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spot === state.spot)));
 }
 $('#pt-spots').addEventListener('click', (e) => {
   const s = spots().find((x) => x.id === (e.target as HTMLElement).dataset.spot);
@@ -388,59 +396,99 @@ $('#pt-spots').addEventListener('click', (e) => {
 
 // ---- Touch: a press on the print moves it; anywhere else turns the shirt ----
 const ray = new THREE.Raycaster();
-function uvAt(e: { clientX: number; clientY: number }) {
+// The canvas point under a screen point, or null off the cloth.
+function rawUV(x: number, y: number) {
   const r = renderer.domElement.getBoundingClientRect();
-  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+  ray.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1), camera);
   const hit = ray.intersectObjects(outside, false)[0];
   if (!hit || !hit.uv || (hit.object as THREE.Mesh).material !== mats.body) return null;
-  const b = sideRect().bounds, u = hit.uv.x, v = hit.uv.y;
-  // Only the side being edited counts: front and back share one canvas.
-  if (u < b.x || u > b.x + b.w || v < b.y || v > b.y + b.h) return null;
-  return { u, v };
+  return { u: hit.uv.x, v: hit.uv.y };
+}
+// Only the side being edited counts: front and back share one canvas.
+function uvAt(e: { clientX: number; clientY: number }) {
+  const p = rawUV(e.clientX, e.clientY);
+  const b = sideRect().bounds;
+  if (!p || p.u < b.x || p.u > b.x + b.w || p.v < b.y || p.v > b.y + b.h) return null;
+  return p;
+}
+const onPrint = (p: { u: number; v: number } | null) => {
+  const r = designRect();
+  return !!p && !!state.art && p.u >= r.x && p.u <= r.x + r.w && p.v >= r.y && p.v <= r.y + r.h;
+};
+
+// How far the canvas moves per screen pixel where the press began, read once.
+// Reading the cloth under the finger on every move made the print jump:
+// a fold, a seam or the camera still easing from a turn changes the answer
+// from one frame to the next. One rate for the whole drag is steady.
+function rateAt(x: number, y: number, p: { u: number; v: number }) {
+  const d = 6;
+  const sx = rawUV(x + d, y) ?? rawUV(x - d, y), sy = rawUV(x, y + d) ?? rawUV(x, y - d);
+  const fx = rawUV(x + d, y) ? 1 : -1, fy = rawUV(x, y + d) ? 1 : -1;
+  if (!sx || !sy) return null;
+  return {
+    ux: ((sx.u - p.u) / d) * fx, vx: ((sx.v - p.v) / d) * fx,
+    uy: ((sy.u - p.u) / d) * fy, vy: ((sy.v - p.v) / d) * fy,
+  };
 }
 
 const touches = new Map<number, { x: number; y: number }>();
-let drag: { du: number; dv: number; w: number; dist: number } | null = null;
+let drag: { x: number; y: number; u: number; v: number; rate: NonNullable<ReturnType<typeof rateAt>>; w: number; dist: number } | null = null;
 const el = renderer.domElement;
 el.addEventListener('pointerdown', (e) => {
   if (drag) {
+    // A second finger on the print: pinch to resize.
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const t = [...touches.values()];
-    if (t.length === 2) drag.dist = Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y), drag.w = state.w;
+    if (t.length === 2) { drag.dist = Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y); drag.w = state.w; }
     e.stopImmediatePropagation();
     return;
   }
-  const p = uvAt(e), r = designRect();
-  if (!p || !state.art || p.u < r.x || p.u > r.x + r.w || p.v < r.y || p.v > r.y + r.h) return;
+  const p = uvAt(e);
+  if (!onPrint(p)) return;
+  const rate = rateAt(e.clientX, e.clientY, p!);
+  if (!rate) return;
   e.stopImmediatePropagation();          // OrbitControls never sees it
+  e.preventDefault();
+  controls.enabled = false;              // and stops easing the camera
   el.setPointerCapture(e.pointerId);
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  drag = { du: state.u - p.u, dv: state.v - p.v, w: state.w, dist: 0 };
+  drag = { x: e.clientX, y: e.clientY, u: state.u, v: state.v, rate, w: state.w, dist: 0 };
   el.style.cursor = 'grabbing';
 }, { capture: true });
 
+let frame = 0;
+const redraw = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); }); };
+
 el.addEventListener('pointermove', (e) => {
-  if (!drag) { el.style.cursor = (() => { const p = uvAt(e), r = designRect(); return p && state.art && p.u > r.x && p.u < r.x + r.w && p.v > r.y && p.v < r.y + r.h ? 'grab' : ''; })(); return; }
+  if (!drag) { if (e.pointerType === 'mouse') el.style.cursor = onPrint(uvAt(e)) ? 'grab' : ''; return; }
   e.stopImmediatePropagation();
+  if (!touches.has(e.pointerId)) return;
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
   const t = [...touches.values()];
   if (t.length >= 2 && drag.dist) {
     setWidth(drag.w * (Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y) / drag.dist));
-  } else {
-    const p = uvAt(e);
-    if (!p) return;
-    let u = p.u + drag.du, v = p.v + drag.dv;
+  } else if (t.length === 1) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, r = drag.rate;
+    let u = drag.u + r.ux * dx + r.uy * dy;
+    const v = drag.v + r.vx * dx + r.vy * dy;
     const c = model!.collar[state.side], k = perInch();
     if (Math.abs((u - c.u) / k.x) < 0.3) u = c.u;   // snap to the centre line
     state.u = u; state.v = v;
+    state.spot = null;
   }
-  update(1024);                            // half size while moving, as the app does
+  redraw();                                // at most once a frame
 }, { capture: true });
 
 const release = (e: PointerEvent) => {
   if (!drag) return;
   touches.delete(e.pointerId);
-  if (touches.size === 0) { drag = null; el.style.cursor = ''; update(); }
+  if (touches.size === 1) {
+    // Back to one finger after a pinch: carry on moving from here.
+    const [id, p] = [...touches.entries()][0];
+    void id;
+    drag.x = p.x; drag.y = p.y; drag.u = state.u; drag.v = state.v; drag.dist = 0;
+  }
+  if (touches.size === 0) { drag = null; controls.enabled = true; el.style.cursor = ''; update(); }
 };
 el.addEventListener('pointerup', release, { capture: true });
 el.addEventListener('pointercancel', release, { capture: true });
@@ -451,7 +499,7 @@ function setWidth(w: number) {
   state.w = Math.max(0.5, Math.min(w, size().w + 4));
   state.v = top + (heightIn() * k.y) / 2;
 }
-$<HTMLInputElement>('#pt-width').addEventListener('input', (e) => { setWidth(+(e.target as HTMLInputElement).value); update(1024); });
+$<HTMLInputElement>('#pt-width').addEventListener('input', (e) => { setWidth(+(e.target as HTMLInputElement).value); redraw(); });
 $<HTMLInputElement>('#pt-width').addEventListener('change', () => update());
 
 // ---- Loading a design ------------------------------------------------------
@@ -470,7 +518,7 @@ async function useFile(file: File) {
     state.art = { name: file.name.replace(/\.[^.]+$/, ''), px: { w: img.naturalWidth, h: img.naturalHeight }, source: img };
     status.textContent = '';
     $('#pt-tool').classList.add('has-own');
-    placeFirst();
+    if (state.spot) placeFirst(); else update();
   } catch {
     URL.revokeObjectURL(url);
     status.textContent = 'This image could not be read. Try a PNG or JPEG.';
