@@ -370,10 +370,15 @@ function readout() {
   n.replaceChildren(...notes.map((t) => Object.assign(document.createElement('p'), { textContent: t })));
   n.hidden = !notes.length;
 
-  $('#pt-download').textContent = q.dpi >= 300 ? 'Download 300 dpi print file' : 'Download, enlarged to 300 dpi';
+  // The file is always 300 dpi. Say "enlarged" only when that costs
+  // sharpness a printer would notice (the amber and red dots).
+  const fileSize = `${fmt(state.w)} x ${fmt(h)} in at 300 dpi`;
+  $('#pt-download').textContent = 'Download 300 dpi print file';
   $('#pt-download-note').textContent = q.dpi >= 300
-    ? `A transparent PNG, ${fmt(state.w)} x ${fmt(h)} in at 300 dpi.`
-    : `Your image has fewer pixels than ${fmt(state.w)} in at 300 dpi needs. The file will be enlarged to 300 dpi, which printers accept, but enlarging adds no detail: it prints like ${Math.round(q.dpi)} dpi.`;
+    ? `A PNG, ${fileSize}.`
+    : q.dpi >= 200
+      ? `A PNG, ${fileSize}. Your image is a little smaller than that, so it is scaled up slightly; at ${Math.round(q.dpi)} dpi it still prints well.`
+      : `A PNG, ${fileSize}. Your image only has enough pixels for ${Math.round(q.dpi)} dpi at this size, so it is scaled up, and that adds no detail: it will print ${q.cls === 'bad' ? 'blurry' : 'soft'}. Use a bigger image, or make the print smaller.`;
   $<HTMLInputElement>('#pt-width').value = String(state.w);
 }
 
