@@ -372,6 +372,7 @@ section { scroll-margin-top: 80px; }
 .article .pair img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
 .article .pair figcaption { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
 .article .pair.phones img { aspect-ratio: auto; object-fit: contain; border-radius: 0; }
+.article .pair video { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 
 /* ---------- Print size calculator (/print-size-calculator) ----------
    Choices are chips with Ink selection, like the app's MFChip; the page's
