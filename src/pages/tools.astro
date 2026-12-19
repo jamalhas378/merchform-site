@@ -1,0 +1,29 @@
+---
+// /tools: the home of the site's free tools, linked from the header.
+// One tool so far; each new one gets a card here and joins the sitemap.
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+---
+<Base title="Free tools for merch makers: MerchForm" description="Free browser tools for clothing brands and print-on-demand sellers. Start with the print size calculator: your design on a 3D shirt at its real size." path="/tools">
+  <main>
+    <section class="wrap tool-head">
+      <span class="eyebrow">Free tools</span>
+      <h1>Tools for <em>merch makers</em></h1>
+      <p class="lede">Free, in your browser, no account. Your files stay on your device.</p>
+    </section>
+    <section class="wrap">
+      <a class="tool-card" href="/print-size-calculator">
+        <img src="/assets/tool/tool-card-print-size.jpg" width="579" height="434" alt="A tiger design on a white 3D t-shirt with its size, 12 x 12 in, shown above it" loading="lazy">
+        <span class="tool-card-text">
+          <span class="tool-card-title">Print size calculator</span>
+          <span>Put your design on a 3D tee, hoodie or sweatshirt from youth S to 3XL. See its size in inches, where it sits, whether your file is sharp enough, and download it at 300 dpi.</span>
+          <span class="tool-card-go">Open the calculator</span>
+        </span>
+      </a>
+    </section>
+    <Closing campaign="tools" images={[
+      { src: '/assets/hoodie-dragon-front.jpg', alt: 'Sand hoodie with a dragon print down the front' },
+      { src: '/assets/tee-designer-r1-back.jpg', alt: 'Black tee, Stay Humble on the back' },
+    ]}>Finishes, photos and video <em>on your iPhone.</em></Closing>
+  </main>
+</Base>
