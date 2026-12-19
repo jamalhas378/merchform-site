@@ -14,7 +14,7 @@ photos without a photoshoot, launching and pricing merch.
 
 ## The rhythm
 
-Three scheduled tasks in Claude Code on the web do the work, each
+Four scheduled tasks in Claude Code on the web do the work, each
 following its own file in `automation/` (edit the file, not the task,
 to change what a task does). Times are Pakistan time (UTC+5).
 
@@ -23,6 +23,7 @@ to change what a task does). Times are Pakistan time (UTC+5).
 | Sunday planner | Sundays 8:00 | `automation/sunday-planner.md` | a plan page at `plans.merchform.pages.dev/plan/<date>` (scored topics, community replies, this week's link item) and a short issue, `Week of <date>`, linking it |
 | Daily writer | every day 6:00 | `automation/daily-writer.md` | one article as a pull request with a preview, or revisions Hassan asked for, or nothing |
 | Monthly review | 1st of the month, 9:00 | `automation/monthly-review.md` | one issue, `Review: <month>`: what worked, what to fix, Search Console retry |
+| Monthly link pass | 2nd of the month, 9:00 | `automation/link-pass.md` | one pull request, `Links: <month>`, of at most 5 internal links older pages now need, or nothing |
 
 **Hassan's week** is about an hour on Sunday and a few minutes a day:
 
@@ -170,6 +171,10 @@ where they disagree. Which one when:
   cap front panel yet).
 - **Internal links:** link to related articles and to `/support` where
   useful; update older articles to link new ones in the same PR.
+  Once a month the link pass catches what that misses, reading
+  `npm run links` (an index of every page and its links, made by a
+  script, no AI) rather than the whole site, so its cost stays small
+  as the site grows.
 - **Plain, friendly English.** Short sentences, real examples, no
   filler intro, no em dashes, no "in today's fast-paced world".
 - **No counts that change as the app grows.** An article is a dated
@@ -207,7 +212,7 @@ Only step 1 is needed to start; autocomplete and web search need no keys.
    verify the domain itself (a DNS workaround that would make it a full
    owner). Retry monthly; until it works the script reports a
    Search Console error and the rest still runs.
-4. The three scheduled tasks (above), created 10 Dec 2026 on Opus 5.5
+4. The scheduled tasks (above): the first three created 10 Dec 2026 on Opus 5.5
    with the `merchform-site` repository and environment.
 
 Keys go only into the cloud environment's secrets, never into the repo

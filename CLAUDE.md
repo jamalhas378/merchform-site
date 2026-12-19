@@ -27,6 +27,8 @@ npm run build    # what Cloudflare runs; output in dist/
   `marketing/links.md` — the backlink tracker.
 - `src/pages/llms.txt.ts` — `/llms.txt`, a plain description of the app
   for AI assistants, built from `FACTS` and listing every article.
+- `scripts/link-map.mjs` (`npm run links`) — every page's internal
+  links as a short index, for the monthly link pass.
 - `scripts/keyword-research.mjs` (`npm run research`) — free keyword
   data for the blog; `.claude/skills/` — the SEO method. Both are
   described in `BLOG-SYSTEM.md`.
