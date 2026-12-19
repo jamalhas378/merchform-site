@@ -464,3 +464,18 @@ section { scroll-margin-top: 80px; }
   .pt-hint { display: none; }
 }
 .pt-notes[hidden] { display: none; }
+/* Header Tools link: shown on phones too, where Blog and Support hide. */
+.nav-tools { text-decoration: none; color: var(--ink-2); font-weight: 500; }
+.nav-tools:hover { color: var(--ink); }
+@media (max-width: 369px) { .nav-tools { display: none; } }
+/* /tools cards and the blog's tool box */
+.tool-card { display: grid; gap: 0; margin: 32px auto 0; max-width: 760px; border: 1px solid var(--sand); border-radius: var(--radius); overflow: hidden; background: var(--bone); text-decoration: none; color: var(--ink); transition: transform .2s ease; }
+.tool-card:hover { transform: translateY(-2px); }
+.tool-card img { width: 100%; height: auto; display: block; background: var(--sand); }
+.tool-card-text { display: grid; gap: 8px; padding: 20px 22px 22px; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+.tool-card-title { font-family: var(--serif); font-size: 30px; line-height: 1.1; color: var(--ink); }
+.tool-card-go { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 760px) { .tool-card { grid-template-columns: 1fr 1fr; align-items: center; } }
+.tool-box { display: grid; gap: 4px; margin-top: 28px; padding: 16px 18px; border: 1px solid var(--sand); border-radius: 14px; background: var(--bone); text-decoration: none; color: var(--ink-2); font-size: 15.5px; }
+.tool-box:hover { border-color: var(--stone); }
+.tool-box-title { font-weight: 700; color: var(--ink); font-size: 17px; }
