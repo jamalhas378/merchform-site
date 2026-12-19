@@ -60,7 +60,7 @@ Rotate the hoodie and look at the front from an angle. On a pullover hoodie, the
 Tap **Export** and choose what you need:
 
 - **4K Image:** a 4096 x 4096 PNG, with the backdrop or transparent. This is the product photo.
-- **Social Video:** 9:16 at 1080 x 1920, in four styles: Spin, Close-up, Showcase and Flip. Close-up suits puff best: it pushes in slowly from the hoodie to the print, where the raised edges show.
+- **Social Video:** 9:16 at 1080 x 1920, in four styles: Spin, Close-up, Showcase and Flip. Close-up suits puff best: it pushes in slowly from the hoodie to the print, where the raised edges show. [Making a mockup video](/blog/t-shirt-mockup-video) explains each style.
 - **Listing Kit:** a set of photos for your shop and socials.
 - **Print File:** a transparent 300 dpi PNG of each printed side, artwork only, at its real printed size. After the export, the app names any side that needs a shop that does puff. [What DPI a print file should be](/blog/print-file-dpi) explains why 300.
 

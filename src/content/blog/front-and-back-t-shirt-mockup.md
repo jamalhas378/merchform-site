@@ -62,7 +62,7 @@ Tap **Export**:
 
 - **Listing Kit:** a set of shots for your shop and socials, saved to Photos in one tap. It includes a front view and a back view of the shirt, plus a three-quarter view, a close-up and post and story sizes. This is the quickest way to get a matching front and back pair.
 - **4K Image:** a 4096 x 4096 PNG, with the backdrop or transparent, for a single hero photo.
-- **Social Video:** 9:16 at 1080 x 1920. **Spin** turns the shirt all the way round, so the front and the back both show in one clip, which is the best video for a two-sided design.
+- **Social Video:** 9:16 at 1080 x 1920. **Spin** turns the shirt all the way round, so the front and the back both show in one clip, which is the best video for a two-sided design. [How to make a t-shirt mockup video](/blog/t-shirt-mockup-video) compares every style.
 - **Print File:** a transparent 300 dpi PNG for every printed side, artwork only, at its real printed size. A front and back design gives you two files, one per side, which is what a printer asks for.
 
 ## Where a back print goes
