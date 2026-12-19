@@ -57,25 +57,17 @@ const jsonld = [
     <section class="wrap">
       <div class="pt" id="pt-tool">
         <div class="pt-stage" id="pt-stage">
-          <svg id="pt-svg" viewBox="-17 -2 34 34" role="img" aria-label="Your design on a flat shirt, to scale">
-            <defs><clipPath id="pt-clip"><path id="pt-clip-path" /></clipPath></defs>
-            <g id="pt-behind"></g>
-            <path id="pt-body" stroke-width="0.09" stroke-linejoin="round" />
-            <g id="pt-shade"></g>
-            <g clip-path="url(#pt-clip)">
-              <g id="pt-guides"></g>
-              <image id="pt-image" preserveAspectRatio="none" />
-            </g>
-            <g id="pt-seams" pointer-events="none"></g>
-            <g id="pt-over" pointer-events="none"></g>
-            <g id="pt-ui"></g>
-          </svg>
+          <div class="pt-canvas" id="pt-canvas" role="img" aria-label="Your design on a 3D shirt, at its real size">
+            <span class="pt-badge good" id="pt-badge"></span>
+            <button type="button" class="pt-turn" id="pt-turn">Reset view</button>
+            <div class="pt-loading" id="pt-loading"><span></span></div>
+          </div>
           <label class="btn btn-ink pt-upload">
             <input type="file" id="pt-file" accept="image/*">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a1 1 0 0 1-1-1v-9.6l-3.3 3.3a1 1 0 1 1-1.4-1.4l5-5a1 1 0 0 1 1.4 0l5 5a1 1 0 1 1-1.4 1.4L13 10.4V20a1 1 0 0 1-1 1ZM5 4a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
             <span class="pt-upload-first">Use your design</span><span class="pt-upload-again">Change design</span>
           </label>
-          <p class="pt-hint">Drag to move. Drag a corner or pinch to resize. Your image never leaves your device.</p>
+          <p class="pt-hint">Drag the design to move it. Drag anywhere else to turn the shirt. Your image never leaves your device.</p>
         </div>
 
         <div class="pt-panel">
@@ -104,7 +96,7 @@ const jsonld = [
           </div>
         </div>
       </div>
-      <p class="small pt-credit">Shirts are drawn to the flat width and length of common blanks (tee: Gildan 5000 and 5000B; hoodie: Gildan 18500; sweatshirt: Gildan 18000). Every brand fits a little differently. The sample tiger is from MerchForm's art library.</p>
+      <p class="small pt-credit">The garments are MerchForm's own 3D models, sized to the flat width and length of common blanks (tee: Gildan 5000 and 5000B; hoodie: Gildan 18500; sweatshirt: Gildan 18000). Every brand fits a little differently. The sample tiger is from MerchForm's art library.</p>
     </section>
 
     <section class="section">

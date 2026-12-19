@@ -1,26 +1,76 @@
-// /print-size-calculator: put a design on a to-scale shirt, move and size
-// it, see its real size and how sharp it prints, download a 300 dpi file.
-// Everything runs here, in the browser: no image is ever uploaded.
-import { GARMENTS, draw, type GarmentId, type Side, type ShirtSize } from './garments';
+// /print-size-calculator: your design on MerchForm's own 3D garments.
+// It works the way the app does: each printable side is a known rectangle
+// of the garment's UV square (from the app's Garment.swift), and the design
+// is drawn into a canvas that the cloth wears. A touch on the cloth becomes
+// a point on that canvas, so moving the print is 2D maths, not guesswork.
+// Everything runs in the browser: no image is ever uploaded.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { SIZES, type PlacementId } from '../printSizes';
 
-const NS = 'http://www.w3.org/2000/svg';
+type GarmentId = 'tee' | 'hoodie' | 'crewneck';
+type Side = 'front' | 'back';
+type Fit = 'adult' | 'plus' | 'youth';
+interface Rect { x: number; y: number; w: number; h: number }
+interface ShirtSize { id: string; name: string; w: number; l: number; fit: Fit }
+
 const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector(sel) as T;
 const fmt = (n: number) => (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '');
 const cm = (n: number) => fmt(n * 2.54);
 
-const FABRICS = [
-  { id: 'white', name: 'White', fill: '#F7F5F0', dark: false },
-  { id: 'heather', name: 'Heather grey', fill: '#BDB9B2', dark: false },
-  { id: 'sand', name: 'Sand', fill: '#D9CAB0', dark: false },
-  { id: 'black', name: 'Black', fill: '#1E1C1A', dark: true },
-  { id: 'navy', name: 'Navy', fill: '#202B45', dark: true },
-  { id: 'forest', name: 'Forest', fill: '#2E4A3A', dark: true },
-  { id: 'red', name: 'Red', fill: '#9C2B2C', dark: true },
+// ---- The garments ---------------------------------------------------------
+// Sides: the app's PrintSurface bounds and printArea (12 x 16 in) for each
+// model. Sizes: Gildan's published flat width and length; the model is
+// shown as an M and scaled from it for the others.
+const adult = (ws: number[], ls: number[]): ShirtSize[] =>
+  ['S', 'M', 'L', 'XL', '2XL', '3XL'].map((id, i) => ({ id, name: id, w: ws[i], l: ls[i], fit: i >= 4 ? 'plus' : 'adult' }));
+
+const GARMENTS: { id: GarmentId; name: string; file: string; sides: Record<Side, { bounds: Rect; print: Rect }>; sizes: ShirtSize[] }[] = [
+  {
+    id: 'tee', name: 'T-shirt', file: '/assets/garments/tee-designer.glb',
+    sides: {
+      front: { bounds: { x: 0.026, y: 0.3636, w: 0.4649, h: 0.6197 }, print: { x: 0.1333, y: 0.502, w: 0.2504, h: 0.3429 } },
+      back: { bounds: { x: 0.5378, y: 0.374, w: 0.4285, h: 0.6069 }, print: { x: 0.6389, y: 0.5108, w: 0.2264, h: 0.3334 } },
+    },
+    sizes: [
+      { id: 'YS', name: 'Youth S', w: 17, l: 22, fit: 'youth' },
+      { id: 'YM', name: 'Youth M', w: 18, l: 23.5, fit: 'youth' },
+      { id: 'YL', name: 'Youth L', w: 19, l: 25, fit: 'youth' },
+      ...adult([18, 20, 22, 24, 26, 28], [28, 29, 30, 31, 32, 33]),
+    ],
+  },
+  {
+    id: 'hoodie', name: 'Hoodie', file: '/assets/garments/hoodie.glb',
+    sides: {
+      front: { bounds: { x: 0, y: 0.4936, w: 0.2858, h: 0.4877 }, print: { x: 0.0436, y: 0.566, w: 0.1986, h: 0.2649 } },
+      back: { bounds: { x: 0.2889, y: 0.4898, w: 0.2829, h: 0.4914 }, print: { x: 0.331, y: 0.5637, w: 0.1987, h: 0.2649 } },
+    },
+    sizes: adult([20, 22, 24, 26, 28, 30], [27, 28, 29, 30, 31, 32]),
+  },
+  {
+    id: 'crewneck', name: 'Sweatshirt', file: '/assets/garments/crew-panel.glb',
+    sides: {
+      front: { bounds: { x: 0.0202, y: 0.1584, w: 0.4596, h: 0.6832 }, print: { x: 0.1051, y: 0.2521, w: 0.2898, h: 0.3864 } },
+      back: { bounds: { x: 0.52, y: 0.1478, w: 0.46, h: 0.7044 }, print: { x: 0.6071, y: 0.2531, w: 0.2859, h: 0.3811 } },
+    },
+    sizes: adult([20, 22, 24, 26, 28, 30], [27, 28, 29, 30, 31, 32]),
+  },
 ];
 
-// Where each standard placement sits, measured from the collar (the
-// bottom of the neckline at the centre). Sizes come from printSizes.ts.
+const FABRICS = [
+  { id: 'white', name: 'White', fill: '#F4F2EC', dark: false },
+  { id: 'heather', name: 'Heather grey', fill: '#B8B4AD', dark: false },
+  { id: 'sand', name: 'Sand', fill: '#D6C6AA', dark: false },
+  { id: 'black', name: 'Black', fill: '#1E1C1A', dark: true },
+  { id: 'navy', name: 'Navy', fill: '#1F2A44', dark: true },
+  { id: 'forest', name: 'Forest', fill: '#2C4838', dark: true },
+  { id: 'red', name: 'Red', fill: '#9A2A2B', dark: true },
+];
+
+// Standard spots, measured from the collar (the bottom of the neckline at
+// the centre, found on the mesh). Sizes come from printSizes.ts.
 const SPOTS: Record<Side, { id: PlacementId; name: string; top: number; x?: number }[]> = {
   front: [
     { id: 'front', name: 'Full front', top: 3 },
@@ -37,9 +87,8 @@ const SPOTS: Record<Side, { id: PlacementId; name: string; top: number; x?: numb
 interface Art {
   name: string;
   px: { w: number; h: number };
-  source: CanvasImageSource;     // what the download is drawn from
-  href: string;                  // what the shirt shows
-  sample?: { light: string; dark: string; lightC: HTMLCanvasElement; darkC: HTMLCanvasElement };
+  source: CanvasImageSource;
+  sample?: { light: HTMLCanvasElement; dark: HTMLCanvasElement };
 }
 
 const state = {
@@ -48,141 +97,247 @@ const state = {
   side: 'front' as Side,
   fabric: FABRICS[0],
   art: null as Art | null,
-  // Design centre and width, in inches; height follows the image's shape.
-  x: 0, y: 9, w: 10,
-};
-
-const svg = $<SVGSVGElement>('#pt-svg');
-const layers = {
-  behind: $<SVGGElement>('#pt-behind'), body: $<SVGPathElement>('#pt-body'),
-  shade: $<SVGGElement>('#pt-shade'), clip: $<SVGPathElement>('#pt-clip-path'),
-  guides: $<SVGGElement>('#pt-guides'), image: $<SVGImageElement>('#pt-image'),
-  seams: $<SVGGElement>('#pt-seams'), over: $<SVGGElement>('#pt-over'),
-  ui: $<SVGGElement>('#pt-ui'),
+  u: 0.25, v: 0.6,   // design centre on the canvas (0 to 1, y down)
+  w: 10,             // design width, inches
 };
 
 const garment = () => GARMENTS.find((g) => g.id === state.garment)!;
-const size = (): ShirtSize => garment().sizes.find((s) => s.id === state.size) ?? garment().sizes.find((s) => s.id === 'M')!;
+const size = () => garment().sizes.find((s) => s.id === state.size) ?? garment().sizes.find((s) => s.id === 'M')!;
+const base = () => garment().sizes.find((s) => s.id === 'M')!;
+const sideRect = () => garment().sides[state.side];
 const aspect = () => (state.art ? state.art.px.h / state.art.px.w : 1);
-const height = () => state.w * aspect();
-let drawing = draw('tee', size(), 'front');
+const heightIn = () => state.w * aspect();
+// How much canvas an inch takes on this side, at this shirt size.
+const scale = () => ({ x: size().w / base().w, y: size().l / base().l });
+const perInch = () => { const p = sideRect().print, s = scale(); return { x: p.w / 12 / s.x, y: p.h / 16 / s.y }; };
+const designRect = (): Rect => { const k = perInch(); const w = state.w * k.x, h = heightIn() * k.y; return { x: state.u - w / 2, y: state.v - h / 2, w, h }; };
 
-function el(tag: string, attrs: Record<string, string | number>, parent?: Element) {
-  const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
-  parent?.appendChild(e);
-  return e;
+// ---- Three.js -------------------------------------------------------------
+const host = $('#pt-canvas');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 20);
+
+// The app's light rig: four soft directional lights and an ambient fill.
+const k = 0.0034;
+for (const [i, p] of [[700, [-0.8, 1.2, 1.4]], [260, [1.3, 0.3, 1.0]], [520, [0.9, 0.9, -1.3]], [380, [-1.1, 0.4, -1.2]]] as const) {
+  const l = new THREE.DirectionalLight(0xffffff, i * k);
+  l.position.set(p[0], p[1], p[2]);
+  scene.add(l);
 }
-function shade(hex: string, k: number) {
-  const n = parseInt(hex.slice(1), 16);
-  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))));
-  return `rgb(${c.join(',')})`;
+scene.add(new THREE.AmbientLight(0xffffff, 260 * k));
+
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d')!;
+const texture = new THREE.CanvasTexture(canvas);
+texture.flipY = false;
+texture.colorSpace = THREE.SRGBColorSpace;
+texture.anisotropy = 8;
+
+const weave = new THREE.TextureLoader().load('/assets/garments/weave-normal.jpg');
+weave.wrapS = weave.wrapT = THREE.RepeatWrapping;
+weave.repeat.set(26, 26);
+const cloth = (map?: THREE.Texture) => new THREE.MeshStandardMaterial({ color: 0xffffff, map: map ?? null, roughness: 0.92, metalness: 0, normalMap: weave, normalScale: new THREE.Vector2(0.35, 0.35) });
+const mats = { body: cloth(texture), plain: cloth(), inside: new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.BackSide }) };
+
+const group = new THREE.Group();
+scene.add(group);
+let outside: THREE.Mesh[] = [];
+let model: { collar: Record<Side, { u: number; v: number }>; pocket?: Rect; hoodV?: number; height: number; width: number; centre: THREE.Vector3 } | null = null;
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.enablePan = false;
+controls.minPolarAngle = Math.PI * 0.2;
+controls.maxPolarAngle = Math.PI * 0.75;
+
+const draco = new DRACOLoader().setDecoderPath('/draco/');
+const loader = new GLTFLoader().setDRACOLoader(draco);
+const cache = new Map<string, Promise<THREE.Group>>();
+
+async function loadGarment() {
+  const g = garment();
+  $('#pt-loading').hidden = false;
+  if (!cache.has(g.file)) cache.set(g.file, loader.loadAsync(g.file).then((x) => x.scene));
+  const root = (await cache.get(g.file)!).clone(true);
+  if (g.id !== state.garment) return;
+  group.clear();
+  outside = [];
+  const named: Record<string, THREE.Mesh> = {};
+  const meshes: THREE.Mesh[] = [];
+  root.traverse((o) => { if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh); });
+  meshes.forEach((m) => {
+    named[m.name] = m;
+    const part = (Array.isArray(m.material) ? m.material[0] : m.material).name;
+    // Body and the hoodie pocket wear the printed canvas (the pocket's UVs
+    // lie over the front panel, as in the app); everything else is plain.
+    m.material = part === 'Body' || part === 'Pocket' ? mats.body : mats.plain;
+    m.userData.part = part;
+    outside.push(m);
+    // The inside of the cloth is plain fabric, never the print.
+    const inner = new THREE.Mesh(m.geometry, mats.inside);
+    m.add(inner);
+  });
+  root.updateMatrixWorld(true);
+  // Face the front to the camera.
+  const zOf = (n: string) => new THREE.Box3().setFromObject(named[n]).getCenter(new THREE.Vector3()).z;
+  if (named.Body_Front && named.Body_Back && zOf('Body_Front') < zOf('Body_Back')) root.rotation.y = Math.PI;
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const centre = box.getCenter(new THREE.Vector3());
+  root.position.sub(centre);
+  group.add(root);
+  root.updateMatrixWorld(true);
+
+  model = {
+    collar: { front: collarOf(named.Body_Front), back: collarOf(named.Body_Back) },
+    pocket: named.Pocket ? uvBox(named.Pocket) : undefined,
+    height: box.max.y - box.min.y,
+    width: box.max.x - box.min.x,
+    centre,
+  };
+  if (named.Hood) model.hoodV = hoodEdge(box);
+  $('#pt-loading').hidden = true;
+  applySize();
+  view(state.side);
+  placeFirst();
 }
 
-// ---- The garment ----------------------------------------------------------
-function drawGarment() {
-  drawing = draw(state.garment, size(), state.side);
-  svg.setAttribute('viewBox', drawing.view.join(' '));
-  const fill = state.fabric.fill, dark = state.fabric.dark;
-  const line = dark ? shade(fill, 0.22) : shade(fill, -0.22);
-  for (const g of [layers.behind, layers.shade, layers.seams, layers.over]) g.replaceChildren();
-  drawing.behind.forEach((d) => el('path', { d, fill: shade(fill, dark ? 0.06 : -0.05), stroke: line, 'stroke-width': 0.09, 'stroke-linejoin': 'round' }, layers.behind));
-  layers.body.setAttribute('d', drawing.body);
-  layers.body.setAttribute('fill', fill);
-  layers.body.setAttribute('stroke', line);
-  layers.clip.setAttribute('d', drawing.body);
-  drawing.shade.forEach((d) => el('path', { d, fill: shade(fill, dark ? -0.3 : -0.09), stroke: line, 'stroke-width': 0.09 }, layers.shade));
-  drawing.seams.forEach((d) => el('path', { d, fill: 'none', stroke: line, 'stroke-width': 0.07, 'stroke-dasharray': '0.25 0.18', 'stroke-linecap': 'round' }, layers.seams));
-  drawing.over.forEach((d) => el('path', { d, fill, stroke: line, 'stroke-width': 0.09, opacity: 0.94 }, layers.over));
-  if (state.art?.sample) layers.image.setAttribute('href', dark ? state.art.sample.dark : state.art.sample.light);
-  drawGuides();
+// The collar: the highest point of a body panel near the centre line.
+function collarOf(m?: THREE.Mesh) {
+  if (!m) return { u: 0.25, v: 0.5 };
+  const pos = m.geometry.getAttribute('position'), uv = m.geometry.getAttribute('uv');
+  const p = new THREE.Vector3(), box = new THREE.Box3().setFromObject(m), cx = (box.min.x + box.max.x) / 2;
+  let best = -Infinity, bu = 0.25, bv = 0.5;
+  for (let i = 0; i < pos.count; i++) {
+    p.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+    if (Math.abs(p.x - cx) < 0.012 && p.y > best) { best = p.y; bu = uv.getX(i); bv = uv.getY(i); }
+  }
+  return { u: bu, v: bv };
+}
+// Where the hood stops covering the back: look at the centre line from
+// behind and find the first height where the ray meets the body, not the hood.
+function hoodEdge(box: THREE.Box3) {
+  const r = new THREE.Raycaster();
+  const h = box.max.y - box.min.y;
+  group.updateMatrixWorld(true);
+  for (let y = h * 0.7; y > -h * 0.7; y -= h / 250) {
+    r.set(new THREE.Vector3(0, y, -5), new THREE.Vector3(0, 0, 1));
+    const hit = r.intersectObjects(outside, false)[0];
+    if (hit && hit.object.userData.part === 'Body' && hit.uv) return hit.uv.y;
+  }
+  return undefined;
+}
+function uvBox(m: THREE.Mesh): Rect {
+  const uv = m.geometry.getAttribute('uv');
+  let x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+  for (let i = 0; i < uv.count; i++) { const u = uv.getX(i), v = uv.getY(i); x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
+function applySize() {
+  const s = scale();
+  group.scale.set(s.x, s.y, s.x);
+}
+
+// Head-on to a side, framed with room round the garment.
+function view(side: Side) {
+  if (!model) return;
+  // Fit the garment's height or its width, whichever the frame is short of.
+  const fit = Math.max(model.height * 1.24, (model.width * 1.02) / camera.aspect);
+  const d = fit / (2 * Math.tan((camera.fov * Math.PI) / 360));
+  // Aim a little above centre, so the garment sits below the badge.
+  const lift = model.height * 0.06;
+  controls.target.set(0, lift, 0);
+  camera.position.set(0, lift, side === 'front' ? d : -d);
+  controls.minDistance = d * 0.45;
+  controls.maxDistance = d * 1.6;
+  controls.update();
+}
+
+function resize() {
+  const r = host.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / r.height;
+  camera.updateProjectionMatrix();
+  if (model && Math.abs(r.width - lastWidth) > 1) view(state.side);
+  lastWidth = r.width;
+}
+let lastWidth = 0;
+new ResizeObserver(resize).observe(host);
+resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+// ---- The canvas the cloth wears -------------------------------------------
+function compose(res = 2048) {
+  if (canvas.width !== res) { canvas.width = canvas.height = res; texture.dispose(); }
+  const fill = state.fabric.fill;
+  ctx.fillStyle = fill;
+  ctx.fillRect(0, 0, res, res);
+  const a = state.art;
+  if (a) {
+    const b = sideRect().bounds, r = designRect();
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(b.x * res, b.y * res, b.w * res, b.h * res);
+    ctx.clip();
+    ctx.drawImage(artSource(a), r.x * res, r.y * res, r.w * res, r.h * res);
+    ctx.restore();
+  }
+  texture.needsUpdate = true;
+  mats.plain.color.set(fill);           // THREE.Color reads hex as sRGB already
+  mats.inside.color.set(fill).multiplyScalar(0.8);
+}
+const artSource = (a: Art) => (a.sample ? (state.fabric.dark ? a.sample.dark : a.sample.light) : a.source);
+
+// ---- Placing --------------------------------------------------------------
 function spots() {
   const t = SIZES[state.garment][size().fit] ?? {};
+  if (!model) return [];
+  const c = model.collar[state.side], k = perInch();
   return SPOTS[state.side].filter((s) => t[s.id]).map((s) => {
     const z = t[s.id]!;
     const w = z.w, h = z.h ?? z.w;
-    const W = size().w;
-    const cx = s.x ? s.x * Math.min(4, W * 0.21) : 0;
-    let top = drawing.collar + s.top;
-    if (state.garment === 'hoodie' && state.side === 'front' && s.id === 'front') top = drawing.collar + 2;
-    return { ...s, w, h, cx, cy: top + h / 2, z };
+    const top = state.garment === 'hoodie' && state.side === 'front' && s.id === 'front' ? 2 : s.top;
+    const xIn = s.x ? s.x * Math.min(4, size().w * 0.21) : 0;
+    return { ...s, w, h, xIn, topIn: top, u: c.u + xIn * k.x, v: c.v + (top + h / 2) * k.y };
   });
 }
 
-function drawGuides() {
-  layers.guides.replaceChildren();
-  const ink = state.fabric.dark ? '#F5F1EA' : '#12100E';
-  for (const s of spots()) {
-    el('rect', { x: s.cx - s.w / 2, y: s.cy - s.h / 2, width: s.w, height: s.h, rx: 0.15, fill: 'none', stroke: ink, 'stroke-opacity': 0.28, 'stroke-width': 0.06, 'stroke-dasharray': '0.3 0.22', 'data-spot': s.id }, layers.guides);
-  }
-  // The placement chips follow the side and size.
-  const box = $('#pt-spots');
-  box.replaceChildren(...spots().map((s) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'pt-chip'; b.textContent = s.name; b.dataset.spot = s.id;
-    return b;
-  }));
+function place(s: ReturnType<typeof spots>[number]) {
+  const a = aspect(), k = perInch(), c = model!.collar[state.side];
+  state.w = Math.min(s.w, s.h / a);
+  state.u = c.u + s.xIn * k.x;
+  state.v = c.v + (s.topIn + (state.w * a) / 2) * k.y;
+  update();
 }
+function placeFirst() { const s = spots()[0]; if (s) place(s); else update(); }
 
-// ---- The design -----------------------------------------------------------
-function place(spot: ReturnType<typeof spots>[number]) {
-  const a = aspect();
-  state.w = Math.min(spot.w, spot.h / a);
-  state.x = spot.cx;
-  state.y = spot.cy - spot.h / 2 + (state.w * a) / 2;
-  render();
-}
-
-function render() {
-  const h = height(), x0 = state.x - state.w / 2, y0 = state.y - h / 2;
-  layers.image.setAttribute('x', String(x0));
-  layers.image.setAttribute('y', String(y0));
-  layers.image.setAttribute('width', String(state.w));
-  layers.image.setAttribute('height', String(h));
-
-  // Selection box, corner handles, size badge.
-  layers.ui.replaceChildren();
-  if (!state.art) return;
-  const ink = '#12100E';
-  const v = drawing.view, unit = v[2] / 38;   // keeps the chrome the same size on every shirt
-  el('rect', { x: x0, y: y0, width: state.w, height: h, fill: 'none', stroke: ink, 'stroke-width': 0.05 * unit * 1.4, 'stroke-dasharray': `${0.35 * unit} ${0.25 * unit}`, 'pointer-events': 'none' }, layers.ui);
-  el('rect', { x: x0, y: y0, width: state.w, height: h, fill: 'transparent', class: 'pt-hit', 'data-drag': 'move' }, layers.ui);
-  for (const [cx, cy] of [[x0, y0], [x0 + state.w, y0], [x0, y0 + h], [x0 + state.w, y0 + h]]) {
-    el('circle', { cx, cy, r: 1.2 * unit, fill: 'transparent', class: 'pt-handle', 'data-drag': 'scale' }, layers.ui);
-    el('circle', { cx, cy, r: 0.42 * unit, fill: '#fff', stroke: ink, 'stroke-width': 0.09 * unit, 'pointer-events': 'none' }, layers.ui);
-  }
-  if (Math.abs(state.x) < 0.01 && dragging) el('line', { x1: 0, x2: 0, y1: v[1], y2: v[1] + v[3], stroke: '#12100E', 'stroke-opacity': 0.5, 'stroke-width': 0.05 * unit, 'pointer-events': 'none' }, layers.ui);
-
-  const q = quality();
-  const label = `${fmt(state.w)} x ${fmt(h)} in`;
-  const fs = 1.05 * unit, padX = 0.55 * unit, bh = 1.75 * unit;
-  const bw = label.length * fs * 0.56 + padX * 2 + 1.1 * unit;
-  let bx = x0 + state.w - bw, by = y0 - bh - 0.45 * unit;
-  if (by < v[1] + 0.2) by = y0 + h + 0.45 * unit;
-  bx = Math.max(v[0] + 0.2, Math.min(bx, v[0] + v[2] - bw - 0.2));
-  const g = el('g', { 'pointer-events': 'none' }, layers.ui);
-  el('rect', { x: bx, y: by, width: bw, height: bh, rx: bh / 2, fill: '#12100E' }, g);
-  el('circle', { cx: bx + padX + 0.35 * unit, cy: by + bh / 2, r: 0.35 * unit, fill: q.colour }, g);
-  const t = el('text', { x: bx + padX + 1.0 * unit, y: by + bh / 2 + fs * 0.36, 'font-size': fs, fill: '#F5F1EA', 'font-family': 'Satoshi, -apple-system, sans-serif', 'font-weight': 700 }, g);
-  t.textContent = label;
-
-  readout(q);
+function update(res = 2048) {
+  compose(res);
+  readout();
+  paintSpots();
 }
 
 function quality() {
   const dpi = state.art ? state.art.px.w / state.w : 0;
-  if (dpi >= 300) return { dpi, colour: '#3FA466', cls: 'good', word: 'Sharp' };
-  if (dpi >= 200) return { dpi, colour: '#3FA466', cls: 'good', word: 'Fine for most printers' };
-  if (dpi >= 150) return { dpi, colour: '#E0A63A', cls: 'ok', word: 'Soft: the lowest most printers accept' };
-  return { dpi, colour: '#D9473A', cls: 'bad', word: 'Too small for this size: it will print blurry' };
+  if (dpi >= 300) return { dpi, cls: 'good', word: 'Sharp' };
+  if (dpi >= 200) return { dpi, cls: 'good', word: 'Fine for most printers' };
+  if (dpi >= 150) return { dpi, cls: 'ok', word: 'Soft: the lowest most printers accept' };
+  return { dpi, cls: 'bad', word: 'Too small for this size: it will print blurry' };
 }
 
-function readout(q: ReturnType<typeof quality>) {
-  const a = state.art!, h = height();
+function readout() {
+  const a = state.art; if (!a || !model) return;
+  const q = quality(), h = heightIn(), k = perInch(), c = model.collar[state.side];
   $('#pt-size').textContent = `${fmt(state.w)} x ${fmt(h)} in`;
   $('#pt-cm').textContent = `${cm(state.w)} x ${cm(h)} cm`;
+  $('#pt-badge').textContent = `${fmt(state.w)} x ${fmt(h)} in`;
+  $('#pt-badge').className = `pt-badge ${q.cls}`;
   const v = $('#pt-quality');
   v.className = `pt-quality ${q.cls}`;
   v.textContent = `${q.word}. ${Math.round(q.dpi)} dpi at this size.`;
@@ -190,105 +345,132 @@ function readout(q: ReturnType<typeof quality>) {
   $('#pt-sharp').textContent = `${fmt(a.px.w / 300)} x ${fmt(a.px.h / 300)} in`;
 
   // Where it sits, in the words a printer's order form uses.
-  const below = state.y - h / 2 - drawing.collar;
-  const off = state.x;
-  const sideWord = state.side === 'front' ? (off > 0 ? "toward the wearer's left" : "toward the wearer's right") : off > 0 ? "toward the wearer's right" : "toward the wearer's left";
-  $('#pt-where').textContent = `${below >= 0 ? `${fmt(below)} in below the collar` : `${fmt(-below)} in above the collar`}, ${Math.abs(off) < 0.05 ? 'centered' : `${fmt(Math.abs(off))} in ${sideWord}`}`;
+  const below = (state.v - designRect().h / 2 - c.v) / k.y;
+  const off = (state.u - c.u) / k.x;
+  const toward = (off > 0) === (state.side === 'front') ? "toward the wearer's left" : "toward the wearer's right";
+  $('#pt-where').textContent = `${below >= 0 ? `${fmt(below)} in below the collar` : `${fmt(-below)} in above the collar`}, ${Math.abs(off) < 0.1 ? 'centered' : `${fmt(Math.abs(off))} in ${toward}`}`;
 
   const notes: string[] = [];
-  const p = drawing.pocket;
-  if (p && state.y + h / 2 > p.top + 0.05 && Math.abs(state.x) - state.w / 2 < p.topHalf) notes.push('It runs onto the kangaroo pocket, so the pocket seam crosses it. Keep it about 2 in above the pocket, or make the design for it.');
-  if (drawing.hoodBottom && state.y - h / 2 < drawing.hoodBottom) notes.push(`When the hood is down it covers about the top ${fmt(drawing.hoodBottom - Math.max(0, state.y - h / 2))} in of the print.`);
-  if (state.w > size().w - 2) notes.push(`It is almost as wide as the shirt (${size().w} in flat), so it will wrap round the sides.`);
+  const p = model.pocket, r = designRect();
+  if (p && state.side === 'front' && r.y + r.h > p.y - 0.5 * k.y && r.x < p.x + p.w && r.x + r.w > p.x) notes.push('It reaches the kangaroo pocket, where the pocket seam crosses the print. Most printers keep a front print about 2 in above the pocket.');
+  if (model.hoodV && state.side === 'back' && r.y < model.hoodV) {
+    const covered = Math.min(r.h, model.hoodV - r.y) / k.y;
+    if (covered > 0.2) notes.push(`When the hood is down it hangs over about the top ${fmt(covered)} in of the print. Turn the hoodie to see it.`);
+  }
+  const b = sideRect().bounds;
+  if (r.x < b.x || r.x + r.w > b.x + b.w || r.y < b.y || r.y + r.h > b.y + b.h) notes.push('Part of it is off the panel, so that part will not print.');
   const n = $('#pt-notes');
   n.replaceChildren(...notes.map((t) => Object.assign(document.createElement('p'), { textContent: t })));
   n.hidden = !notes.length;
 
-  const dl = $('#pt-download');
-  dl.textContent = q.dpi >= 300 ? 'Download 300 dpi print file' : 'Download, enlarged to 300 dpi';
+  $('#pt-download').textContent = q.dpi >= 300 ? 'Download 300 dpi print file' : 'Download, enlarged to 300 dpi';
   $('#pt-download-note').textContent = q.dpi >= 300
     ? `A transparent PNG, ${fmt(state.w)} x ${fmt(h)} in at 300 dpi.`
     : `Your image has fewer pixels than ${fmt(state.w)} in at 300 dpi needs. The file will be enlarged to 300 dpi, which printers accept, but enlarging adds no detail: it prints like ${Math.round(q.dpi)} dpi.`;
-
-  const slider = $<HTMLInputElement>('#pt-width');
-  slider.value = String(state.w);
+  $<HTMLInputElement>('#pt-width').value = String(state.w);
 }
 
-// ---- Moving and sizing ----------------------------------------------------
-let dragging = false;
-const pointers = new Map<number, { x: number; y: number }>();
-let start: { x: number; y: number; w: number; px: number; py: number; dist: number; mode: string } | null = null;
-
-function toInches(e: { clientX: number; clientY: number }) {
-  const pt = svg.createSVGPoint();
-  pt.x = e.clientX; pt.y = e.clientY;
-  const r = pt.matrixTransform(svg.getScreenCTM()!.inverse());
-  return { x: r.x, y: r.y };
-}
-
-svg.addEventListener('pointerdown', (e) => {
-  const t = e.target as Element;
-  const mode = t.getAttribute('data-drag');
-  if (!mode && pointers.size === 0) return;
-  e.preventDefault();
-  svg.setPointerCapture(e.pointerId);
-  pointers.set(e.pointerId, toInches(e));
-  const pts = [...pointers.values()];
-  const dist = pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0;
-  start = { x: state.x, y: state.y, w: state.w, px: pts[0].x, py: pts[0].y, dist, mode: pts.length > 1 ? 'pinch' : mode! };
-  dragging = true;
-});
-
-svg.addEventListener('pointermove', (e) => {
-  if (!start || !pointers.has(e.pointerId)) return;
-  pointers.set(e.pointerId, toInches(e));
-  const pts = [...pointers.values()];
-  if (start.mode === 'pinch' && pts.length > 1) {
-    const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-    setWidth(start.w * (d / start.dist));
-  } else if (start.mode === 'scale') {
-    const p = pts[0];
-    setWidth(Math.max(Math.abs(p.x - state.x) * 2, (Math.abs(p.y - state.y) * 2) / aspect()));
-  } else if (start.mode === 'move') {
-    let x = start.x + pts[0].x - start.px, y = start.y + pts[0].y - start.py;
-    if (Math.abs(x) < 0.35) x = 0;   // snap to the centre line
-    for (const s of spots()) {        // and to a standard spot's centre
-      if (Math.hypot(x - s.cx, y - s.cy) < 0.5 && Math.abs(state.w - Math.min(s.w, s.h / aspect())) < 1.5) { x = s.cx; y = s.cy; }
-    }
-    state.x = x; state.y = y;
+function paintSpots() {
+  const box = $('#pt-spots');
+  const list = spots();
+  if (box.childElementCount !== list.length || [...box.children].some((c, i) => (c as HTMLElement).dataset.spot !== list[i].id)) {
+    box.replaceChildren(...list.map((s) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pt-chip'; b.textContent = s.name; b.dataset.spot = s.id;
+      return b;
+    }));
   }
-  render();
+}
+$('#pt-spots').addEventListener('click', (e) => {
+  const s = spots().find((x) => x.id === (e.target as HTMLElement).dataset.spot);
+  if (s) place(s);
 });
 
-const end = (e: PointerEvent) => {
-  pointers.delete(e.pointerId);
-  if (pointers.size === 0) { start = null; dragging = false; render(); }
+// ---- Touch: a press on the print moves it; anywhere else turns the shirt ----
+const ray = new THREE.Raycaster();
+function uvAt(e: { clientX: number; clientY: number }) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+  const hit = ray.intersectObjects(outside, false)[0];
+  if (!hit || !hit.uv || (hit.object as THREE.Mesh).material !== mats.body) return null;
+  const b = sideRect().bounds, u = hit.uv.x, v = hit.uv.y;
+  // Only the side being edited counts: front and back share one canvas.
+  if (u < b.x || u > b.x + b.w || v < b.y || v > b.y + b.h) return null;
+  return { u, v };
+}
+
+const touches = new Map<number, { x: number; y: number }>();
+let drag: { du: number; dv: number; w: number; dist: number } | null = null;
+const el = renderer.domElement;
+el.addEventListener('pointerdown', (e) => {
+  if (drag) {
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const t = [...touches.values()];
+    if (t.length === 2) drag.dist = Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y), drag.w = state.w;
+    e.stopImmediatePropagation();
+    return;
+  }
+  const p = uvAt(e), r = designRect();
+  if (!p || !state.art || p.u < r.x || p.u > r.x + r.w || p.v < r.y || p.v > r.y + r.h) return;
+  e.stopImmediatePropagation();          // OrbitControls never sees it
+  el.setPointerCapture(e.pointerId);
+  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  drag = { du: state.u - p.u, dv: state.v - p.v, w: state.w, dist: 0 };
+  el.style.cursor = 'grabbing';
+}, { capture: true });
+
+el.addEventListener('pointermove', (e) => {
+  if (!drag) { el.style.cursor = (() => { const p = uvAt(e), r = designRect(); return p && state.art && p.u > r.x && p.u < r.x + r.w && p.v > r.y && p.v < r.y + r.h ? 'grab' : ''; })(); return; }
+  e.stopImmediatePropagation();
+  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const t = [...touches.values()];
+  if (t.length >= 2 && drag.dist) {
+    setWidth(drag.w * (Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y) / drag.dist));
+  } else {
+    const p = uvAt(e);
+    if (!p) return;
+    let u = p.u + drag.du, v = p.v + drag.dv;
+    const c = model!.collar[state.side], k = perInch();
+    if (Math.abs((u - c.u) / k.x) < 0.3) u = c.u;   // snap to the centre line
+    state.u = u; state.v = v;
+  }
+  update(1024);                            // half size while moving, as the app does
+}, { capture: true });
+
+const release = (e: PointerEvent) => {
+  if (!drag) return;
+  touches.delete(e.pointerId);
+  if (touches.size === 0) { drag = null; el.style.cursor = ''; update(); }
 };
-svg.addEventListener('pointerup', end);
-svg.addEventListener('pointercancel', end);
+el.addEventListener('pointerup', release, { capture: true });
+el.addEventListener('pointercancel', release, { capture: true });
 
-function setWidth(w: number) { state.w = Math.max(0.5, Math.min(w, size().w + 6)); }
-$<HTMLInputElement>('#pt-width').addEventListener('input', (e) => { setWidth(+(e.target as HTMLInputElement).value); render(); });
+// Resizing keeps the top edge where it is: printers measure down from the collar.
+function setWidth(w: number) {
+  const k = perInch(), top = state.v - (heightIn() * k.y) / 2;
+  state.w = Math.max(0.5, Math.min(w, size().w + 4));
+  state.v = top + (heightIn() * k.y) / 2;
+}
+$<HTMLInputElement>('#pt-width').addEventListener('input', (e) => { setWidth(+(e.target as HTMLInputElement).value); update(1024); });
+$<HTMLInputElement>('#pt-width').addEventListener('change', () => update());
 
-// ---- Loading a design -----------------------------------------------------
+// ---- Loading a design ------------------------------------------------------
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
 }
-
+let ownURL = '';
 async function useFile(file: File) {
   const status = $('#pt-status');
   if (!file.type.startsWith('image/')) { status.textContent = 'That file is not an image. Try a PNG or JPEG.'; return; }
   const url = URL.createObjectURL(file);
   try {
     const img = await loadImage(url);
-    const old = state.art;
-    state.art = { name: file.name.replace(/\.[^.]+$/, ''), px: { w: img.naturalWidth, h: img.naturalHeight }, source: img, href: url };
-    layers.image.setAttribute('href', url);
+    if (ownURL) URL.revokeObjectURL(ownURL);
+    ownURL = url;
+    state.art = { name: file.name.replace(/\.[^.]+$/, ''), px: { w: img.naturalWidth, h: img.naturalHeight }, source: img };
     status.textContent = '';
-    const first = spots()[0];
-    if (first) place(first); else render();
-    if (old && !old.sample) URL.revokeObjectURL(old.href);
     $('#pt-tool').classList.add('has-own');
+    placeFirst();
   } catch {
     URL.revokeObjectURL(url);
     status.textContent = 'This image could not be read. Try a PNG or JPEG.';
@@ -308,12 +490,7 @@ async function loadSample() {
     return c;
   };
   const light = tint('#12100E'), dark = tint('#F5F1EA');
-  state.art = {
-    name: 'tiger', px: { w: img.naturalWidth, h: img.naturalHeight }, source: light,
-    href: light.toDataURL(), sample: { light: light.toDataURL(), dark: dark.toDataURL(), lightC: light, darkC: dark },
-  };
-  layers.image.setAttribute('href', state.fabric.dark ? state.art.sample!.dark : state.art.sample!.light);
-  place(spots()[0]);
+  if (!state.art) state.art = { name: 'tiger', px: { w: img.naturalWidth, h: img.naturalHeight }, source: light, sample: { light, dark } };
 }
 
 const file = $<HTMLInputElement>('#pt-file');
@@ -324,7 +501,7 @@ for (const ev of ['dragleave', 'drop']) stage.addEventListener(ev, () => stage.c
 stage.addEventListener('drop', (e) => { e.preventDefault(); const f = (e as DragEvent).dataTransfer?.files?.[0]; if (f) useFile(f); });
 window.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files ?? [])].find((x) => x.type.startsWith('image/')); if (f) useFile(f); });
 
-// ---- Choices ---------------------------------------------------------------
+// ---- Choices ----------------------------------------------------------------
 function chips(id: string, items: { id: string; name: string }[], current: () => string, pick: (v: string) => void) {
   const box = $(id);
   const paint = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === current())));
@@ -335,65 +512,47 @@ function chips(id: string, items: { id: string; name: string }[], current: () =>
     return b;
   }));
   paint();
-  return paint;
 }
-
-let paintSizes = () => {};
-function sizeChips() {
-  paintSizes = chips('#pt-sizes', garment().sizes, () => size().id, (v) => { state.size = v; refresh(); });
-}
+const sizeChips = () => chips('#pt-sizes', garment().sizes, () => size().id, (v) => { state.size = v; applySize(); placeFirst(); });
 chips('#pt-garments', GARMENTS, () => state.garment, (v) => {
   state.garment = v as GarmentId;
   if (!garment().sizes.some((s) => s.id === state.size)) state.size = 'M';
-  sizeChips(); refresh();
-  const first = spots()[0];
-  if (first) place(first);
+  sizeChips();
+  loadGarment();
 });
 sizeChips();
-chips('#pt-sides', [{ id: 'front', name: 'Front' }, { id: 'back', name: 'Back' }], () => state.side, (v) => {
-  state.side = v as Side;
-  refresh();
-  const first = spots()[0];
-  if (first) place(first);
-});
+chips('#pt-sides', [{ id: 'front', name: 'Front' }, { id: 'back', name: 'Back' }], () => state.side, (v) => { state.side = v as Side; view(state.side); placeFirst(); });
+$('#pt-turn').addEventListener('click', () => view(state.side));
 
 const swatches = $('#pt-fabrics');
 swatches.replaceChildren(...FABRICS.map((fab) => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'pt-swatch'; b.style.background = fab.fill; b.title = fab.name;
   b.setAttribute('aria-label', fab.name);
+  b.setAttribute('aria-pressed', String(fab === state.fabric));
   b.addEventListener('click', () => {
     state.fabric = fab;
     swatches.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    refresh();
+    update();
   });
-  b.setAttribute('aria-pressed', String(fab === state.fabric));
   return b;
 }));
 
-$('#pt-spots').addEventListener('click', (e) => {
-  const id = (e.target as HTMLElement).dataset.spot;
-  const s = spots().find((x) => x.id === id);
-  if (s) place(s);
-});
-
-function refresh() { drawGarment(); paintSizes(); render(); }
-
-// ---- The print file --------------------------------------------------------
+// ---- The print file -----------------------------------------------------------
 // The design alone at its printed size, 300 dpi, with the dpi written into
 // the PNG (pHYs), or design programs and print shops read it as 72.
 const MAX_PIXELS = 16_000_000;   // iPhone Safari refuses canvases much bigger
 
 $('#pt-download').addEventListener('click', async () => {
   const a = state.art; if (!a) return;
-  const h = height();
+  const h = heightIn();
   let dpi = 300;
   if (state.w * dpi * h * dpi > MAX_PIXELS) dpi = Math.floor(Math.sqrt(MAX_PIXELS / (state.w * h)));
   const c = document.createElement('canvas');
   c.width = Math.round(state.w * dpi); c.height = Math.round(h * dpi);
   const x = c.getContext('2d')!;
   x.imageSmoothingQuality = 'high';
-  x.drawImage(a.sample ? (state.fabric.dark ? a.sample.darkC : a.sample.lightC) : a.source, 0, 0, c.width, c.height);
+  x.drawImage(artSource(a), 0, 0, c.width, c.height);
   const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/png'));
   if (!blob) return;
   const png = withDPI(new Uint8Array(await blob.arrayBuffer()), dpi);
@@ -404,7 +563,7 @@ $('#pt-download').addEventListener('click', async () => {
   $('#pt-status').textContent = dpi < 300 ? `Saved at ${dpi} dpi: a phone browser can't make a bigger file at this size.` : '';
 });
 
-const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let j = 0; j < 8; j++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function crc32(b: Uint8Array) { let c = 0xffffffff; for (const v of b) c = CRC[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
 
 function withDPI(png: Uint8Array, dpi: number) {
@@ -429,5 +588,4 @@ function withDPI(png: Uint8Array, dpi: number) {
   return out;
 }
 
-drawGarment();
-loadSample();
+loadSample().then(loadGarment);
