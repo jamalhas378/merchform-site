@@ -9,6 +9,7 @@
     "research": "node scripts/keyword-research.mjs"
   },
   "dependencies": {
-    "astro": "^5"
+    "astro": "^5",
+    "three": "^0.187.0"
   }
 }
