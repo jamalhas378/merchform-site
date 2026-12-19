@@ -10,6 +10,7 @@ explains the system; these files are the steps.
 | `sunday-planner.md` | Sunday planner | Sundays 8:00 |
 | `daily-writer.md` | Daily writer | every day 6:00 |
 | `monthly-review.md` | Monthly review | 1st of the month, 9:00 |
+| `link-pass.md` | Monthly link pass | 2nd of the month, 9:00 |
 
 `plan-format.md`: the weekly plan page (`plans` branch, previewed at
 `plans.merchform.pages.dev/plan/<date>`) and its JSON.
@@ -21,4 +22,4 @@ needed is missing (a key, GitHub access, a page that won't load), say so
 in the task's issue or PR rather than working around it.
 
 GitHub from a task: `gh` against `jamalhas378/merchform-site`. Labels:
-`weekly-plan`, `article`, `needs-images`, `review`.
+`weekly-plan`, `article`, `needs-images`, `review`, `links`.
