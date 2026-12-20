@@ -1,6 +1,6 @@
 ---
 title: "Puff print vs high density print: the difference"
-description: "Puff rises in the dryer and has soft, rounded edges. High density is built up layer by layer and keeps sharp edges. Which suits your design, and what to ask."
+description: "Puff rises in the dryer and has soft, rounded edges. High density is built up in layers and keeps sharp edges. Which suits your design, and what to ask."
 date: 2026-12-20
 image: /assets/finish-puff.jpg
 imageAlt: "A flaming heart in raised puff print on a cream tee, with soft rounded edges"
