@@ -1,0 +1,154 @@
+---
+// A free tool for "t shirt design size", "t shirt print size", "dtf
+// transfer size" and their per-size variants: pick a garment, who it's for
+// and a placement, get the size, the pixels, and a check of your own image.
+// The sizes are print shops' published figures (src/printSizes.ts). The
+// tables below the tool carry the same numbers as plain HTML, so the page
+// reads fully without JavaScript and Google can read every size.
+import Base from '../layouts/Base.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Closing from '../components/Closing.astro';
+import { SITE } from '../site';
+import { SIZES, SOURCES, GARMENTS, FITS, placementsFor, fmtIn } from '../printSizes';
+
+const sizeText = (w: number, h: number | null) => (h ? `${fmtIn(w)} x ${fmtIn(h)} in` : `${fmtIn(w)} in wide`);
+const pxText = (w: number, h: number | null, dpi: number) => (h ? `${Math.round(w * dpi)} x ${Math.round(h * dpi)} px` : `${Math.round(w * dpi)} px wide`);
+
+const faq = [
+  ['What size should a t-shirt print be?', 'On an adult tee a full front print is usually about 12 x 14 inches, starting about 3 inches below the collar, and shops quote anything from 10 x 12 to 13 x 15. A left chest logo is about 3.5 inches. Use the calculator above for the exact garment, size and placement.'],
+  ['What size is a left chest logo?', 'About 3.5 x 3.5 inches on an adult shirt, with 2.5 to 4.5 inches wide the usual range and 4 x 4 the usual most. On a youth shirt it is about 2.5 inches wide.'],
+  ['What size print for a youth or toddler shirt?', 'A youth front is about 9 x 12 inches, or 8 x 8 for a compact design, and a toddler front about 6 x 8. An adult 12 inch print runs off a small youth shirt, so make a separate youth file.'],
+  ['How big should a hoodie print be?', 'About 10 to 12 inches wide on the front, and no more than about 10 inches tall so it ends above the kangaroo pocket. The back can go up to 12 x 16 inches.'],
+  ['Does the print size change with the shirt size?', 'Often it does not: many shops print one size on every shirt in an order. If yours does, size the design for the smallest shirt you sell, and make a separate file for youth sizes.'],
+  ['How many pixels does a 12 x 14 inch print need?', '3600 x 4200 pixels at 300 dpi, which is what most printers ask for. 150 dpi, 1800 x 2100 pixels, is the lowest most accept.'],
+  ['Is my image uploaded?', 'No. Everything runs in your browser: your image is read on your device, and the print file is made there too. Nothing is sent anywhere.'],
+  ['How do I make my image 300 dpi?', 'Put it on the shirt at the size you want and press Download. The file comes out at exactly that size at 300 dpi, with 300 dpi written into the PNG. If your image has too few pixels for that size it is enlarged, which printers accept, but enlarging adds no detail, and the tool tells you how sharp it will really print.'],
+  ['Are these sizes the same for DTF, DTG and screen printing?', 'Close enough to plan with: the shops quoted here publish similar sizes for all three. Your printer has the last word, so check their template for the exact blank before you order.'],
+] as const;
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Print size calculator',
+    url: `${SITE}/print-size-calculator`,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Place your design on a to-scale t-shirt, hoodie or sweatshirt, see its real print size and sharpness, and download a 300 dpi print file. Runs in the browser.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+
+---
+<Base title="T-Shirt & Hoodie Print Size Calculator: Size by Shirt Size" description="Free print size calculator: put your design on a to-scale t-shirt, hoodie or sweatshirt, see its size in inches and how sharp it prints, and download a 300 dpi file." path="/print-size-calculator" image="/assets/hoodie-dragon-front.jpg" jsonld={jsonld}>
+  <main>
+    <section class="wrap tool-head">
+      <span class="eyebrow">Free tool</span>
+      <h1>Print size <em>calculator</em></h1>
+      <p class="lede">How big should your design be on a shirt, and is your file good enough to print that big? Find out here, then download the file at that size.</p>
+      <ol class="pt-steps">
+        <li><b>Pick the shirt.</b> Garment, size and a spot such as Full front or Left chest. The design is set to the size print shops use there.</li>
+        <li><b>Add your design.</b> Drag it to move it, pinch or use the slider to resize it, until it looks right. Drag the shirt itself to turn it. Your image stays on your device.</li>
+        <li><b>Read the result.</b> The size in inches and where it sits, for your printer; a green dot if your file is sharp at that size; and a 300 dpi file to download.</li>
+      </ol>
+    </section>
+
+    <section class="wrap">
+      <div class="pt" id="pt-tool">
+        <div class="pt-stage" id="pt-stage">
+          <div class="pt-canvas" id="pt-canvas" role="img" aria-label="Your design on a 3D shirt, at its real size">
+            <span class="pt-badge good" id="pt-badge"></span>
+            <button type="button" class="pt-turn" id="pt-turn">Reset view</button>
+            <div class="pt-loading" id="pt-loading"><span></span></div>
+          </div>
+          <label class="btn btn-ink pt-upload">
+            <input type="file" id="pt-file" accept="image/*">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a1 1 0 0 1-1-1v-9.6l-3.3 3.3a1 1 0 1 1-1.4-1.4l5-5a1 1 0 0 1 1.4 0l5 5a1 1 0 1 1-1.4 1.4L13 10.4V20a1 1 0 0 1-1 1ZM5 4a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+            <span class="pt-upload-first">Use your design</span><span class="pt-upload-again">Change design</span>
+          </label>
+          <p class="pt-hint">Drag the design to move it. Drag anywhere else to turn the shirt. Your image never leaves your device.</p>
+        </div>
+
+        <div class="pt-panel">
+          <div class="pt-row"><span class="pt-label">Garment</span><div class="pt-chips" id="pt-garments"></div></div>
+          <div class="pt-row"><span class="pt-label">Shirt size</span><div class="pt-chips" id="pt-sizes"></div></div>
+          <div class="pt-row pt-split">
+            <div><span class="pt-label">Side</span><div class="pt-chips" id="pt-sides"></div></div>
+            <div><span class="pt-label">Colour</span><div class="pt-swatches" id="pt-fabrics"></div></div>
+          </div>
+          <div class="pt-row"><span class="pt-label">Snap to a standard spot</span><div class="pt-chips" id="pt-spots"></div></div>
+
+          <div class="pt-readout" aria-live="polite">
+            <span class="pt-label">Your print size</span>
+            <p class="pt-size" id="pt-size">10 x 10 in</p>
+            <p class="pt-cm" id="pt-cm">25.4 x 25.4 cm</p>
+            <label class="pt-slider"><span class="sr-only">Print width in inches</span><input type="range" id="pt-width" min="0.5" max="20" step="0.1" value="10"></label>
+            <p class="pt-quality" id="pt-quality"></p>
+            <table class="spec pt-spec">
+              <tr><td>Placement</td><td id="pt-where"></td></tr>
+              <tr><td>Your image</td><td id="pt-pixels"></td></tr>
+              <tr><td>Sharp up to</td><td id="pt-sharp"></td></tr>
+            </table>
+            <div class="pt-notes" id="pt-notes" hidden></div>
+            <button type="button" class="btn btn-ink pt-download" id="pt-download">Download 300 dpi print file</button>
+            <p class="small" id="pt-download-note"></p>
+            <p class="small pt-status" id="pt-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+      <p class="small pt-credit">The garments are MerchForm's own 3D models, sized to the flat width and length of common blanks (tee: Gildan 5000 and 5000B; hoodie: Gildan 18500; sweatshirt: Gildan 18000). Every brand fits a little differently. The sample tiger is from MerchForm's art library.</p>
+    </section>
+
+    <section class="section">
+      <div class="wrap doc article tool-copy">
+        <h2>Where the sizes come from</h2>
+        <p>The standard spots are sizes print shops publish, listed in the tables below with their sources. They are starting points that look right on most blanks, not limits: your printer's template for the exact shirt has the last word.</p>
+        <p>The pixels are the size in inches times the dpi. Most printers ask for <strong>300 dpi</strong> at the printed size and accept 150 at the least; <a href="/blog/print-file-dpi">what DPI a print file should be</a> explains why, and why the dpi number saved in a file means nothing on its own. That is why the tool reads your image's pixels, not its dpi setting.</p>
+        <p>Many shops print one size on every shirt in an order, so a design sized for an XL can swamp a small. Size it for the smallest shirt you sell, and make a separate file for youth sizes. On a hoodie the kangaroo pocket is the real limit on the front: <a href="/blog/hoodie-print-size">how big a hoodie print should be</a> goes through it.</p>
+
+        <h2>Every size at a glance</h2>
+        {GARMENTS.map((g) => (
+          <details class="size-table" open={g.id === 'tee'}>
+            <summary>{g.name}</summary>
+            {FITS.filter((f) => SIZES[g.id][f.id]).map((f) => (
+              <>
+                <h3>{g.name}, {f.name.charAt(0).toLowerCase() + f.name.slice(1)}</h3>
+                <table>
+                  <tr><th>Placement</th><th>Size</th><th>Pixels at 300 dpi</th></tr>
+                  {placementsFor(g.id, f.id).map((p) => {
+                    const s = SIZES[g.id][f.id]![p.id]!;
+                    return <tr><td>{p.name}</td><td>{sizeText(s.w, s.h)}</td><td>{pxText(s.w, s.h, 300)}</td></tr>;
+                  })}
+                </table>
+              </>
+            ))}
+          </details>
+        ))}
+        <p class="small">Sources: {Object.values(SOURCES).filter((s, i, a) => a.findIndex((x) => x.name === s.name) === i).map((s, i, a) => <><a href={s.url} rel="noopener">{s.name}</a>{i < a.length - 1 ? ', ' : '.'}</>)}</p>
+
+        <h2>See it on a shirt before you print</h2>
+        <p>Inches are hard to picture. <a href="/t-shirt-mockup">MerchForm</a> puts your design on a 3D t-shirt, hoodie or sweatshirt on your iPhone and shows its real size in inches as you drag and resize it. When it looks right, the print file comes out as a transparent 300 dpi PNG at exactly that size.</p>
+      </div>
+    </section>
+
+    <FaqSection faq={faq} links={[
+      { href: '/blog/hoodie-print-size', label: 'Hoodie print sizes' },
+      { href: '/blog/print-file-dpi', label: 'Print file DPI' },
+      { href: '/blog/front-and-back-t-shirt-mockup', label: 'Front and back mockups' },
+      { href: '/t-shirt-mockup', label: 'T-shirt mockups' },
+    ]} />
+
+    <Closing campaign="size-calculator" images={[
+      { src: '/assets/hoodie-dragon-front.jpg', alt: 'Sand hoodie with a dragon print down the front' },
+      { src: '/assets/tee-designer-r1-back.jpg', alt: 'Black tee, Stay Humble on the back' },
+    ]}>See your print <em>at its real size.</em></Closing>
+  </main>
+
+  <script>import '../scripts/print-tool';</script>
+</Base>

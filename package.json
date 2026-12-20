@@ -6,9 +6,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "research": "node scripts/keyword-research.mjs"
+    "research": "node scripts/keyword-research.mjs",
+    "links": "node scripts/link-map.mjs"
   },
   "dependencies": {
-    "astro": "^5"
+    "astro": "^5",
+    "three": "^0.187.0"
   }
 }

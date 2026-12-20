@@ -24,6 +24,7 @@ export async function GET() {
 
 - [T-shirt mockups](${SITE}/t-shirt-mockup): the tees, how a mockup is made, print sizes
 - [Hoodie mockups](${SITE}/hoodie-mockup): part colours, the pocket, finishes
+- [Print size calculator](${SITE}/print-size-calculator): recommended print sizes for tees, hoodies and sweatshirts by shirt size and placement, with pixels at 300 dpi and an image check that runs in the browser
 - [About](${SITE}/about): who makes MerchForm and why
 - [Support](${SITE}/support): restore, cancel, print files, exports
 - [Privacy Policy](${SITE}/privacy)

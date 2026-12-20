@@ -48,7 +48,7 @@ Open **Finish**, select the layer, and tap **Puff**. The print rises on the fabr
 
 ### 5. Turn it around and check the pocket
 
-Rotate the hoodie and look at the front from an angle. On a pullover hoodie, the front print runs across the kangaroo pocket, and the app shows it that way. ScreenPrinting.com advises leaving 2 inches above and below a front print, to keep it off the pocket and collar seams, and warns that pockets are not always sewn on evenly ([ScreenPrinting.com](https://screenprinting.com/blogs/news/4-hoodie-print-placements-to-make-your-designs-stand-out)). If the seam cuts through an important part of your design, move it up or put it on the back.
+Rotate the hoodie and look at the front from an angle. On a pullover hoodie, the front print runs across the kangaroo pocket, and the app shows it that way. ScreenPrinting.com advises leaving 2 inches above and below a front print, to keep it off the pocket and collar seams, and warns that pockets are not always sewn on evenly ([ScreenPrinting.com](https://screenprinting.com/blogs/news/4-hoodie-print-placements-to-make-your-designs-stand-out)). If the seam cuts through an important part of your design, move it up or put it on the back. [How big a hoodie print should be](/blog/hoodie-print-size) has the sizes that fit above the pocket.
 
 <div class="pair">
   <figure><img src="/assets/blog/puff-above-pocket.jpg" width="900" height="900" loading="lazy" alt="Puff print on a hoodie front, placed clear above the kangaroo pocket"><figcaption>Clear of the pocket</figcaption></figure>
@@ -60,7 +60,7 @@ Rotate the hoodie and look at the front from an angle. On a pullover hoodie, the
 Tap **Export** and choose what you need:
 
 - **4K Image:** a 4096 x 4096 PNG, with the backdrop or transparent. This is the product photo.
-- **Social Video:** 9:16 at 1080 x 1920, in four styles: Spin, Close-up, Showcase and Flip. Close-up suits puff best: it pushes in slowly from the hoodie to the print, where the raised edges show.
+- **Social Video:** 9:16 at 1080 x 1920, in four styles: Spin, Close-up, Showcase and Flip. Close-up suits puff best: it pushes in slowly from the hoodie to the print, where the raised edges show. [Making a mockup video](/blog/t-shirt-mockup-video) explains each style.
 - **Listing Kit:** a set of photos for your shop and socials.
 - **Print File:** a transparent 300 dpi PNG of each printed side, artwork only, at its real printed size. After the export, the app names any side that needs a shop that does puff. [What DPI a print file should be](/blog/print-file-dpi) explains why 300.
 
@@ -73,7 +73,7 @@ The print file is flat artwork. Puff is a printing method, so it is not "in" the
 - Ask for their puff minimums before you finalise the artwork. Numbers vary a lot between shops (see below).
 - Send the mockup too, so they can see the look you expect.
 
-The mockup is a render, not a photo of a finished garment. Use it to choose the design and the colours, then order one sample before a batch.
+The mockup is a render, not a photo of a finished garment. Use it to choose the design and the colours, then order one sample before a batch. Wash that sample a few times before you sell: [how to wash puff print](/blog/what-is-puff-print) covers what to look for.
 
 ## Which artwork puffs well
 
@@ -93,7 +93,7 @@ Yes, as a 3D render. It shows the raised look, the placement and the colours on 
 
 ### Can a hoodie have puff on the front and a flat print on the back?
 
-Yes. The finish is chosen per print, so the front can be Puff and the back Print. Tell the printer which side is puff.
+Yes. The finish is chosen per print, so the front can be Puff and the back Print. Tell the printer which side is puff. [How to make a front and back t-shirt mockup](/blog/front-and-back-t-shirt-mockup) shows the same idea on a tee.
 
 ### Does the print file include the puff effect?
 

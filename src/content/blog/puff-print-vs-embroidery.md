@@ -48,7 +48,7 @@ The images are renders, not photos of finished garments, so treat them as a guid
 
 ## What artwork suits puff print
 
-Puff wants big, simple shapes: chunky lettering, logos with solid areas, bold outlines. The ink rises in every direction, so small gaps fill in and small text blurs ([Printify](https://printify.com/knowledge-hub/what-is-puff-print/)).
+Puff wants big, simple shapes: chunky lettering, logos with solid areas, bold outlines. The ink rises in every direction, so small gaps fill in and small text blurs ([Printify](https://printify.com/knowledge-hub/what-is-puff-print/)). If you want a raised logo that keeps sharp edges, ask about high density print instead: [puff print vs high density print](/blog/puff-vs-high-density-print) explains the difference.
 
 It also makes thin lines thicker. Transfer Express gives an example of a 0.023 inch line growing to 0.05 inch once the puff is applied ([Transfer Express](https://www.transferexpress.com/heat-press-transfers/puff-screen-printed-transfers)). Minimum line widths vary a lot between printers, so ask yours before you finalise the artwork. Expect to pay more than for an ordinary screen print of the same design, too ([RealThread](https://www.realthread.com/blog/puff-printing-vs-screen-printing)).
 
@@ -105,4 +105,4 @@ Large, bold shapes and thick lettering. Thin lines, small gaps and small text fi
 
 ### How do you wash puff print?
 
-Inside out, in cold water, and dry on low heat or air dry. Don't iron directly on the print.
+Inside out, in cold water, and dry on low heat or air dry. Don't iron directly on the print. [What is puff print, and can you wash it?](/blog/what-is-puff-print) has the full care routine and a care card to copy.

@@ -10,6 +10,11 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     <span class="eyebrow">Blog</span>
     <h1>Notes for merch makers</h1>
     <p class="lede">Practical guides on print files, finishes, placement and product photos.</p>
+    <a class="tool-box" href="/print-size-calculator">
+      <span class="eyebrow">Free tool</span>
+      <span class="tool-box-title">Print size calculator</span>
+      <span>Put your design on a 3D shirt at its real size and check your file is sharp enough to print.</span>
+    </a>
     {list.length === 0
       ? <p style="margin-top:32px">The first articles are on their way.</p>
       : <ul class="post-list">
