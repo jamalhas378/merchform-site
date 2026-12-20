@@ -21,9 +21,10 @@ Puff sits on top of the fabric instead of soaking into it. The surface is smooth
 
 These are renders from MerchForm, not photos of a finished garment, but they show the effect a printer is aiming for.
 
-Two things often get called "puff" too:
+Three things often get mixed up with puff:
 
 - **3D puff embroidery** is thread sewn over a layer of foam. It is a different process, mostly seen on caps. [Puff print vs embroidery](/blog/puff-print-vs-embroidery) explains the difference.
+- **High density print** is also raised ink, but built up in thick layers instead of rising in the dryer, so its edges stay sharp. [Puff print vs high density print](/blog/puff-vs-high-density-print) compares the two.
 - **Puff heat transfer vinyl**, like Siser Easy Puff, is a vinyl that rises when you heat press it. It behaves like puff ink in the wash, with stricter rules about heat (more below).
 
 ## Why heat is the thing to avoid
