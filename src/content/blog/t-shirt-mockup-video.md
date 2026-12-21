@@ -75,7 +75,7 @@ Whichever shop you sell on, the video sits next to your photos, so make them mat
 
 ## Before you post
 
-A mockup video is a render, not footage of a printed shirt. It is the right tool for showing a design before it exists, for a pre-order or for testing which design gets a reaction. Once you sell, order a sample and check the colours and print size against the video. If you are still deciding how big the print should be, the [print size calculator](/print-size-calculator) shows it to scale on a shirt.
+A mockup video is a render, not footage of a printed shirt. It is the right tool for showing a design before it exists, for a pre-order or for testing which design gets a reaction. Once you sell, order a sample and check the colours and print size against the video. Then add real photos of that sample to the listing beside the mockups ([how to take t-shirt product photos](/blog/t-shirt-product-photos)). If you are still deciding how big the print should be, the [print size calculator](/print-size-calculator) shows it to scale on a shirt.
 
 ## Quick answers
 
