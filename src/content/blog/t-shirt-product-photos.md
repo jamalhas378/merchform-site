@@ -14,14 +14,14 @@ This guide covers both halves: what to shoot and how, and where a mockup is hone
 
 Every shot answers a question a shopper can't ask you in person. Here is what each one is for, and whether a mockup can do the job.
 
-| Shot | What it tells the shopper | Mockup enough? |
-|---|---|---|
-| Front | What the shirt and the design look like | Yes, before you have stock |
-| Back | Whether there is a back print, and what it is | Yes |
-| Close-up of the print | How the print or finish looks up close | Yes, as a preview; a real close-up once you have a sample |
-| Fit or scale (worn, or on a hanger) | How big the print is on a body, how the shirt hangs | Partly: a 3D shirt shows print size, not how the fabric drapes on a person |
-| Colour options | Which shirt colours you sell | Yes |
-| Size chart | Which size to order | Not a photo: a table or image of your blank's measurements |
+| Shot | What it shows, and whether a mockup will do |
+|---|---|
+| Front | The shirt and the design. A mockup works before you have stock. |
+| Back | Whether there is a back print, and what it is. A mockup works. |
+| Print close-up | How the print or finish looks up close. A mockup works as a preview; add a real close-up once you have a sample. |
+| Fit or scale | How big the print is on a body and how the shirt hangs, worn or on a hanger. Only partly: a 3D shirt shows print size, not how the fabric drapes on a person. |
+| Colour options | Which shirt colours you sell. A mockup works. |
+| Size chart | Which size to order. Not a photo: a table or image of your blank's measurements. |
 
 Show every printed side. If the back has a print and the listing only shows the front, the shopper doesn't know it's there. Amazon's clothing guide asks for at least a front and a back image of every item ([Amazon Fashion Clothing Image Style Guide](https://m.media-amazon.com/images/G/65/SG3P/LISTING_GUIDES/Amazon_Fashion_Clothing_Image_Style_Guide.pdf)), which is a good rule on any shop.
 
