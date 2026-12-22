@@ -116,4 +116,4 @@ Only if the design is made for it. Otherwise keep it above the pocket, about 2 i
 
 ### Is a hoodie print the same size as a t-shirt print?
 
-The width is similar, but a hoodie front is usually shorter because of the pocket. The back can be the same size.
+The width is similar, but a hoodie front is usually shorter because of the pocket. The back can be the same size. [What size a t-shirt design should be](/blog/t-shirt-design-size) has the tee's sizes.
