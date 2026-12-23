@@ -59,7 +59,7 @@ Two practical points:
 
 ## What artwork suits embroidery
 
-Embroidery wants small, clean artwork: a chest logo, a wordmark, an icon on a sleeve or a cap. Big filled areas become thousands of stitches, which makes them stiff and expensive, since embroidery is priced by stitch count ([Deluxe](https://www.deluxe.com/products/support/embroidery-decoration-guide/)).
+Embroidery wants small, clean artwork: a chest logo, a wordmark, an icon on a sleeve or a cap. Big filled areas become thousands of stitches, which makes them stiff and expensive, since embroidery is priced by stitch count ([Deluxe](https://www.deluxe.com/products/support/embroidery-decoration-guide/)). [Embroidery vs screen printing](/blog/embroidery-vs-screen-printing) shows how that pricing compares with ink.
 
 Things that trip up a first embroidery order:
 
