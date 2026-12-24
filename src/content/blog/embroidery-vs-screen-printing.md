@@ -62,7 +62,7 @@ The images are renders, not photos of finished garments: a guide to the look, no
 
 ## What a print-on-demand seller is really choosing
 
-If you sell through print on demand, screen printing usually isn't on the menu for single orders. Printful, for example, offers screen printing only on bulk orders of 500 units or more ([Printful](https://www.printful.com/bulk-custom-t-shirts)), and prints one-off orders with DTG instead ([Printful](https://www.printful.com/dtg-printing)). So for a store where each order is made when it sells, the choice is embroidery or DTG; screen printing comes in when you order stock up front.
+If you sell through print on demand, screen printing usually isn't on the menu for single orders. Printful, for example, offers screen printing only on bulk orders of 500 units or more ([Printful](https://www.printful.com/bulk-custom-t-shirts)), and prints one-off orders with DTG instead ([Printful](https://www.printful.com/dtg-printing)). So for a store where each order is made when it sells, the choice is embroidery or DTG; screen printing comes in when you order stock up front, usually once a design has proved it sells ([how to start a clothing brand with no money](/blog/start-clothing-brand-no-money)).
 
 Embroidery areas on print-on-demand garments are also small. Printful caps left chest and centre chest embroidery at 4 x 4 inches and its large front embroidery at 10 x 6 inches ([Printful](https://www.printful.com/blog/t-shirt-design-placement-guide)). A design made for a 12 x 16 inch print won't fit; it needs its own smaller, simpler version.
 
