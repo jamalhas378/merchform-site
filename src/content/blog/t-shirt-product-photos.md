@@ -29,7 +29,7 @@ Show every printed side. If the back has a print and the listing only shows the 
 
 A mockup is a picture of the design on a shirt that doesn't exist yet. That makes it the right tool whenever the real shirt isn't there:
 
-- **Before launch.** You can build the whole listing, test which design people react to and take pre-orders before you print a single shirt.
+- **Before launch.** You can build the whole listing, test which design people react to and take pre-orders before you print a single shirt. [How to start a clothing brand with no money](/blog/start-clothing-brand-no-money) walks through that order.
 - **Print on demand.** The shirt is printed after someone orders it, so you may never hold one.
 - **Colour options.** Shooting every design on every shirt colour is a day of work. A mockup changes colour in a tap.
 - **Social posts and videos.** Square and vertical versions of the same shirt, without reshooting. See [how to make a t-shirt mockup video](/blog/t-shirt-mockup-video).
