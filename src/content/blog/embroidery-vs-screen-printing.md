@@ -71,7 +71,7 @@ Embroidery areas on print-on-demand garments are also small. Printful caps left 
 - **24 tees with a big one-colour graphic:** screen printing.
 - **A handful of hoodies with a small chest logo:** embroidery.
 - **A cap:** embroidery.
-- **A detailed, full-colour illustration:** screen printing (or DTG for small numbers). Thread can't do gradients.
+- **A detailed, full-colour illustration:** screen printing, or DTG for small numbers ([DTG vs screen printing](/blog/dtg-vs-screen-printing) helps you find the switch point). Thread can't do gradients.
 - **A small logo in five colours, small run:** embroidery. Five screens would cost more than the stitches.
 - **Both:** a common combination is an embroidered chest logo on the front and a big screen print on the back.
 
