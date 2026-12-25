@@ -87,7 +87,7 @@ The sample is also your best photo. Mockups are right for testing, colour option
 Once a design has sold steadily, you have two choices, and both are paid for by sales rather than savings:
 
 - **Add designs** to the print-on-demand shop, tested the same way.
-- **Order stock of the winner.** With real sales behind you, a screen-printed run of 24 or 50 shirts is no longer a guess, and the cost per shirt drops a lot. That money comes from the margin you already earned.
+- **Order stock of the winner.** With real sales behind you, a screen-printed run of 24 or 50 shirts is no longer a guess, and the cost per shirt drops a lot. [DTG vs screen printing](/blog/dtg-vs-screen-printing) shows how to work out when to switch. That money comes from the margin you already earned.
 
 Many brands do both: their best seller in stock with a better blank and finish, and new designs on print on demand until they prove themselves.
 
