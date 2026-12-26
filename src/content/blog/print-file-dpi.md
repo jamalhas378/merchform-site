@@ -63,7 +63,7 @@ Not really. Stretching a small image to more pixels (upscaling) makes a bigger f
 What does work:
 
 - **Go back to the original.** Export again from the app or program you made it in, at the full print size.
-- **Use vector art if you have it.** A logo made as a vector (SVG, AI, PDF) can be exported at any size with no loss. Export it as a PNG at the pixel size from the table above.
+- **Use vector art if you have it.** A logo made as a vector (SVG, AI, PDF) can be exported at any size with no loss. Export it as a PNG at the pixel size from the table above. For screen printing, send the vector itself: [what file a screen printer needs](/blog/screen-print-file-format).
 - **Print it smaller.** If your file is 1200 pixels wide, it is 300 dpi at 4 inches: a sleeve print or a small chest logo. A sharp small print beats a blurry full front.
 - **Redraw simple artwork.** Text and simple shapes are quick to rebuild at full size.
 

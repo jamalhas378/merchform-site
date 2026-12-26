@@ -120,7 +120,7 @@ Many small brands end up using both: DTG to find out what sells, then a screen-p
 
 Both start from the same artwork: transparent background, 300 dpi at the size it will print. For a full 12 x 16 inch front that is 3600 x 4800 pixels. The [print size calculator](/print-size-calculator) gives you the size for other placements, and [what DPI a print file should be](/blog/print-file-dpi) shows how to check a file.
 
-For screen printing, also keep the colours solid, list them (with Pantone numbers if you have them), and ask whether the shop wants a vector file.
+For screen printing, also keep the colours solid, list them (with Pantone numbers if you have them), and ask whether the shop wants a vector file. [What file a screen printer needs](/blog/screen-print-file-format) covers that, including what to do if you only have a PNG.
 
 Before you ask for quotes, look at the design on the shirt colour you plan to sell. In MerchForm you can put it on a 3D [tee](/t-shirt-mockup) or [hoodie](/hoodie-mockup), change the fabric colour, and compare flat print with puff or foil. It is a quick way to see whether the black in your artwork could simply be the shirt, which may save you a screen.
 
