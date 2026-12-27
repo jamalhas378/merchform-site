@@ -1,0 +1,561 @@
+{
+  "week": "2026-12-28",
+  "weekLabel": "Week of 28 December",
+  "issue": 38,
+  "generated": "27 Dec 2026, by the Sunday planner",
+  "summary": "Sixteen articles are live and no article PRs are open. Five of your picks from #28 are still unwritten (T18 to T22), so they stay ticked. Five new topics join them; the strongest is T23, because Etsy says it will start enforcing its new photo rules in early 2027.",
+  "facts": [
+    {
+      "label": "articles live",
+      "value": "16, no open article PRs"
+    },
+    {
+      "label": "seeds researched",
+      "value": "12, plus 28 extra phrases"
+    },
+    {
+      "label": "Bing, biggest topic (90 days)",
+      "value": "822"
+    },
+    {
+      "label": "Search Console (28 days)",
+      "value": "108 impressions, 0 clicks"
+    }
+  ],
+  "pick": {
+    "id": "T23",
+    "why": "The timing is now: Etsy plans to enforce the rule in early 2027. It needs your tick; without it, tomorrow's run writes T18."
+  },
+  "topics": [
+    {
+      "id": "T23",
+      "type": "guide",
+      "title": "Can you use mockups on Etsy?",
+      "keyword": "can you use mockups on etsy · etsy mockup size · can you use ai mockups on etsy",
+      "why": "Etsy tightened its photo rules this autumn and says it will enforce them in early 2027, so sellers are asking now.",
+      "demand": "high",
+      "demandEvidence": [
+        {
+          "label": "Autocomplete: can you use mockups on etsy, plus Canva, Printify, Placeit, Printful and AI versions of the same question"
+        },
+        {
+          "label": "Autocomplete: etsy mockup size, etsy mockup size 2026, best etsy mockup size"
+        }
+      ],
+      "competition": "possible",
+      "ranking": [
+        {
+          "label": "Etsy: Listing Image Requirements (the rule itself)",
+          "url": "https://www.etsy.com/legal/policy/listing-image-requirements/253962679005"
+        },
+        {
+          "label": "Scaylr: can you still use mockups?",
+          "url": "https://scaylr.io/blog/etsy-listing-photo-rules-2026-mockups"
+        },
+        {
+          "label": "Bootstrapping Ecommerce: POD rulebook",
+          "url": "https://bootstrappingecommerce.com/etsy-print-on-demand-seller-rules/"
+        },
+        {
+          "label": "Love Eat Travel Repeat: November update",
+          "url": "https://loveeattravelrepeat.com/etsy-ai-mockup-rules-november-2026/"
+        }
+      ],
+      "fit": "high",
+      "angle": "A plain yes or no by how you sell: a print-on-demand partner printing your design (mockup allowed), your own stock (one unedited photo needed), a garment made for you (real photo). Then how to keep a mockup accurate on colour, print size and placement, and the image size Etsy recommends.",
+      "links": [
+        "/blog/t-shirt-product-photos",
+        "/t-shirt-mockup",
+        "/print-size-calculator"
+      ],
+      "images": "None needed; reuse device-export.png and the tee renders.",
+      "note": "My top new pick. The rule came from search summaries of Etsy's own pages, which this session can't open: the writer needs www.etsy.com and help.etsy.com allowed. Etsy says \"stock photo mockup\" with the owner's permission; whether that covers a 3D render is not spelled out, so the article must say so. The live product photos article mentions the rule in one paragraph and should link here."
+    },
+    {
+      "id": "T18",
+      "type": "product",
+      "title": "How to make an embroidery mockup",
+      "keyword": "embroidery mockup · how to make embroidery mockup · embroidery mockup generator",
+      "why": "The results are PSD template packs and Fiverr gigs; none shows how a design reads as stitches before it is digitised.",
+      "demand": "medium",
+      "demandEvidence": [
+        {
+          "label": "Autocomplete: embroidery mockup generator, free, psd, photoshop; how to make embroidery mockups; how to make embroidery effect in photoshop / canva / procreate"
+        }
+      ],
+      "competition": "possible",
+      "ranking": [
+        {
+          "label": "Colorlib: template roundup",
+          "url": "https://colorlib.com/wp/embroidery-mockup/"
+        },
+        {
+          "label": "Pixelbuddha: PSD templates",
+          "url": "https://pixelbuddha.net/mockups/embroidery-mockups"
+        },
+        {
+          "label": "Dynamic Mockups: generator roundup",
+          "url": "https://dynamicmockups.com/?p=58811"
+        },
+        {
+          "label": "Fiverr gigs, Creative Market templates"
+        }
+      ],
+      "fit": "high",
+      "angle": "Embroidery is one of the app's finishes: real steps on a hoodie left chest, what artwork works as stitches (and what fills in), with links to the live puff vs embroidery article.",
+      "links": [
+        "/blog/puff-print-vs-embroidery",
+        "/hoodie-mockup",
+        "/blog/hoodie-print-size"
+      ],
+      "images": "Reuse finish-embroidery.jpg and device-finish.png (public/assets); a hoodie left-chest embroidery render would help (Mac).",
+      "note": "Carried over: in your write list from #28. Next in line, so tomorrow's run writes it unless you change the order."
+    },
+    {
+      "id": "T19",
+      "type": "guide",
+      "title": "What is an embossed t-shirt?",
+      "keyword": "emboss t shirt · embossed t shirt printing · embossed t shirt design · embossed t shirt meaning",
+      "why": "What ranks is small print shops and a thin one-page site; nobody explains what artwork embosses well or how to wash it.",
+      "demand": "medium",
+      "demandEvidence": [
+        {
+          "label": "Autocomplete: emboss t shirt printing, embossed t shirt design, embossed t shirt meaning, embossed t shirt logo, men, women"
+        }
+      ],
+      "competition": "easy",
+      "ranking": [
+        {
+          "label": "HTVRONT blog (sells the machine)",
+          "url": "https://htvront.com/blogs/basics/what-is-embossing"
+        },
+        {
+          "label": "All Day Shirts",
+          "url": "https://www.alldayshirts.com/t-shirt-embossing.html"
+        },
+        {
+          "label": "Garment Printing glossary (AU)",
+          "url": "https://garmentprinting.com.au/page/glossary/embossing"
+        },
+        {
+          "label": "A thin pages.dev site",
+          "url": "https://embossed-t-shirt-printing.pages.dev/"
+        }
+      ],
+      "fit": "high",
+      "angle": "Emboss is one of the app's finishes: show the same art printed and embossed, what shapes survive a mould (bold, no fine lines, away from seams), and emboss vs puff.",
+      "links": [
+        "/blog/what-is-puff-print",
+        "/blog/puff-vs-high-density-print",
+        "/blog/foil-printing"
+      ],
+      "images": "Reuse finish-emboss.jpg and finish-print.jpg (public/assets) for the same art both ways; nothing new needed.",
+      "note": "Carried over: in your write list from #28. Needs no new images."
+    },
+    {
+      "id": "T20",
+      "type": "guide",
+      "title": "Chenille on a hoodie: patch or embroidery?",
+      "keyword": "chenille patch hoodie · chenille patch sweatshirt · chenille embroidery hoodie",
+      "why": "Results are suppliers (Stahls, World Emblem) and shops selling hoodies; no plain answer on patch vs direct chenille and what art suits it.",
+      "demand": "medium",
+      "demandEvidence": [
+        {
+          "label": "Autocomplete: chenille patch hoodie, chenille patch sweatshirt, chenille patches letters, custom, iron on"
+        }
+      ],
+      "competition": "possible",
+      "ranking": [
+        {
+          "label": "Stahls: custom chenille patches",
+          "url": "https://blog.stahls.com/custom-chenille-patches/"
+        },
+        {
+          "label": "World Emblem: chenille",
+          "url": "https://www.worldemblem.com/patches/chenille/"
+        },
+        {
+          "label": "Maggie Frames: chenille embroidery hoodies",
+          "url": "https://www.maggieframes.com/blogs/embroidery-blogs/chenille-embroidery-hoodies-ultimate-guide-to-techniques-designs-care"
+        },
+        {
+          "label": "Product pages: H&M, Superdry, Rhude"
+        }
+      ],
+      "fit": "high",
+      "angle": "Chenille is one of the app's finishes: what it looks like on a hoodie, patch vs stitched direct, which artwork works (big, simple letters), with a render.",
+      "links": [
+        "/blog/puff-print-vs-embroidery",
+        "/hoodie-mockup",
+        "/blog/hoodie-print-size"
+      ],
+      "images": "Reuse finish-chenille.jpg (public/assets); a chenille patch on a hoodie render would help (Mac).",
+      "note": "Carried over: in your write list from #28. Stronger with a new render, but can start from finish-chenille.jpg."
+    },
+    {
+      "id": "T25",
+      "type": "product",
+      "title": "How to make a crewneck sweatshirt mockup",
+      "keyword": "sweatshirt mockup · crewneck mockup · crewneck mockup front and back",
+      "why": "The results are template packs and browser generators; none shows real print size or a finish on the fabric.",
+      "demand": "medium",
+      "demandEvidence": [
+        {
+          "label": "Autocomplete: crewneck mockup front and back, crewneck mockup free, sweatshirt mockup generator, sweatshirt mockup front and back"
+        },
+        {
+          "label": "Bing: 8 impressions in 90 days for \"sweatshirt mockup\""
+        }
+      ],
+      "competition": "possible",
+      "ranking": [
+        {
+          "label": "Artboard Studio",
+          "url": "https://artboard.studio/sweatshirt-mockup"
+        },
+        {
+          "label": "Mockey",
+          "url": "https://mockey.ai/free-sweatshirt-mockup-generator/"
+        },
+        {
+          "label": "Colorlib: template roundup",
+          "url": "https://colorlib.com/wp/sweatshirt-mockups"
+        },
+        {
+          "label": "Envato Tuts+: template roundup",
+          "url": "https://design.tutsplus.com/articles/best-sweatshirt-mockups--cms-107208"
+        }
+      ],
+      "fit": "high",
+      "angle": "Real steps on the app's crewneck: front, back and sleeves, the size in inches, a finish such as embroidery or chenille, then the photos and print file.",
+      "links": [
+        "/hoodie-mockup",
+        "/blog/front-and-back-t-shirt-mockup",
+        "/print-size-calculator"
+      ],
+      "images": "crew-panel-front.jpg exists; a crewneck front and back pair would help (Mac).",
+      "note": "Choose one: this article, or a /crewneck-mockup product page like the tee and hoodie ones. Not both, since they would compete for the same search."
+    },
+    {
+      "id": "T24",
+      "type": "guide",
+      "title": "Do you need a tech pack, or is a mockup enough?",
+      "keyword": "tech pack vs mockup · what is a tech pack · tech pack for clothing brand",
+      "why": "No page in the results compares the two for clothing; they explain tech packs to people making garments from scratch.",
+      "demand": "medium",
+      "demandEvidence": [
+        {
+          "label": "Bing: 585 impressions in 90 days for \"tech pack\" (the broad term)"
+        },
+        {
+          "label": "Autocomplete: tech pack vs mockup, tech pack for clothing brand, tech pack for hoodie, tech pack for t shirt"
+        }
+      ],
+      "competition": "possible",
+      "ranking": [
+        {
+          "label": "Shopify: how to create a tech pack",
+          "url": "https://www.shopify.com/in/blog/how-to-create-a-tech-pack"
+        },
+        {
+          "label": "Portless: what is a tech pack",
+          "url": "https://www.portless.com/blogs/what-is-a-tech-pack"
+        },
+        {
+          "label": "Shanghai Garment: do I need a tech pack?",
+          "url": "https://shanghaigarment.com/?p=52541"
+        },
+        {
+          "label": "Bella+Canvas: a tech pack for your decorator",
+          "url": "https://blog.bellacanvas.com/?p=3565"
+        }
+      ],
+      "fit": "medium",
+      "angle": "Printing on blanks: a mockup, the print size in inches, the placement and a print file cover most of it. Custom cut and sew: you need a tech pack. A short list of what to send the printer.",
+      "links": [
+        "/blog/screen-print-file-format",
+        "/print-size-calculator",
+        "/blog/hoodie-print-size"
+      ],
+      "images": "None needed; reuse device-sides.png and device-export.png.",
+      "note": "MerchForm does not make tech packs; the article must not suggest it does."
+    },
+    {
+      "id": "T21",
+      "type": "guide",
+      "title": "Best fonts for puff print (and which to avoid)",
+      "keyword": "best fonts for puff print · puff print font · best font for puffy letters",
+      "why": "Font catalogues and one Printify section answer it; nobody shows the same word in several fonts as puff.",
+      "demand": "low",
+      "demandEvidence": [
+        {
+          "label": "Autocomplete: best fonts for puff print, puff print font, puff print letters font, best font for puffy letters (new this week; last week the phrase had none)"
+        },
+        {
+          "label": "Search Console: our puff article already shows for puff queries"
+        }
+      ],
+      "competition": "possible",
+      "ranking": [
+        {
+          "label": "Printify: specialty prints guide",
+          "url": "https://printify.com/guide/specialty-prints/"
+        },
+        {
+          "label": "1001fonts: puff fonts (catalogue)",
+          "url": "https://www.1001fonts.com/puff-fonts.html"
+        },
+        {
+          "label": "Apex: 3D puff embroidery fonts",
+          "url": "https://apexembdesigns.com/blog/3d-puff-embroidery-fonts-raised-look"
+        }
+      ],
+      "fit": "high",
+      "angle": "What makes a font puff well (thick, even strokes, open counters), the same word rendered in Puff in a few of the app's fonts, and which to avoid.",
+      "links": [
+        "/blog/what-is-puff-print",
+        "/blog/puff-print-mockup",
+        "/blog/puff-vs-high-density-print"
+      ],
+      "images": "One render of the same word in three or four fonts with the Puff finish (Mac).",
+      "note": "Carried over: in your write list from #28. Can't be written well until the font render exists, so it sits after the ones that can."
+    },
+    {
+      "id": "T26",
+      "type": "guide",
+      "title": "How to run a pre-order for a clothing drop",
+      "keyword": "how to start a pre order clothing brand · clothing brand pre order method",
+      "why": "General \"start a brand\" guides and one old Makers Row post rank; none walks through a small pre-order.",
+      "demand": "low",
+      "demandEvidence": [
+        {
+          "label": "Autocomplete: how to start a pre order clothing brand, clothing brand pre order method"
+        },
+        {
+          "label": "Shopify Community: a seller asking how to run one",
+          "url": "https://community.shopify.com/t/running-pre-order/351846"
+        }
+      ],
+      "competition": "possible",
+      "ranking": [
+        {
+          "label": "Makers Row: pre-orders to pay for production",
+          "url": "https://makersrow.com/blog/pre-orders-the-best-way-to-pay-for-production/"
+        },
+        {
+          "label": "Shopify Community thread",
+          "url": "https://community.shopify.com/t/running-pre-order/351846"
+        },
+        {
+          "label": "Shopify, Printful, Printify: general starter guides"
+        }
+      ],
+      "fit": "high",
+      "angle": "Selling before stock is where a mockup earns its place: what the page must show and say, how long to keep it open, the printer's minimum, and what to do if you miss it.",
+      "links": [
+        "/blog/start-clothing-brand-no-money",
+        "/blog/t-shirt-product-photos",
+        "/blog/dtg-vs-screen-printing"
+      ],
+      "images": "None needed.",
+      "note": "Rules on late shipping need an official source, such as the US FTC."
+    },
+    {
+      "id": "T22",
+      "type": "guide",
+      "title": "Where to put a logo on a shirt",
+      "keyword": "t shirt print placement guide · where to put logo on shirt · t shirt design placement",
+      "why": "Strong demand, but Printful, Printify, Vistaprint, Gelato and Shopify all have good placement guides.",
+      "demand": "high",
+      "demandEvidence": [
+        {
+          "label": "Autocomplete: t shirt print placement guide, where to put logo on shirt (left chest, with pocket, left or right), hoodie print placement"
+        }
+      ],
+      "competition": "hard",
+      "ranking": [
+        {
+          "label": "Printful",
+          "url": "https://printful.com/blog/t-shirt-design-placement-guide"
+        },
+        {
+          "label": "Vistaprint",
+          "url": "https://www.vistaprint.com/hub/t-shirt-design-placement-guide"
+        },
+        {
+          "label": "Printify",
+          "url": "https://printify.com/blog/t-shirt-design-placement-guide/"
+        },
+        {
+          "label": "Shopify",
+          "url": "https://www.shopify.com/au/blog/logo-placement-on-shirt"
+        },
+        {
+          "label": "Gelato",
+          "url": "https://gelato.com/blog/t-shirt-design-placement-guide"
+        }
+      ],
+      "fit": "high",
+      "angle": "Each placement shown on the same tee in 3D with the app's inch readout, and the calculator to check the size.",
+      "links": [
+        "/print-size-calculator",
+        "/blog/front-and-back-t-shirt-mockup"
+      ],
+      "reserve": true,
+      "note": "Carried over: in your write list from #28. I would drop this one. The live calculator already gives size by placement, and #31 adds where a print starts, so it risks the same overlap that closed T8. It stays ticked only because you picked it."
+    },
+    {
+      "id": "T27",
+      "type": "guide",
+      "title": "How much should you charge for a custom hoodie?",
+      "keyword": "how much to charge for a custom hoodie · how much to charge for a hoodie design",
+      "why": "The results answer what a hoodie costs to buy, not what a small brand should charge.",
+      "demand": "medium",
+      "demandEvidence": [
+        {
+          "label": "Autocomplete: how much to charge for a custom hoodie, for a hoodie design, for a dtf hoodie, for a custom sweatshirt"
+        }
+      ],
+      "competition": "possible",
+      "ranking": [
+        {
+          "label": "Rush Order Tees: what custom hoodies cost",
+          "url": "https://rushordertees.com/blog/how-much-do-custom-hoodies-cost"
+        },
+        {
+          "label": "On The Island Apparel: cost guide",
+          "url": "https://ontheislandapparel.com/guides/cost-custom-hoodies"
+        },
+        {
+          "label": "T Shirt Plus (Australia)",
+          "url": "https://blog.tshirtplus.com.au/custom-hoodie-cost/"
+        }
+      ],
+      "fit": "low",
+      "angle": "One worked example, from blank and print to fees and margin, with every price sourced.",
+      "links": [
+        "/blog/start-clothing-brand-no-money",
+        "/blog/embroidery-vs-screen-printing"
+      ],
+      "reserve": true,
+      "note": "Reserve: a useful question, but MerchForm adds little to the answer."
+    }
+  ],
+  "dropped": [
+    {
+      "label": "\"etsy listing photo size\": a dozen good pages rank; the size goes into T23 as one section"
+    },
+    {
+      "label": "\"oversized t shirt print size\" and \"hoodie back print size\": the calculator and the hoodie print size article cover them"
+    },
+    {
+      "label": "\"clothing brand mockup\": strong demand, but it overlaps the live mockup apps comparison and /t-shirt-mockup"
+    },
+    {
+      "label": "\"hat mockup\": people want the front panel, which the app does not print yet"
+    },
+    {
+      "label": "\"glitter print shirt\" and \"back print hoodie\": shoppers, not sellers"
+    },
+    {
+      "label": "\"long sleeve mockup\" and \"oversized t shirt mockup\": almost all searches for free PSD files"
+    },
+    {
+      "label": "A second comparison: T17 went live today, so none this week"
+    }
+  ],
+  "community": {
+    "summary": "No single threads again. This session can't open Reddit or the t-shirt forums, and web search only found forum threads that are years old. Each item is a Reddit search for this month's posts, newest first, with a reply drafted for a question a live article answers. Open it, pick a recent thread asking exactly that, and adapt the reply. I could not read the subreddit rules either, so check them first, and say you make MerchForm wherever you link to the site.",
+    "items": [
+      {
+        "url": "https://www.reddit.com/r/streetwearstartup/search/?q=DTG%20screen%20print&restrict_sr=1&sort=new&t=month",
+        "why": "A search, not a thread. People ask which method to use for a first run; /blog/dtg-vs-screen-printing shows how to work it out from the artwork.",
+        "reply": "Count the solid ink colours in your design first, because that decides the price. Screen printing charges set-up for each colour on each side, so one or two colours at around 24 shirts or more usually favours it. DTG has no screens, so it suits one-offs, testing designs and full-colour art. A dark shirt can add a white underbase, which is one more screen. Ask for a quote both ways with your exact colour count. I make a mockup app and wrote the method up with a worked example: https://merchform.app/blog/dtg-vs-screen-printing"
+      },
+      {
+        "url": "https://www.reddit.com/r/screenprinting/search/?q=vector%20png%20artwork&restrict_sr=1&sort=new&t=month",
+        "why": "A search, not a thread. Customers ask why a shop wants vector; /blog/screen-print-file-format includes our own tracing test.",
+        "reply": "Shops ask for vector because each ink colour gets its own screen, and in a vector file the colours are already separate shapes. If all you have is a PNG, send the biggest one you have. I traced the same one-colour design from a 2400 px file and from a 150 px file: the big one came out nearly the same, the small one came out sharp but wrong. Saving a PNG inside a PDF does not make it vector. Pictures of the test are here (I make a mockup app, this is our blog): https://merchform.app/blog/screen-print-file-format"
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/search/?q=mockup%20photo&restrict_sr=1&sort=new&t=month",
+        "why": "A search, not a thread. Sellers are asking whether mockups are still allowed; /blog/t-shirt-product-photos covers mockups beside real photos. Check Etsy's current page before you post this one.",
+        "reply": "As I read Etsy's listing image rules, most listings need at least one unedited photo of the real item, and it does not have to be the first image. There is an exception when a production partner prints your original design on a standard item like a tee or mug: a stock mockup is allowed if you have permission to use it. Read the policy itself, since it changed recently: https://www.etsy.com/legal/policy/listing-image-requirements/253962679005. Even with the exception, I would order one sample and add a real photo, because a mockup can't show fabric or true ink colour."
+      },
+      {
+        "url": "https://www.reddit.com/r/printondemand/search/?q=start%20no%20money&restrict_sr=1&sort=new&t=month",
+        "why": "A search, not a thread. Beginners ask what they really need to spend; /blog/start-clothing-brand-no-money has a worked example with published prices.",
+        "reply": "You can start without buying stock: with print on demand each shirt is printed after someone orders it. The trade is a smaller margin per shirt, so work out one real sale before you launch: your price, minus the shirt and print, minus shipping, minus the shop's fees. If what is left is not worth your time, change the price first. Do spend on one sample before you sell. I make a mockup app and put a full example with real fees here: https://merchform.app/blog/start-clothing-brand-no-money"
+      }
+    ]
+  },
+  "linkItem": {
+    "name": "Product Hunt",
+    "note": "AlternativeTo, SaaSHub and Indie Hackers are drafted on the last three plan pages and still show todo in marketing/links.md: tell me which you submitted. Product Hunt is next in the list. It is a launch, so pick a day you can answer comments, and never ask for upvotes. This session can't open producthunt.com; the limits below come from its help page in search results and third-party guides, so check them on the form.",
+    "fields": [
+      {
+        "label": "Where",
+        "value": "https://www.producthunt.com/posts/new",
+        "copy": true
+      },
+      {
+        "label": "Name",
+        "value": "MerchForm",
+        "copy": true
+      },
+      {
+        "label": "Tagline (60 characters at most)",
+        "value": "3D clothing mockups with real print sizes, on iPhone",
+        "copy": true
+      },
+      {
+        "label": "Short description (under 260 characters)",
+        "value": "Put your artwork on a 3D tee, hoodie or cap on your iPhone. See the real print size in inches, try puff, embroidery or foil on the fabric, then export 4K photos, videos and 300 dpi print files. Free to download and try; Pro unlocks the rest.",
+        "copy": true
+      },
+      {
+        "label": "Links",
+        "value": "https://merchform.app/?ct=producthunt",
+        "copy": true
+      },
+      {
+        "label": "Category",
+        "value": "Design tools (closest match; choose from what the form offers)"
+      },
+      {
+        "label": "Pricing",
+        "value": "The form's closest option to: free to download and try on your own design, then Pro (weekly, yearly or one-time)."
+      },
+      {
+        "label": "First comment",
+        "value": "Hi, I made MerchForm. Clothing mockups are often flat templates, and it is hard to tell how big a print will really be. MerchForm puts your artwork on a 3D garment and shows its size in inches. You can try finishes such as puff, embroidery, chenille and foil on the fabric, then export product photos, a listing kit, vertical videos and a transparent 300 dpi print file for every printed side. No account and no cloud: designs stay on your phone. It is free to download and you can try your own design before paying; after that it needs Pro. I would love to know which garment or finish you want next.",
+        "copy": true
+      },
+      {
+        "label": "Gallery",
+        "value": "Product Hunt recommends 1270 x 760 px images. Ours are tall phone screens, so they need placing on a wide background first (Mac). Use device-editor.png, device-finish.png, device-sides.png, device-export.png and hoodie-dragon-three.jpg."
+      },
+      {
+        "label": "Thumbnail",
+        "value": "icon-96.png is too small; export the app icon at 240 x 240 or larger (Mac)."
+      }
+    ]
+  },
+  "mac": [
+    "T18: a hoodie left-chest Embroidery render.",
+    "T20 and T21: a chenille patch on a hoodie, and one word in three or four fonts with Puff.",
+    "T25: a crewneck front and back pair.",
+    "Product Hunt: wide gallery images and a larger app icon.",
+    "Check whether the Close-up, Showcase and Flip frames for the live video article are still missing."
+  ],
+  "seeds": [
+    "etsy mockup",
+    "can you use mockups on etsy",
+    "tech pack",
+    "sweatshirt mockup",
+    "embroidery mockup",
+    "emboss t shirt",
+    "chenille patch hoodie"
+  ],
+  "tool": "A small \"Do I need a real photo?\" checker for Etsy: answer how you sell, see which photo rule applies. It would pair with T23. Only after the article is live and the rule is confirmed on Etsy's own page."
+}
