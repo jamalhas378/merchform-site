@@ -54,8 +54,8 @@ The planner fills each week to this mix, so nobody decides it daily:
   a hoodie mockup on iPhone"), real steps, real screenshots.
 - **Comparisons (at most 1 a week, only once 10 articles are live):**
   "Best 3D mockup apps for iPhone", "MerchForm vs Placeit". Every claim
-  about another product comes from that product's own page, linked, and
-  says where it is better. No invented ratings or reviews.
+  about another product comes from that product's own page, linked.
+  Lead with MerchForm (see "Selling MerchForm" below). No invented ratings or reviews.
 - **Tools (about one a month, built with Hassan, not by a task):** a
   free page that does a job, like the print size and DPI calculator.
   Tools earn links that articles don't. The planner suggests the next
@@ -169,6 +169,19 @@ where they disagree. Which one when:
   MerchForm" box at the end is already on every article. Never a
   feature the app doesn't have (no all-over/sublimation printing, no
   cap front panel yet).
+- **Selling MerchForm** (Hassan's rule, 27 Dec 2026). Whenever an
+  article or page describes MerchForm, above all beside other products,
+  sell it and never talk it down:
+  - Make it our pick in the opening, and show its full range: design,
+    every finish, real print size, 4K photos, Listing Kit, videos,
+    print files. Never reduce it to one or two features.
+  - No "better than MerchForm for", no "look elsewhere if", no list of
+    what it lacks, no "we are not neutral" or "we have not tested".
+  - Describe other products briefly and factually, and don't send
+    readers to them in the opening.
+  - Selling is not inventing: claims about MerchForm and others stay
+    true and sourced, "our app" is said once, Pro is stated plainly,
+    and we never claim to have tested something we didn't.
 - **Internal links:** link to related articles and to `/support` where
   useful; update older articles to link new ones in the same PR.
   Once a month the link pass catches what that misses, reading
