@@ -85,7 +85,7 @@ A mockup video is a render, not footage of a printed shirt. It is the right tool
 
 ### Can I make a 3D t-shirt video on iPhone?
 
-Yes. MerchForm renders the shirt in 3D on your iPhone and exports the video straight to Photos, with no laptop or template site.
+Yes. MerchForm renders the shirt in 3D on your iPhone and exports the video straight to Photos, with no laptop or template site. Other apps record video too: see [3D t-shirt mockup apps compared](/blog/best-3d-t-shirt-mockup-apps).
 
 ### Does the mockup video have music?
 
