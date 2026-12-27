@@ -51,7 +51,7 @@ A left chest logo is small on purpose. Printful's hoodie guide gives the left ch
 
 At that size, thin lines and small text are the first things to go, especially if the logo is embroidered rather than printed. If you are choosing between the two, [puff print vs embroidery](/blog/puff-print-vs-embroidery) covers what each does to small artwork.
 
-A common pairing is a left chest logo on the front and a big design on the back. It keeps the front clean and gives the artwork the one panel without a pocket.
+A common pairing is a left chest logo on the front and a big design on the back. It keeps the front clean and gives the artwork the one panel without a pocket. The two often use different methods, too: an embroidered chest logo with a screen printed back. [Embroidery vs screen printing](/blog/embroidery-vs-screen-printing) explains what each costs.
 
 ## The back: the biggest canvas
 

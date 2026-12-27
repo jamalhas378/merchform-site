@@ -98,7 +98,7 @@ When you do order, send:
 - the size and position of each print (the badge in the app shows the size in inches),
 - the front and back mockup, so they can see the look you expect.
 
-The mockup is a render, not a photo of a printed shirt. Use it to choose the designs, the sizes and the colours, then order one sample before a batch.
+The mockup is a render, not a photo of a printed shirt. Use it to choose the designs, the sizes and the colours, then order one sample before a batch. When the sample arrives, photograph its front and back too: [how to take t-shirt product photos](/blog/t-shirt-product-photos) covers the setup and which shots a mockup can stand in for.
 
 ## Quick answers
 
