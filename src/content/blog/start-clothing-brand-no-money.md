@@ -45,7 +45,7 @@ This is where most of the money is saved. Before you pay for a single shirt, fin
 
 Drop the designs nobody asks about. That decision cost you nothing, where finding it out with a box of shirts would have.
 
-A mockup also helps you see problems early: a design that looks great on a screen can sit too low on the chest, or vanish on a dark shirt. In MerchForm you put the artwork on a 3D tee or hoodie, see its real size in inches, change the shirt colour and the finish (flat print, puff, embroidery), and export the shots you need to post. It is free to download and to try on your own design; after that it needs Pro, so it is one of the small costs, not a free tool. Any mockup tool you trust does the same job at this stage.
+A mockup also helps you see problems early: a design that looks great on a screen can sit too low on the chest, or vanish on a dark shirt. In MerchForm you put the artwork on a 3D tee or hoodie, see its real size in inches, change the shirt colour and the finish (flat print, puff, embroidery), and export the shots you need to post. It is free to download and to try on your own design; after that it needs Pro, so it is one of the small costs, not a free tool. Any mockup tool you trust does the same job at this stage; [3D t-shirt mockup apps compared](/blog/best-3d-t-shirt-mockup-apps) covers the others, including a free one.
 
 ## Step 3: Sell with print on demand
 
