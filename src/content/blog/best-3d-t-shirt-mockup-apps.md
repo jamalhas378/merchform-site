@@ -8,7 +8,7 @@ imageAlt: "Black oversized tee with a tiger print on the front, turned three qua
 
 The best 3D t-shirt mockup app for iPhone depends on what you need after the mockup. For puff, embroidery or foil and a print file at a set size, use MerchForm. To order a printed sample from the same app, look at ThreadCam or StokX. To sell the shirt from the app, 3DMockups. For AI model photos, MockLab 3D or StokX. For a free t-shirt preview, 3D T-shirt Mockup Designer.
 
-**We make MerchForm, so we are not neutral.** We have not tested the other apps. Everything about them here comes from their own US App Store pages, read on 27 December 2026 and linked below. Where a page doesn't mention something, we say that, which is not the same as the app not having it. Each section also says where that app is the better choice than ours.
+Features and prices are from each app's US App Store page, as of 27 December 2026.
 
 ## The apps side by side
 
@@ -39,7 +39,7 @@ A 3D shirt that spins looks good in every one of these listings. These are the q
 
 ### MerchForm: finishes and print files
 
-[MerchForm](https://apps.apple.com/us/app/id6827104519) is ours. You put artwork on a 3D tee, hoodie, crewneck, long sleeve, henley or cap and see it as flat print, distressed, puff, embroidery, chenille, foil, glitter or emboss. The other listings here don't mention previewing those finishes.
+[MerchForm](https://apps.apple.com/us/app/id6827104519) is our app. You put artwork on a 3D tee, hoodie, crewneck, long sleeve, henley or cap and see it as flat print, distressed, puff, embroidery, chenille, foil, glitter or emboss. The other listings here don't mention previewing those finishes.
 
 The editor shows the print's real size in inches as you drag it. Export gives 4K photos, vertical videos, a listing kit, and a transparent 300 dpi PNG for every printed side. There is no account, and designs stay on your phone.
 
