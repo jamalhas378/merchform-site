@@ -55,7 +55,7 @@ What you give up for that is margin. A shirt printed one at a time costs more th
 
 ### Where to sell
 
-- **Etsy.** A marketplace with buyers already searching. In the US it charges $0.20 to list an item, a 6.5% transaction fee and 3% + $0.25 for payment processing ([Etsy](https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics)). Etsy requires you to name your print-on-demand company as a production partner on the listing, and the design has to be yours ([Etsy Help](https://help.etsy.com/hc/articles/360000336547), [Printful](https://help.printful.com/hc/en-us/articles/360014067639-Do-I-have-to-list-Printful-as-a-production-partner-on-Etsy)).
+- **Etsy.** A marketplace with buyers already searching. In the US it charges $0.20 to list an item, a 6.5% transaction fee and 3% + $0.25 for payment processing ([Etsy](https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics)). Etsy requires you to name your print-on-demand company as a production partner on the listing, and the design has to be yours ([Etsy Help](https://help.etsy.com/hc/articles/360000336547), [Printful](https://help.printful.com/hc/en-us/articles/360014067639-Do-I-have-to-list-Printful-as-a-production-partner-on-Etsy)). Its photo rules decide [when a mockup is enough for the listing](/blog/etsy-mockups).
 - **Your own shop.** Big Cartel's free plan allows up to five products, which is enough for a first drop ([Fit Small Business](https://fitsmallbusiness.com/big-cartel-review/)). Paid platforms like Shopify give you more, for a monthly fee.
 
 A marketplace brings shoppers but takes a share of each sale. Your own shop keeps more of each sale but brings no shoppers: you send every visitor yourself.
