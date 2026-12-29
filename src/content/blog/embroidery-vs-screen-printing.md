@@ -79,7 +79,7 @@ Whichever you choose, get a quote with your real numbers: quantity, number of co
 
 ## See it both ways before you get quotes
 
-Before asking anyone for a price, decide what the design should be. In MerchForm you can put your artwork on a 3D [tee](/t-shirt-mockup) or [hoodie](/hoodie-mockup), switch the finish between Print and Embroidery, and see it at its real size in inches. If the embroidered version looks crowded at chest size, that is your answer before you pay for digitizing. The print file the app exports is clean artwork at 300 dpi either way, which is what a screen printer or embroiderer starts from; [what DPI a print file should be](/blog/print-file-dpi) explains the sizes, and [puff print vs embroidery](/blog/puff-print-vs-embroidery) covers what thread does to small artwork.
+Before asking anyone for a price, decide what the design should be. In MerchForm you can put your artwork on a 3D [tee](/t-shirt-mockup) or [hoodie](/hoodie-mockup), switch the finish between Print and Embroidery, and see it at its real size in inches. If the embroidered version looks crowded at chest size, that is your answer before you pay for digitizing. [How to make an embroidery mockup](/blog/embroidery-mockup) has the steps, and a check for lines too thin to stitch. The print file the app exports is clean artwork at 300 dpi either way, which is what a screen printer or embroiderer starts from; [what DPI a print file should be](/blog/print-file-dpi) explains the sizes, and [puff print vs embroidery](/blog/puff-print-vs-embroidery) covers what thread does to small artwork.
 
 ## Quick answers
 
