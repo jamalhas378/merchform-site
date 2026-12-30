@@ -105,7 +105,7 @@ Foil is hard to judge from a flat file. Gold on a black hoodie and gold on a cre
 
 In MerchForm, Foil is one of the finishes: you put your design on a 3D [tee](/t-shirt-mockup) or [hoodie](/hoodie-mockup), switch it between flat print and foil, and spin the garment to see how the foil catches the light, like the renders above. Use it to decide whether foil suits a design at all, which part should be foiled, and on which fabric colour. Then ask your printer for a sample: the render shows the look, the printer's foil colours and adhesive decide the result.
 
-Weighing other finishes? [Puff print vs embroidery](/blog/puff-print-vs-embroidery) compares the two raised ones, and [the distressed look](/blog/distressed-print) is the opposite of foil's shine.
+Weighing other finishes? [Puff print vs embroidery](/blog/puff-print-vs-embroidery) compares the two raised ones, and [the distressed look](/blog/distressed-print) is the opposite of foil's shine. For a design with no colour at all, see [embossed t-shirts](/blog/embossed-t-shirt).
 
 ## Quick answers
 
