@@ -49,7 +49,7 @@ What doesn't work is a design that was sized for a t-shirt and dropped onto a ho
 
 A left chest logo is small on purpose. Printful's hoodie guide gives the left chest a 4 x 4 inch print area and says to think about legibility at that size ([Printful](https://printful.com/blog/hoodie-logo-placement-guide)). Most logos land around 3 to 4 inches wide, which is 900 to 1200 pixels at 300 dpi.
 
-At that size, thin lines and small text are the first things to go, especially if the logo is embroidered rather than printed. If you are choosing between the two, [puff print vs embroidery](/blog/puff-print-vs-embroidery) covers what each does to small artwork.
+At that size, thin lines and small text are the first things to go, especially if the logo is embroidered rather than printed. Chenille needs even more room: [its letters start at about 1.2 inches tall](/blog/chenille-patch-hoodie). If you are choosing between the two, [puff print vs embroidery](/blog/puff-print-vs-embroidery) covers what each does to small artwork.
 
 A common pairing is a left chest logo on the front and a big design on the back. It keeps the front clean and gives the artwork the one panel without a pocket. The two often use different methods, too: an embroidered chest logo with a screen printed back. [Embroidery vs screen printing](/blog/embroidery-vs-screen-printing) explains what each costs.
 
