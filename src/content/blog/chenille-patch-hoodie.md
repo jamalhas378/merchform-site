@@ -2,8 +2,6 @@
 title: "Chenille on a hoodie: patch or embroidery?"
 description: "Order a patch for most small runs, direct chenille when you want no felt edge. How big your letters must be, what patches cost and how to attach them."
 date: 2026-12-31
-image: /assets/finish-chenille.jpg
-imageAlt: "A flaming heart in red and black chenille on a cream tee"
 ---
 
 For most small brands, order a **chenille patch** and have it sewn or heat pressed onto the hoodie. Patches are easy to find, and you can buy them before you decide on the garment. Choose **direct chenille**, stitched straight into the hoodie, when you want the yarn to sit on the fabric with no felt edge around it, and your embroiderer has the machine for it.
@@ -12,14 +10,14 @@ Either way, the design has to be big and simple. Suppliers ask for letters at le
 
 ## What chenille looks like
 
-Chenille is the fuzzy, looped yarn on varsity jacket letters. Here is one design as a flat print and as chenille:
+Chenille is the fuzzy, looped yarn on varsity jacket letters. It differs from the other raised finishes in ways you can see and feel:
 
-<div class="pair">
-  <figure><img src="/assets/finish-print.jpg" width="640" height="640" loading="lazy" alt="A red and black flaming heart as a flat print on a cream tee"><figcaption>Print</figcaption></figure>
-  <figure><img src="/assets/finish-chenille.jpg" width="640" height="640" loading="lazy" alt="The same flaming heart in chenille, with a soft, fuzzy surface and a raised edge"><figcaption>Chenille</figcaption></figure>
-</div>
+- **Flat print** is smooth, with no height.
+- **Embroidery** is tight rows of flat thread, with a slight shine.
+- **Puff print** is raised, but smooth and rubbery.
+- **Chenille** is soft loops, about 3 mm thick on a patch ([Stahls](https://assets.stahls.com/stahls/content/pdf/flyers/STAHLS-Chenille-Patches-Specs-Sheet.pdf)), with no shine.
 
-These are renders from MerchForm on a tee, not photos. The big heart gains the most, because there is room for the texture to show. The thin flame tips gain the least, and they are what a real chenille maker would ask you to thicken.
+That texture needs room. On a wide, solid shape it reads as fuzzy yarn. On a thin line there is little room for loops, so the texture gets lost.
 
 ## Patch or direct: the difference
 
