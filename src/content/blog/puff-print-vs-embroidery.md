@@ -72,6 +72,7 @@ Things that trip up a first embroidery order:
 
 - **A big graphic across the front of a tee:** puff print. Embroidery at that size is heavy, stiff and costly.
 - **A small logo on the chest of a hoodie:** embroidery. It reads as premium at that size.
+- **A big varsity letter on a hoodie:** neither. That fuzzy look is chenille, and [chenille on a hoodie](/blog/chenille-patch-hoodie) explains patch or direct.
 - **A cap:** embroidery, flat or 3D puff.
 - **Fine linework or small text you won't simplify:** neither. Use a flat print, or redraw the design bolder first.
 - **A lightweight summer tee:** puff print, or a flat print. Embroidery may pucker it.
