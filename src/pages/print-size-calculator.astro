@@ -112,6 +112,25 @@ const jsonld = [
         <p>The pixels are the size in inches times the dpi. Most printers ask for <strong>300 dpi</strong> at the printed size and accept 150 at the least; <a href="/blog/print-file-dpi">what DPI a print file should be</a> explains why, and why the dpi number saved in a file means nothing on its own. That is why the tool reads your image's pixels, not its dpi setting.</p>
         <p>Many shops print one size on every shirt in an order, so a design sized for an XL can swamp a small. Size it for the smallest shirt you sell, and make a separate file for youth sizes. On a hoodie the kangaroo pocket is the real limit on the front: <a href="/blog/hoodie-print-size">how big a hoodie print should be</a> goes through it.</p>
 
+        <h2>The print area is not your design size</h2>
+        <p>Printers and mockup apps talk about a <strong>print area</strong>: the biggest rectangle they can print on that side. It is a limit, not a target. MerchForm's tees have a 12 x 16 inch print area on the front and back; Printful's standard DTG front was 12 x 16 inches, and some of its products now go up to 15 x 18 (<a href="https://help.printful.com/hc/en-us/articles/18532732956828" rel="noopener">Printful</a>). Few designs look good filling all of it. Use the print area to know how far you can go, and the sizes in the tables below to know where most designs sit.</p>
+
+        <h2>Size it by its shape</h2>
+        <p>A standard size such as 12 x 14 inches is the box a design fits <em>inside</em>. Whichever side of your design reaches the box first sets its size:</p>
+        <ul>
+          <li><strong>Wide designs</strong> (a wordmark, a line of text) hit the width first. A 12 inch wide slogan may be only 2 or 3 inches tall, and that is fine.</li>
+          <li><strong>Tall designs</strong> (a figure, a bottle, stacked text) hit the height first, so they end up narrower, often 8 to 10 inches wide.</li>
+          <li><strong>Roughly square designs</strong> (a badge, an animal head, a round logo) end up around 10 to 12 inches each way.</li>
+        </ul>
+        <div class="pair">
+          <figure><img src="/assets/tee-designer-r1-front.jpg" width="800" height="1000" loading="lazy" alt="Front of a black oversized tee with a large tiger head print centred on the chest"><figcaption>A square graphic: sized by width and height together</figcaption></figure>
+          <figure><img src="/assets/tee-designer-r1-back.jpg" width="800" height="1000" loading="lazy" alt="Back of the same tee with Stay Humble lettering in one line across the upper back"><figcaption>A wide wordmark: 12 x 2 in, full width but short</figcaption></figure>
+        </div>
+        <p>Don't stretch a design to fill the box: a slogan made taller looks distorted, and a tall figure made 12 inches wide runs off the bottom of the shirt.</p>
+
+        <h2>Where the print starts</h2>
+        <p>Where a design sits matters as much as its size. On an adult tee a full front starts about 3 inches below the collar and a center chest design 4 to 5 inches below it; a back print starts 3 to 4 inches below the collar (<a href="https://rushordertees.com/blog/logo-placement-guide" rel="noopener">Rush Order Tees</a>). Start lower and a tall design ends up on the stomach; start higher and it crowds the neck.</p>
+
         <h2>Every size at a glance</h2>
         {GARMENTS.map((g) => (
           <details class="size-table" open={g.id === 'tee'}>
