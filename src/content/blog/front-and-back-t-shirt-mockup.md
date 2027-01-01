@@ -27,7 +27,7 @@ It also helps you before you sell. Seeing both prints on one shirt tells you whe
 
 ### 1. Pick a tee
 
-Start a new design and choose a tee: Oversized Tee for a boxy streetwear fit, Henley Tee for a fitted one, or Long Sleeve Tee. On every tee the front and back each have a 12 x 16 inch print area, and each sleeve 4 x 4 inches ([more on the 3D t-shirt](/t-shirt-mockup)).
+Start a new design and choose a tee: Oversized Tee for a boxy streetwear fit, Henley Tee for a fitted one, or Long Sleeve Tee. On every tee the front and back each have a 12 x 16 inch print area, and each sleeve 4 x 4 inches ([more on the 3D t-shirt](/t-shirt-mockup)). The same steps work on a [crewneck sweatshirt](/blog/sweatshirt-mockup).
 
 Open **Colour** and set the fabric. If you already have blanks, match their shade with the eyedropper, so both views show the shirt you will actually sell.
 
