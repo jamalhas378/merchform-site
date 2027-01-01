@@ -18,7 +18,7 @@ Use a logo, a short word or an icon in solid colours, saved as a PNG with a tran
 
 ### 2. Pick the garment and match its colour
 
-Choose the [hoodie](/hoodie-mockup), a crewneck, a [tee](/t-shirt-mockup) or the cap. Heavier fabric holds stitching better: light tees are more likely to pucker around it ([Apliiq](https://help.apliiq.com/portal/en/kb/articles/how-to-reduce-puckering-or-pulling-for-custom-embroidery)).
+Choose the [hoodie](/hoodie-mockup), a [crewneck](/blog/sweatshirt-mockup), a [tee](/t-shirt-mockup) or the cap. Heavier fabric holds stitching better: light tees are more likely to pucker around it ([Apliiq](https://help.apliiq.com/portal/en/kb/articles/how-to-reduce-puckering-or-pulling-for-custom-embroidery)).
 
 Open **Colour** and set the fabric. If you already have blanks, the eyedropper matches their shade. This matters more than it sounds, because a thread colour that looks strong on white can disappear on forest green.
 
