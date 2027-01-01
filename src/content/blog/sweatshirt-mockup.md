@@ -14,7 +14,12 @@ Size is where a sweatshirt mockup most often goes wrong. The same 12 inch print 
 
 ### 1. Choose the Crewneck and its colour
 
-Start a new design and pick **Crewneck** from the garment list. Open **Colour** to set the fabric. If you already have blanks, match their shade with the eyedropper. The body and sleeves can be different colours, if your blank is made that way.
+Start a new design and pick **Crewneck** from the garment list. Open **Colour** to set the fabric. If you already have blanks, match their shade with the eyedropper. The body, sleeves and trim can each have their own colour, if your blank is made that way.
+
+<div class="pair phones">
+  <figure><img src="/assets/device-garments.png" width="640" height="1333" loading="lazy" alt="The MerchForm garment list, with Crewneck third, below the Oversized Tee and the Hoodie"><figcaption>Crewneck in the garment list</figcaption></figure>
+  <figure><img src="/assets/blog/crewneck-editor-colour.png" width="640" height="1333" loading="lazy" alt="The MerchForm Colour panel with Body, Sleeves and Trim buttons, and a maroon crewneck with cream sleeves"><figcaption>Body, sleeves and trim have their own colour</figcaption></figure>
+</div>
 
 ### 2. Add your design to the front
 
@@ -26,6 +31,11 @@ Drag the design into place and use **Adjust** to size it. The badge at the top r
 
 Each side has its own tab: **Front**, **Back**, **L Sleeve** and **R Sleeve**. Each one holds its own design, so you can put a small logo on the chest and the main artwork on the back of the same sweatshirt.
 
+<div class="pair phones">
+  <figure><img src="/assets/blog/crewneck-editor-front.png" width="640" height="1333" loading="lazy" alt="The MerchForm editor on the Front tab: a gold sun on a maroon crewneck, with the size 12.0 by 12.0 inches at the top right"><figcaption>Front: a 12 inch sun, with the size at the top right</figcaption></figure>
+  <figure><img src="/assets/blog/crewneck-editor-back.png" width="640" height="1333" loading="lazy" alt="The same crewneck on the Back tab with the words Stay Humble, 12.0 by 2.0 inches"><figcaption>Back: its own design and its own size</figcaption></figure>
+</div>
+
 ### 4. Pick a finish
 
 Open **Finish** and try the design as flat print, embroidery, puff, chenille and more. The finish belongs to each print, so an embroidered chest logo can go with a flat back print. For a first try:
@@ -33,11 +43,6 @@ Open **Finish** and try the design as flat print, embroidery, puff, chenille and
 - **Small chest logo:** Embroidery. Check that your lines are thick enough with [this test](/blog/embroidery-mockup).
 - **Big, bold shapes:** Puff, like the sun at the top of this page. [What puff print is](/blog/what-is-puff-print) covers how it washes.
 - **Fine detail or many colours:** Print.
-
-<div class="pair phones">
-  <figure><img src="/assets/device-garments.png" width="640" height="1333" loading="lazy" alt="The MerchForm garment list, with Crewneck third, below the Oversized Tee and the Hoodie"><figcaption>Step 1: Crewneck in the garment list</figcaption></figure>
-  <figure><img src="/assets/device-sides.png" width="640" height="1333" loading="lazy" alt="The MerchForm editor on the Back tab, shown on a tee, with the print size 12.0 by 2.0 inches at the top right"><figcaption>Step 3: the side tabs and size badge, shown here on a tee</figcaption></figure>
-</div>
 
 ### 5. Turn it, then export
 
