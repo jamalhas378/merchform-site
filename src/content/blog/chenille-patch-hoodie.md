@@ -2,6 +2,8 @@
 title: "Chenille on a hoodie: patch or embroidery?"
 description: "Order a patch for most small runs, direct chenille when you want no felt edge. How big your letters must be, what patches cost and how to attach them."
 date: 2026-12-31
+image: /assets/blog/chenille-hoodie-three.jpg
+imageAlt: "Hoodie mockup with a large cream chenille letter C on a navy body, cream sleeves"
 ---
 
 For most small brands, order a **chenille patch** and have it sewn or heat pressed onto the hoodie. Patches are easy to find, and you can buy them before you decide on the garment. Choose **direct chenille**, stitched straight into the hoodie, when you want the yarn to sit on the fabric with no felt edge around it, and your embroiderer has the machine for it.
@@ -18,6 +20,13 @@ Chenille is the fuzzy, looped yarn on varsity jacket letters. It differs from th
 - **Chenille** is soft loops, about 3 mm thick on a patch ([Stahls](https://assets.stahls.com/stahls/content/pdf/flyers/STAHLS-Chenille-Patches-Specs-Sheet.pdf)), with no shine.
 
 That texture needs room. On a wide, solid shape it reads as fuzzy yarn. On a thin line there is little room for loops, so the texture gets lost.
+
+Here is the same letter on the same hoodie, rendered in MerchForm:
+
+<div class="pair">
+  <figure><img src="/assets/blog/chenille-letter-close.jpg" width="900" height="900" loading="lazy" alt="Close-up of a cream letter C in chenille on a navy hoodie: a fuzzy, speckled surface with a raised edge"><figcaption>Chenille: fuzzy surface, raised edge</figcaption></figure>
+  <figure><img src="/assets/blog/print-letter-close.jpg" width="900" height="900" loading="lazy" alt="The same cream letter C as a flat print: smooth, with no raised edge"><figcaption>Flat print: smooth, no height</figcaption></figure>
+</div>
 
 ## Patch or direct: the difference
 
@@ -113,6 +122,11 @@ Fifty patches is a real order, so look at the design at its true size before you
 2. Add your logo or type a word, and size it. The badge shows the real size in inches, so you can hold it to the limits above.
 3. Open **Finish** and tap **Chenille**. Compare it with **Embroidery** and **Puff** on the same design.
 4. Turn the hoodie in 3D and check it from the side and from a distance.
+
+<div class="pair phones">
+  <figure><img src="/assets/blog/chenille-hoodie-finish-panel.png" width="640" height="1333" loading="lazy" alt="The MerchForm Finish panel with Chenille selected and a cream letter C on a navy hoodie with cream sleeves, 6.1 by 9.9 inches"><figcaption>Step 3: the letter in Chenille</figcaption></figure>
+  <figure><img src="/assets/blog/embroidery-hoodie-finish-panel.png" width="640" height="1333" loading="lazy" alt="The same hoodie in MerchForm with Embroidery selected in the Finish panel"><figcaption>The same letter in Embroidery</figcaption></figure>
+</div>
 
 Each print keeps its own finish, so you can pair a chenille initial on the chest with a flat print on the back. When it looks right, the same design gives you 4K product photos, a listing kit, videos and a 300 dpi print file to send to the maker. The app is free to download and try on your own design; after that it needs Pro.
 
