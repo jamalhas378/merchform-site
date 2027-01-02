@@ -56,7 +56,7 @@ A distressed file printed in thick, bright ink can still look brand new: the hol
 - **Discharge ink.** Discharge removes the shirt's dye and leaves the design in its place, so the print is in the fabric, not on it, and feels like the shirt. It works on 100% cotton dyed with reactive dyes. The result depends on the shirt: RealThread notes that on royal blue, kelly green and red cotton it gives a vintage, tonal look, while on black it prints brighter ([RealThread](https://realthread.com/blog/amazing-results-to-expect-from-discharge-inks)).
 - **Water-based ink.** Softer and lighter on the fabric than standard plastisol ink ([Rush Order Tees](https://www.rushordertees.com/blog/screen-printing-ink-water-based-vs-plastisol-ink/)).
 
-Not every shop offers every option, and each one changes the price. Ask before you design around it.
+Not every shop offers every option, and each one changes the price. Ask before you design around it. If you are also weighing direct-to-garment, see [DTG vs screen printing](/blog/dtg-vs-screen-printing).
 
 ### The blank matters too
 
