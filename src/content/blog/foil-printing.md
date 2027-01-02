@@ -49,7 +49,7 @@ The practical rule from all of this: **foil the part of the design you want peop
 
 The foil layer needs its own clean shape, separate from the ink colours. Give your printer a file where the foiled part is one solid colour with hard edges, on its own layer if you can, and say in words which part is foil. No transparency, no soft edges: the adhesive screen can only print "glue" or "no glue".
 
-Make it at full print size at 300 dpi, or as vector. A 12 inch wide chest design is 3,600 pixels wide at 300 dpi. [What DPI a print file should be](/blog/print-file-dpi) explains the sums.
+Make it at full print size at 300 dpi, or as vector. A 12 inch wide chest design is 3,600 pixels wide at 300 dpi. [What DPI a print file should be](/blog/print-file-dpi) explains the sums. For the formats shops ask for, see [what file a screen printer needs](/blog/screen-print-file-format).
 
 ## What garments foil works on
 

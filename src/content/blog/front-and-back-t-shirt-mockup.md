@@ -90,7 +90,7 @@ There is no rule, but most two-sided streetwear follows one of these patterns. M
 
 ## Before you order
 
-A back print is a second print location, so it usually costs more. In screen printing every colour in every location has its own setup and run charge ([Deluxe](https://deluxe.com/products/support/screen-printing-information-guide)). Get a price for front only and for front and back before you decide.
+A back print is a second print location, so it usually costs more. In screen printing every colour in every location has its own setup and run charge ([Deluxe](https://deluxe.com/products/support/screen-printing-information-guide)). Get a price for front only and for front and back before you decide. If you choose screen printing, check [what file a screen printer needs](/blog/screen-print-file-format).
 
 When you do order, send:
 
