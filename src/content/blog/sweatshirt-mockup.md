@@ -120,7 +120,7 @@ Send the print file for each side, the mockup, and a message like this:
 
 > Hi, I'd like [24] [forest green] crewneck sweatshirts, sizes [S to 2XL]. Front: [12] inches wide, [3] inches below the collar, [flat print]. Back: [none]. The print files and a mockup are attached. Will you print the same size on every sweatshirt? Please send the price per piece and the cost of one printed sample in my smallest size.
 
-The mockup is a render, so use the sample to check the real ink, fabric and colour.
+The mockup is a render, so use the sample to check the real ink, fabric and colour. For a full order, [this one-page print spec](/blog/tech-pack-vs-mockup) covers the details a message leaves out.
 
 ## Quick answers
 

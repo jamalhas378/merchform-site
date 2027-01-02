@@ -98,7 +98,7 @@ Send this with your file and most of the usual back and forth is done:
 >
 > Is this file ready to print? If you need to redraw it, what does that cost, and can I have the vector file afterwards? Please send a proof before printing.
 
-Attach a picture of the design on the shirt as well. It isn't the print file, but it shows at once where the print goes and how big it should look. You can make one on a 3D [tee](/t-shirt-mockup) or [hoodie](/hoodie-mockup) in MerchForm, which shows the print's size in inches as you place it.
+Attach a picture of the design on the shirt as well. It isn't the print file, but it shows at once where the print goes and how big it should look. For a bigger order, put the details in a [one-page print spec](/blog/tech-pack-vs-mockup). You can make one on a 3D [tee](/t-shirt-mockup) or [hoodie](/hoodie-mockup) in MerchForm, which shows the print's size in inches as you place it.
 
 ## Quick answers
 
